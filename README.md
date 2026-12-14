@@ -35,6 +35,7 @@ artifact olarak 14 gün saklanır.
 - İzinler: `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`.
 - Token: Business Manager'da bir **System User** oluşturup token almak en iyisi (süresi dolmaz).
   Alternatif: Graph API Explorer'dan long-lived user token (60 günde bir yenilenmeli).
+- Bot token türünü kendisi anlar: `EAA…` (Facebook/System User) → graph.facebook.com + dosya upload, repo private kalabilir. `IG…` (Instagram Login) → graph.instagram.com, repo public olmalı.
 - `IG_USER_ID`: Graph API Explorer'da `me/accounts?fields=instagram_business_account` ile bulunur.
 
 ### 3. GitHub repo ayarları

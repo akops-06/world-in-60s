@@ -1,15 +1,17 @@
-"""Publish a Reel to Instagram. Two ways, chosen by IG_LOGIN:
+"""Publish a Reel to Instagram. Two ways, picked from the token (or IG_LOGIN):
 
-- "instagram" (default): Instagram API with Instagram Login (graph.instagram.com).
-  No Facebook Page needed. Instagram downloads the video from a public URL.
-- "facebook": Facebook Login for Business (graph.facebook.com) with a resumable
-  upload of the local file. Needs the account linked to a Facebook Page.
+- "facebook": a Facebook Graph token (starts with "EAA", e.g. a Business Manager
+  System User token that never expires). Uses graph.facebook.com with a resumable
+  upload of the local file, so the repo can stay private.
+- "instagram": an Instagram Login token (starts with "IG"). Uses
+  graph.instagram.com; Instagram downloads the video from a public URL.
 
 Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing/
 """
 
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 
@@ -18,6 +20,13 @@ import requests
 API_VERSION = "v21.0"
 GRAPH = f"https://graph.facebook.com/{API_VERSION}"
 RUPLOAD = f"https://rupload.facebook.com/ig-api-upload/{API_VERSION}"
+
+
+def login_kind(token: str) -> str:
+    forced = (os.getenv("IG_LOGIN") or "").strip().lower()
+    if forced in ("facebook", "instagram"):
+        return forced
+    return "instagram" if token.startswith("IG") else "facebook"
 
 
 def _check(resp: requests.Response) -> dict:

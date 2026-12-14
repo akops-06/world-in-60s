@@ -84,7 +84,7 @@ def main() -> int:
     if os.getenv("PUBLISH", "false").lower() == "true":
         from . import instagram
         ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
-        if (os.getenv("IG_LOGIN") or "instagram") == "facebook":
+        if instagram.login_kind(token) == "facebook":
             media_id = instagram.publish_reel(mp4, caption, ig_id, token)
         else:
             from .hosting import publish_file
