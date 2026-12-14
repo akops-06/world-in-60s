@@ -332,7 +332,7 @@ def _is_vertical(path: Path) -> bool:
                         "stream=width,height", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
     try:
         w, h = (int(x) for x in r.stdout.strip().split(",")[:2])
-        return h > w
+        return h >= 0.9 * w   # vertical or square social-media layouts
     except ValueError:
         return False
 
@@ -420,6 +420,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         sb = getattr(script, "soundbite", None)
         if sb and offline_shots is None:
             c = footage.find_clip(sb.video_query, work, min_secs=8, recent_days=EVENT_DAYS)
+            if not c:
+                print(f"Soundbite: no recent clip of {sb.speaker} found; skipped")
             if c and sb.speaker.split()[-1].lower() not in (c.title + c.credit).lower():
                 print(f"Soundbite clip {c.title!r} does not name {sb.speaker}; skipped")
                 c = None
@@ -430,6 +432,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                 except Exception as e:
                     print(f"Soundbite failed: {e}")
                     bite = None
+                if not bite:
+                    print("Soundbite: no clear stretch of speech found; skipped")
                 if bite:
                     credits.append(c.credit)
                     lang = "ORIGINAL AUDIO" if bite.language == "en" else f"{bite.language.upper()} → ENGLISH"
