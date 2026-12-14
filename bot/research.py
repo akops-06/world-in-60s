@@ -11,7 +11,26 @@ import datetime as dt
 import anthropic
 from pydantic import BaseModel, Field
 
-MODEL = "claude-opus-5-5"
+import os
+
+# Cost control: research needs judgement + web search, the JSON step is simple formatting.
+RESEARCH_MODEL = os.getenv("RESEARCH_MODEL") or "claude-sonnet-5-5"
+SCRIPT_MODEL = os.getenv("SCRIPT_MODEL") or "claude-haiku-5-5"
+MAX_SEARCHES = int(os.getenv("MAX_SEARCHES") or 5)
+PRICES = {  # $ per million tokens (input, output)
+    "claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50),
+}
+
+
+def _log_cost(step: str, model: str, usage) -> float:
+    pin, pout = PRICES.get(model, (4.0, 20.0))
+    tin = (usage.input_tokens or 0) + (getattr(usage, "cache_creation_input_tokens", 0) or 0) * 1.25 \
+        + (getattr(usage, "cache_read_input_tokens", 0) or 0) * 0.1
+    searches = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0
+    cost = tin * pin / 1e6 + usage.output_tokens * pout / 1e6 + searches * 0.01
+    print(f"[cost] {step}: {model} in={usage.input_tokens} out={usage.output_tokens} "
+          f"searches={searches} ~${cost:.3f}")
+    return cost
 
 
 VISUAL_KINDS = "event, person, place, thing"
@@ -164,18 +183,21 @@ def _research(client: anthropic.Anthropic, today: str, recent: list[str], weekly
     recent_txt = "\n".join(f"- {r}" for r in recent) or "- (none)"
     prompt = WEEKLY_RESEARCH_PROMPT if weekly else RESEARCH_PROMPT
     messages = [{"role": "user", "content": prompt.format(today=today, recent=recent_txt)}]
-    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
+    messages[0]["content"] += (f"\n\nBudget: use at most {MAX_SEARCHES} web searches. Start with one broad "
+                               "search of today's world headlines, then verify the chosen story.")
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": MAX_SEARCHES}]
 
-    for _ in range(5):  # resume pause_turn a few times at most
+    for _ in range(2):  # resume pause_turn once at most
         with client.messages.stream(
-            model=MODEL,
-            max_tokens=32000,
+            model=RESEARCH_MODEL,
+            max_tokens=12000,
             thinking={"type": "adaptive"},
-            output_config={"effort": "medium"},
+            output_config={"effort": "low"},
             tools=tools,
             messages=messages,
         ) as stream:
             response = stream.get_final_message()
+        _log_cost("research", RESEARCH_MODEL, response.usage)
 
         if response.stop_reason == "refusal":
             raise RuntimeError(f"Research refused: {response.stop_details}")
@@ -192,12 +214,13 @@ def _research(client: anthropic.Anthropic, today: str, recent: list[str], weekly
 def _script(client: anthropic.Anthropic, notes: str, weekly: bool = False) -> ReelScript:
     prompt = WEEKLY_SCRIPT_PROMPT if weekly else SCRIPT_PROMPT
     response = client.messages.parse(
-        model=MODEL,
-        max_tokens=16000,
+        model=SCRIPT_MODEL,
+        max_tokens=8000,
         output_config={"effort": "low"},
         messages=[{"role": "user", "content": prompt.format(notes=notes)}],
         output_format=ReelScript,
     )
+    _log_cost("script", SCRIPT_MODEL, response.usage)
     if response.stop_reason == "refusal" or response.parsed_output is None:
         raise RuntimeError(f"Script step failed: stop_reason={response.stop_reason}")
     return response.parsed_output
