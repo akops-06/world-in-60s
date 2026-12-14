@@ -16,7 +16,7 @@ from pathlib import Path
 
 import requests
 
-from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html
+from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html, commons_search
 
 MAX_BYTES = 200 * 1024 * 1024
 
@@ -79,14 +79,14 @@ def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
         "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video", "gsrlimit": 10,
         "prop": "videoinfo", "viprop": "url|size|extmetadata|derivatives",
     }
-    r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
-    r.raise_for_status()
-    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    pages = commons_search(params)
+    print(f"Commons video search {query!r}: {len(pages)} results")
     for p in pages:
         info = (p.get("videoinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
         if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
+            print(f"  skip {p['title']}: license {lic!r}")
             continue
         if int(info.get("size") or 0) > MAX_BYTES * 4:
             continue

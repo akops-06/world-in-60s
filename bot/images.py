@@ -43,16 +43,33 @@ def _download(url: str) -> Image.Image:
     return Image.open(io.BytesIO(r.content)).convert("RGB")
 
 
+def commons_search(params: dict) -> list[dict]:
+    """Commons API search with retries; logs API errors instead of hiding them."""
+    import time
+    for attempt in range(3):
+        try:
+            r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
+            if r.status_code == 429:
+                raise RuntimeError("HTTP 429")
+            r.raise_for_status()
+            data = r.json()
+            if "error" in data:
+                raise RuntimeError(data["error"].get("info", data["error"]))
+            pages = data.get("query", {}).get("pages", {})
+            return sorted(pages.values(), key=lambda p: p.get("index", 99))
+        except Exception as e:
+            print(f"Commons search error (try {attempt + 1}): {e}")
+            time.sleep(4 * (attempt + 1))
+    return []
+
+
 def from_commons(query: str) -> Photo | None:
     params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 10,
         "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600,
     }
-    r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
-    r.raise_for_status()
-    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    for p in pages:
+    for p in commons_search(params):
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
