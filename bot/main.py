@@ -43,6 +43,7 @@ def save_history(entries: list[dict]) -> None:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--script", type=Path, help="Render from an existing script JSON")
     ap.add_argument("--out", type=Path, default=Path("output"))

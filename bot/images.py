@@ -17,7 +17,7 @@ from dataclasses import dataclass
 import requests
 from PIL import Image
 
-UA = {"User-Agent": "reels-news-bot/1.0 (https://github.com/; daily news reels)"}
+UA = {"User-Agent": "Globe60secBot/1.0 (https://www.instagram.com/globe60sec/; news reels) python-requests"}
 OK_LICENSES = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by(-sa)?[ -]?\d)", re.I)
 BAD_LICENSES = re.compile(r"\b(nc|nd)\b", re.I)
 
@@ -33,7 +33,12 @@ def _strip_html(s: str) -> str:
 
 
 def _download(url: str) -> Image.Image:
-    r = requests.get(url, headers=UA, timeout=60)
+    import time
+    for attempt in range(3):
+        r = requests.get(url, headers=UA, timeout=60)
+        if r.status_code != 429:
+            break
+        time.sleep(5 * (attempt + 1))
     r.raise_for_status()
     return Image.open(io.BytesIO(r.content)).convert("RGB")
 
@@ -57,7 +62,8 @@ def from_commons(query: str) -> Photo | None:
             continue
         try:
             img = _download(info.get("thumburl") or info["url"])
-        except Exception:
+        except Exception as e:
+            print(f"Photo download failed ({p['title']}): {e}")
             continue
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
         return Photo(img, f"{author[:80]} / Wikimedia Commons, {lic}")
@@ -100,7 +106,8 @@ def from_pexels(query: str) -> Photo | None:
 
 
 def find_photo(query: str, space: bool = False) -> Photo | None:
-    sources = (from_nasa, from_commons, from_pexels) if space else (from_commons, from_nasa, from_pexels)
+    # NASA only for space/science stories, otherwise it returns unrelated space photos.
+    sources = (from_nasa, from_commons, from_pexels) if space else (from_commons, from_pexels)
     # Try the exact query, then a shorter one (first 2 words) before giving up.
     for q in dict.fromkeys([query, " ".join(query.split()[:2])]):
         for source in sources:

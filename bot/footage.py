@@ -39,8 +39,16 @@ def _probe_duration(path: Path) -> float:
 
 
 def _download(url: str, dest: Path) -> Path | None:
-    with requests.get(url, headers=UA, stream=True, timeout=120) as r:
+    import time
+    for attempt in range(3):
+        r = requests.get(url, headers=UA, stream=True, timeout=120)
+        if r.status_code != 429:
+            break
+        r.close()
+        time.sleep(5 * (attempt + 1))
+    with r:
         if not r.ok:
+            print(f"Footage download HTTP {r.status_code}: {url[:120]}")
             return None
         size = 0
         with dest.open("wb") as f:
@@ -87,10 +95,12 @@ def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
         try:
             if not _download(_best_derivative(info), dest):
                 continue
-        except Exception:
+        except Exception as e:
+            print(f"Footage download failed ({p['title']}): {e}")
             continue
         dur = _probe_duration(dest)
         if dur < min_secs:
+            print(f"Footage too short or unreadable ({p['title']}): {dur:.1f}s")
             continue
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
         title = re.sub(r"^File:|\.(webm|ogv|ogg|mp4|mpg|mpeg)$", "", p["title"], flags=re.I)
@@ -128,13 +138,15 @@ def from_nasa(query: str, work: Path, min_secs: float = 4) -> Clip | None:
 def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4) -> Clip | None:
     if os.getenv("NO_FOOTAGE") == "1":
         return None
-    sources = (from_nasa, from_commons) if space else (from_commons, from_nasa)
+    sources = (from_nasa, from_commons) if space else (from_commons,)
     for source in sources:
         try:
             clip = source(query, work, min_secs)
         except Exception as e:
             print(f"Footage search failed ({source.__name__}, {query!r}): {e}")
             continue
+        if not clip:
+            print(f"No footage from {source.__name__} for {query!r}")
         if clip:
             print(f"Footage for {query!r}: {clip.path.name} ({clip.duration:.0f}s)")
             return clip
