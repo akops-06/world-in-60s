@@ -16,7 +16,7 @@ from pathlib import Path
 
 import requests
 
-from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html, commons_search
+from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html, commons_date, commons_search, is_recent
 
 MAX_BYTES = 200 * 1024 * 1024
 
@@ -27,6 +27,7 @@ class Clip:
     duration: float
     credit: str
     title: str = ""  # human-readable description of the footage
+    date: object = None
 
 
 def _probe_duration(path: Path) -> float:
@@ -73,7 +74,7 @@ def _best_derivative(info: dict) -> str:
     return min(scored)[1] if scored else info["url"]
 
 
-def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
+def from_commons(query: str, work: Path, min_secs: float = 4, recent_days: int | None = None) -> Clip | None:
     params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video", "gsrlimit": 10,
@@ -87,6 +88,10 @@ def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
         lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
         if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
             print(f"  skip {p['title']}: license {lic!r}")
+            continue
+        date = commons_date(meta)
+        if recent_days is not None and not is_recent(date, recent_days):
+            print(f"  skip {p['title']}: not from the last {recent_days} days ({date})")
             continue
         if int(info.get("size") or 0) > MAX_BYTES * 4:
             continue
@@ -104,7 +109,7 @@ def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
             continue
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
         title = re.sub(r"^File:|\.(webm|ogv|ogg|mp4|mpg|mpeg)$", "", p["title"], flags=re.I)
-        return Clip(dest, dur, f"{author[:80]} / Wikimedia Commons, {lic}", title.replace("_", " "))
+        return Clip(dest, dur, f"{author[:80]} / Wikimedia Commons, {lic}", title.replace("_", " "), date)
     return None
 
 
@@ -135,13 +140,17 @@ def from_nasa(query: str, work: Path, min_secs: float = 4) -> Clip | None:
     return None
 
 
-def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4) -> Clip | None:
+def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4,
+              recent_days: int | None = None) -> Clip | None:
+    """recent_days: only accept footage shot/uploaded in the last N days (event footage)."""
     if os.getenv("NO_FOOTAGE") == "1":
         return None
-    sources = (from_nasa, from_commons) if space else (from_commons,)
+    sources = (from_commons,) if recent_days is not None else \
+        ((from_nasa, from_commons) if space else (from_commons,))
     for source in sources:
         try:
-            clip = source(query, work, min_secs)
+            clip = source(query, work, min_secs, recent_days) if source is from_commons \
+                else source(query, work, min_secs)
         except Exception as e:
             print(f"Footage search failed ({source.__name__}, {query!r}): {e}")
             continue

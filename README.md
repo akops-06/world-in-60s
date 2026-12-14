@@ -47,7 +47,7 @@ artifact olarak 14 gün saklanır.
 | Secret | `IG_ACCESS_TOKEN` | Graph API token |
 | Variable | `PUBLISH` | `true` olunca Instagram'a atar, değilse sadece video üretir |
 | Secret | `PEXELS_API_KEY` | (opsiyonel, ücretsiz) Commons'ta fotoğraf bulunamazsa stok fotoğraf |
-| Variable | `REELS_PER_DAY` | `1` (10:00 TR) veya `2` (10:00 + 20:00 TR) |
+| Variable | `REELS_PER_DAY` | `2` (varsayılan, 10:00 + 20:00 TR) veya `1` |
 | Variable | `BRAND` | (opsiyonel) Videodaki marka, varsayılan `GLOBE 60` |
 | Variable | `IG_HANDLE` | (opsiyonel) Bitiş ekranındaki hesap, varsayılan `@globe60sec` |
 | Variable | `TTS_VOICE` | (opsiyonel) Örn. `en-US-AndrewNeural`, `en-GB-RyanNeural` |

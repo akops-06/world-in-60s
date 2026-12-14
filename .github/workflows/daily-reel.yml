@@ -59,7 +59,7 @@ jobs:
           IG_HANDLE: ${{ vars.IG_HANDLE }}
           BRAND: ${{ vars.BRAND }}
           TTS_VOICE: ${{ vars.TTS_VOICE }}
-          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '1' }}
+          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '2' }}
           RUN_SLOT: ${{ github.event.schedule == '0 17 * * *' && '2' || '1' }}
           PUBLISH: ${{ github.event.inputs.publish || vars.PUBLISH || 'false' }}
           SCRIPT: ${{ github.event.inputs.script }}

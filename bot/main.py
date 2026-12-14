@@ -5,7 +5,7 @@ Usage:
   python -m bot.main --script sample.json    # skip research, render from a saved script
 
 Env:
-  REELS_PER_DAY  1 (default) or 2. The workflow runs twice a day; the second
+  REELS_PER_DAY  2 (default) or 1. The workflow runs twice a day; the second
                  run exits early unless REELS_PER_DAY >= 2.
   RUN_SLOT       Set by the workflow: 1 for the morning run, 2 for the evening run.
 """
@@ -50,7 +50,7 @@ def main() -> int:
     args = ap.parse_args()
 
     slot = int(os.getenv("RUN_SLOT") or 1)
-    per_day = int(os.getenv("REELS_PER_DAY") or 1)
+    per_day = int(os.getenv("REELS_PER_DAY") or 2)
     if slot > per_day:
         print(f"Slot {slot} skipped (REELS_PER_DAY={per_day}).")
         return 0

@@ -14,33 +14,40 @@ from pydantic import BaseModel, Field
 MODEL = "claude-opus-5-5"
 
 
+VISUAL_KINDS = "event, person, place, thing"
+
+
+class Visual(BaseModel):
+    kind: str = Field(description="'event' = footage of THIS news event itself (only used if shot in the last "
+                      "few days); 'person' = a named person (a file photo of them is shown); 'place' = a named "
+                      "place/building/city; 'thing' = an object/vehicle/technology (e.g. F-35, Starship)")
+    query: str = Field(description="Wikimedia Commons search terms, 2-5 words, English. For 'event' include the "
+                       "event name and year, e.g. 'G20 Miami summit 2026'. For 'person' just the full name.")
+
+
 class Soundbite(BaseModel):
     speaker: str = Field(description="Who speaks, e.g. 'Giorgia Meloni'")
-    video_query: str = Field(description="Wikimedia Commons search for a video of this person speaking "
-                             "on this topic or recently, e.g. 'Giorgia Meloni speech 2026'")
+    video_query: str = Field(description="Wikimedia Commons search for a video of this person speaking about "
+                             "THIS story in the last few days, e.g. 'Meloni press conference December 2026'")
 
 
 class Beat(BaseModel):
     on_screen: str = Field(description="Key point shown big on screen, max 6 words")
     narration: str = Field(description="Voice-over for this beat, 2-3 short sentences")
-    video_query: str = Field(description="Wikimedia Commons / NASA search terms for real VIDEO footage that fits "
-                             "this beat, e.g. 'G20 summit 2025', 'F-35 takeoff', 'Falcon 9 launch'. 2-5 words")
-    image_query: str = Field(description="Fallback: Wikimedia Commons search terms for a photo that fits this beat: "
-                             "a named person, place, building, aircraft, flag... e.g. 'Emmanuel Macron 2024', "
-                             "'F-35A Lightning II', 'NATO headquarters Brussels'. 2-5 words, English")
+    visual: Visual = Field(description="What to show during this beat. Must show exactly what is being said: "
+                           "the person, place or thing named in this beat, or this event itself")
 
 
 class ReelScript(BaseModel):
     category: str = Field(description="One word topic label, e.g. GEOPOLITICS, TECH, ECONOMY, SPACE, CLIMATE")
     title: str = Field(description="Punchy on-screen headline, max 8 words")
-    title_video_query: str = Field(description="Search terms for real VIDEO footage for the opening shot, 2-5 words")
-    title_image_query: str = Field(description="Wikimedia Commons search terms for the main photo of the story, 2-5 words")
+    title_visual: Visual = Field(description="Opening shot: usually the event itself, or its main person")
     hook: str = Field(description="First spoken line, max 15 words. Must create curiosity in the first 2 seconds")
     beats: list[Beat] = Field(description="4-5 beats: what happened, key details, background, why it matters globally")
     soundbite: Soundbite | None = Field(
         default=None,
-        description="Optional: a key person whose own words (any language) should be heard in the Reel. "
-                    "Pick the most newsworthy speaker of the story, e.g. a head of state")
+        description="Optional: a key person whose own words about THIS story (any language) should be heard. "
+                    "Only if they spoke publicly about it in the last few days")
     outro: str = Field(description="Closing line, max 15 words: a forward-looking point, then 'Follow for more.'")
     source_name: str = Field(description="Main outlet the facts come from, e.g. Reuters")
     source_url: str
@@ -91,8 +98,9 @@ must be 140-155 words.
 - Spoken text must sound natural when read by a text-to-speech voice: short
   sentences, no URLs, no abbreviations a TTS voice would mispronounce.
 - Keep every fact exactly as in the notes. Neutral tone.
-- Visuals must be REAL footage or photos (never illustrations): give search
-  terms that find real video/photos of the people, places and things named.
+- Visuals must be REAL footage or photos and must never mislead: each beat
+  shows exactly the person, place, thing or event its narration talks about.
+  Never ask for footage of a different or older event to illustrate this one.
 - If a soundbite is set, an ~10 second clip of that person speaking will be
   played (with English subtitles) after the first beat, so the narration
   should lead into it (e.g. "Here is what he said.").

@@ -1,37 +1,43 @@
 {
   "category": "GEOPOLITICS",
   "title": "G20 Leaders Meet at Trump's Miami Resort",
-  "title_video_query": "G20 summit leaders",
-  "title_image_query": "G20 summit leaders family photo",
   "hook": "Twenty of the world's most powerful leaders are meeting at a golf resort owned by the host.",
   "soundbite": {
     "speaker": "Donald Trump",
-    "video_query": "Donald Trump speech White House"
+    "video_query": "Trump G20 Miami remarks December 2026"
   },
   "beats": [
     {
       "on_screen": "First U.S.-hosted G20 in 17 years",
       "narration": "The G20 opens today at Trump National Doral, near Miami. It's the first G20 hosted by the United States in seventeen years. Here is the host.",
-      "video_query": "Trump National Doral Miami",
-      "image_query": "Trump National Doral Miami"
+      "visual": {
+        "kind": "place",
+        "query": "Trump National Doral Miami"
+      }
     },
     {
       "on_screen": "Xi in, Putin out",
       "narration": "China's Xi Jinping is attending, and is expected to meet Trump for the fourth time this year. Vladimir Putin is skipping it, sending Foreign Minister Sergey Lavrov instead.",
-      "video_query": "Xi Jinping Donald Trump meeting",
-      "image_query": "Xi Jinping Donald Trump"
+      "visual": {
+        "kind": "person",
+        "query": "Xi Jinping"
+      }
     },
     {
       "on_screen": "South Africa not invited",
       "narration": "South Africa wasn't invited at all, after a dispute at last year's summit in Johannesburg. Neither was Ukraine's Volodymyr Zelenskyy.",
-      "video_query": "Cyril Ramaphosa G20 Johannesburg",
-      "image_query": "Cyril Ramaphosa"
+      "visual": {
+        "kind": "person",
+        "query": "Cyril Ramaphosa"
+      }
     },
     {
       "on_screen": "Trade, AI and oil on the table",
       "narration": "On the agenda: growth, artificial intelligence and energy, with oil prices still high. And trade tension, after Trump threatened twenty percent tariffs on Chinese goods.",
-      "video_query": "container ship port",
-      "image_query": "container ship port cranes"
+      "visual": {
+        "kind": "thing",
+        "query": "container ship port"
+      }
     }
   ],
   "outro": "The summit wraps up tomorrow. Follow for the outcome.",
@@ -49,5 +55,9 @@
     "trade",
     "news",
     "globe60sec"
-  ]
+  ],
+  "title_visual": {
+    "kind": "event",
+    "query": "G20 Miami summit 2026"
+  }
 }

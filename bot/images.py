@@ -9,6 +9,7 @@ Every image comes with a credit line that goes into the Instagram caption.
 
 from __future__ import annotations
 
+import datetime as dt
 import io
 import os
 import re
@@ -26,6 +27,23 @@ BAD_LICENSES = re.compile(r"\b(nc|nd)\b", re.I)
 class Photo:
     image: Image.Image
     credit: str  # "Author / Source, License"
+    date: "dt.date | None" = None
+
+
+def commons_date(meta: dict) -> "dt.date | None":
+    """When the photo/video was taken (DateTimeOriginal), else when it was uploaded."""
+    for key in ("DateTimeOriginal", "DateTime"):
+        m = re.search(r"(\d{4})-(\d{2})-(\d{2})", _strip_html(meta.get(key, {}).get("value", "")))
+        if m:
+            try:
+                return dt.date(int(m[1]), int(m[2]), int(m[3]))
+            except ValueError:
+                pass
+    return None
+
+
+def is_recent(d: "dt.date | None", days: int) -> bool:
+    return d is not None and (dt.date.today() - d).days <= days
 
 
 def _strip_html(s: str) -> str:
@@ -64,7 +82,7 @@ def commons_search(params: dict) -> list[dict]:
     return []
 
 
-def from_commons(query: str) -> Photo | None:
+def from_commons(query: str, recent_days: int | None = None) -> Photo | None:
     params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 10,
@@ -78,13 +96,16 @@ def from_commons(query: str) -> Photo | None:
             continue
         if info.get("width", 0) < 800 or info.get("height", 0) < 600:
             continue
+        date = commons_date(meta)
+        if recent_days is not None and not is_recent(date, recent_days):
+            continue
         try:
             img = _download(info.get("thumburl") or info["url"])
         except Exception as e:
             print(f"Photo download failed ({p['title']}): {e}")
             continue
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
-        return Photo(img, f"{author[:80]} / Wikimedia Commons, {lic}")
+        return Photo(img, f"{author[:80]} / Wikimedia Commons, {lic}", date)
     return None
 
 
@@ -123,17 +144,25 @@ def from_pexels(query: str) -> Photo | None:
     return Photo(_download(p["src"]["large2x"]), f"{p['photographer']} / Pexels")
 
 
-def find_photo(query: str, space: bool = False) -> Photo | None:
+def find_photo(query: str, space: bool = False, recent_days: int | None = None,
+               allow_stock: bool = False) -> Photo | None:
+    """recent_days: only accept photos taken in the last N days (photos of the event itself)."""
+    if recent_days is not None:
+        try:
+            return from_commons(query, recent_days)
+        except Exception as e:
+            print(f"Image search failed (recent, {query!r}): {e}")
+            return None
     # NASA only for space/science stories, otherwise it returns unrelated space photos.
-    sources = (from_nasa, from_commons, from_pexels) if space else (from_commons, from_pexels)
-    # Try the exact query, then a shorter one (first 2 words) before giving up.
-    for q in dict.fromkeys([query, " ".join(query.split()[:2])]):
-        for source in sources:
-            try:
-                photo = source(q)
-            except Exception as e:
-                print(f"Image search failed ({source.__name__}, {q!r}): {e}")
-                continue
-            if photo:
-                return photo
+    sources = (from_nasa, from_commons) if space else (from_commons,)
+    if allow_stock:  # generic stock photos only for generic things, never for named people/places
+        sources += (from_pexels,)
+    for source in sources:
+        try:
+            photo = source(query)
+        except Exception as e:
+            print(f"Image search failed ({source.__name__}, {query!r}): {e}")
+            continue
+        if photo:
+            return photo
     return None
