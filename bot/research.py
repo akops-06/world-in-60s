@@ -87,8 +87,15 @@ bizarre or surprising event that went viral worldwide, a cultural moment,
 sport (football, the World Cup, Champions League, F1, Olympics, tennis, NBA,
 a record transfer or a star's big moment)... Sport only when it is big news
 far beyond one country's fans.
-Judge by: how many people worldwide care, how surprising it is, and how
-much it is being reported and shared right now.
+Judge by: how many people worldwide care, how much it changes things, and
+how much it is being reported right now.
+
+Priority: hard news with real consequences comes first: wars and
+ceasefires (e.g. Ukraine, the Middle East), a change of government or leader,
+elections, summits (G20, NATO, UN), major decisions by world leaders,
+sanctions and trade wars, markets. No country or leader gets priority: the
+whole world counts equally, ranked only by global importance. Pick a disaster, a quirky
+viral story or a celebrity story only when nothing of that weight happened.
 
 The audience is international (mostly US, UK, Europe). Skip purely local news
 that matters only inside one country or region (a local crime, a factory

@@ -123,6 +123,17 @@ async def _edge(text: str, out: Path, voice: str, rate: str) -> list[Word]:
     return words
 
 
+def _clean_voice(path: Path) -> None:
+    """Remove low rumble / steady hiss from the voice (some library voices carry room noise)
+    and bring it to a standard loudness. Keeps the exact timing."""
+    tmp = path.with_suffix(".clean.mp3")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-af",
+                        "highpass=f=80,afftdn=nr=12:nf=-40:tn=1,loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "-ar", "44100", "-b:a", "192k", str(tmp)])
+    if r.returncode == 0:
+        tmp.replace(path)
+
+
 def speak(text: str, out: Path, voice: str = DEFAULT_VOICE, rate: str = "+8%") -> Speech:
     """Speak `text` into `out` (mp3) and return its duration and word timings."""
     if os.getenv("TTS_OFFLINE") == "1":  # local layout preview without network
@@ -134,6 +145,7 @@ def speak(text: str, out: Path, voice: str = DEFAULT_VOICE, rate: str = "+8%") -
     if os.getenv("ELEVENLABS_API_KEY"):
         try:
             words = _elevenlabs(text, out)
+            _clean_voice(out)
             dur = audio_duration(out)
             return Speech(out, dur, words or _estimate_words(text, dur))
         except Exception as e:  # quota finished, outage... -> free voice so the Reel still goes out

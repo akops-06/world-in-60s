@@ -1,0 +1,20 @@
+name: Voice previews
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python tools/voice_previews.py /tmp/vp
+      - name: Push to the 'voice-previews' branch
+        run: |
+          cd /tmp/vp && git init -q -b voice-previews && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898699+github-actions[bot]@users.noreply.github.com" commit -qm "Voice previews"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-previews
