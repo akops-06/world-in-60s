@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       name: {description: "Voice Library name", required: true}
+      model: {description: "ElevenLabs model, e.g. eleven_flash_v2_5", required: false, default: ""}
 permissions:
   contents: write
 jobs:
@@ -16,6 +17,7 @@ jobs:
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           NAME: ${{ inputs.name }}
+          ELEVENLABS_MODEL: ${{ inputs.model }}
         run: python tools/find_voice.py "$NAME" /tmp/voices
       - name: Push sample to the 'voices' branch
         run: |

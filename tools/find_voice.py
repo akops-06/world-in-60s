@@ -44,5 +44,6 @@ if not vid:
     vid = r.json()["voice_id"]
 print("VOICE_ID", vid)
 (out / "voice_id.txt").write_text(vid + "\n" + best["name"] + "\n")
-_elevenlabs(TEXT, out / "6-Tyler.mp3", voice_id=vid)
+tag = os.getenv("ELEVENLABS_MODEL", "v2").replace("eleven_", "")
+_elevenlabs(TEXT, out / f"6-Tyler-{tag}.mp3", voice_id=vid)
 print("sample ok")
