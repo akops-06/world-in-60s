@@ -26,6 +26,7 @@ class Clip:
     path: Path
     duration: float
     credit: str
+    title: str = ""  # human-readable description of the footage
 
 
 def _probe_duration(path: Path) -> float:
@@ -92,7 +93,8 @@ def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
         if dur < min_secs:
             continue
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
-        return Clip(dest, dur, f"{author[:80]} / Wikimedia Commons, {lic}")
+        title = re.sub(r"^File:|\.(webm|ogv|ogg|mp4|mpg|mpeg)$", "", p["title"], flags=re.I)
+        return Clip(dest, dur, f"{author[:80]} / Wikimedia Commons, {lic}", title.replace("_", " "))
     return None
 
 
@@ -118,7 +120,8 @@ def from_nasa(query: str, work: Path, min_secs: float = 4) -> Clip | None:
         dur = _probe_duration(dest)
         if dur >= min_secs:
             center = (item.get("data") or [{}])[0].get("center") or "NASA"
-            return Clip(dest, dur, f"{center} / NASA, public domain")
+            title = (item.get("data") or [{}])[0].get("title", "")
+            return Clip(dest, dur, f"{center} / NASA, public domain", title)
     return None
 
 

@@ -299,12 +299,28 @@ def _render_segment(seg: Segment, work: Path, idx: int, voice: str) -> Path:
     return out
 
 
-def _speaker_overlay(o: Image.Image, label: str) -> None:
+def _speaker_overlay(o: Image.Image, label: str, context: str = "") -> None:
     d = ImageDraw.Draw(o)
     f = _font(True, 40)
     tw = d.textlength(label, font=f)
     d.rounded_rectangle((70, 360, 70 + tw + 50, 430), radius=14, fill=(0, 0, 0, 190))
     d.text((95, 372), label, font=f, fill=WHITE)
+    if context:  # say where the clip is from, so it is never mistaken for today's remarks
+        fc = _font(False, 34)
+        lines = _wrap(d, "ARCHIVE: " + context, fc, W - 190)[:2]
+        y = 450
+        for line in lines:
+            d.text((72, y), line, font=fc, fill=MUTED, stroke_width=2, stroke_fill=(0, 0, 0))
+            y += 46
+
+
+def _archive_tag(o: Image.Image) -> None:
+    d = ImageDraw.Draw(o)
+    f = _font(True, 30)
+    text = "ARCHIVE FOOTAGE"
+    tw = d.textlength(text, font=f)
+    d.rounded_rectangle((W - 70 - tw - 36, 160, W - 70, 220), radius=10, fill=(0, 0, 0, 170))
+    d.text((W - 70 - tw - 18, 172), text, font=f, fill=MUTED)
 
 
 def render(script, out_path: Path, date_text: str, handle: str = "",
@@ -344,6 +360,9 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         sb = getattr(script, "soundbite", None)
         if sb and not offline:
             c = footage.find_clip(sb.video_query, work, min_secs=8)
+            if c and sb.speaker.split()[-1].lower() not in (c.title + c.credit).lower():
+                print(f"Soundbite clip {c.title!r} does not name {sb.speaker}; skipped")
+                c = None
             if c:
                 from . import soundbite
                 try:
@@ -368,6 +387,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
             photo0 = photo_for(0, script.category.lower() + " news")
         o = ov()
         _title_overlay(o, script.category, script.title)
+        if clip0:
+            _archive_tag(o)
         segs = [Segment(o, script.hook, photo0, clip0)]
         last = (clip0, photo0)
 
@@ -376,7 +397,7 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
             if sb_seg and i == 2:   # soundbite after the first beat
                 c, bite, label = sb_seg
                 o = ov()
-                _speaker_overlay(o, label)
+                _speaker_overlay(o, label, c.title[:120])
                 segs.append(Segment(o, clip=c, soundbite=bite))
                 step += 1
             c, p = visual(i, getattr(b, "video_query", ""), b.image_query)
@@ -385,11 +406,15 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
             last = (c, p)
             o = ov()
             _beat_overlay(o, b.on_screen, script.source_name)
+            if c:
+                _archive_tag(o)
             segs.append(Segment(o, b.narration, p, c))
 
         step = total - 1
         o = ov()
         _outro_overlay(o, handle)
+        if clip0:
+            _archive_tag(o)
         segs.append(Segment(o, script.outro, photo0, clip0))
 
         parts = [_render_segment(s, work, i, voice) for i, s in enumerate(segs)]

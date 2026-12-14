@@ -31,7 +31,18 @@ def speak(text: str, out: Path, voice: str = DEFAULT_VOICE, rate: str = "+8%") -
         except Exception as e:  # quota finished, outage... -> free voice so the Reel still goes out
             print(f"ElevenLabs failed, falling back to Edge TTS: {e}")
             alert(f"ElevenLabs failed, the free Edge voice was used instead: {e}")
-    asyncio.run(_speak(text, out, voice, rate))
+    import time
+    for attempt in range(3):
+        try:
+            asyncio.run(_speak(text, out, voice, rate))
+            return audio_duration(out)
+        except Exception as e:
+            print(f"Edge TTS attempt {attempt + 1} failed: {e}")
+            time.sleep(5 * (attempt + 1))
+    # Last resort: Google Translate voice, so the Reel still gets made.
+    from gtts import gTTS
+    alert("Edge TTS failed; used the Google fallback voice. Add/check ELEVENLABS_API_KEY for a better voice.")
+    gTTS(text, lang="en", tld="co.uk").save(str(out))
     return audio_duration(out)
 
 
