@@ -71,9 +71,12 @@ far beyond one country's fans.
 Judge by: how many people worldwide care, how surprising it is, and how
 much it is being reported and shared right now.
 
-The audience is international. Skip purely local news that matters only
-inside one country (a local crime, local politics, local celebrity gossip),
-unless it has gone viral or made headlines worldwide.
+The audience is international (mostly US, UK, Europe). Skip purely local news
+that matters only inside one country or region (a local crime, a factory
+accident, local politics, local celebrity gossip), even if it is tragic,
+unless it is a top headline on the world front pages of several major
+international outlets at the same time. Test: would most people in New York,
+London and Mumbai have heard of it today? If not, pick something else.
 
 Recently covered (do NOT pick these or the same story again):
 {recent}
@@ -92,7 +95,7 @@ outlet with its URL."""
 
 SCRIPT_PROMPT = """Turn these research notes into a script for a 55-60 second
 vertical news Reel in English. The full spoken text (hook + all beats + outro)
-must be 140-155 words.
+must be 130-145 words (it must fit in under 60 seconds).
 
 - The hook must make people stop scrolling in the first 2 seconds: a striking
   fact, number or question. No "Hello" or "Today we...".

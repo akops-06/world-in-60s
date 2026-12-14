@@ -12,6 +12,8 @@
 
 from __future__ import annotations
 
+import re
+
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -89,6 +91,13 @@ def _cover(img: Image.Image, w: int, h: int) -> Image.Image:
     return r.crop((x, y, x + w, y + h))
 
 
+EVENTISH = re.compile(
+    r"\b(visit|meeting|summit|conference|press|speech|statement|protest|rally|march|president|minister|"
+    r"chancellor|king|queen|prince|ceremony|official|interview|election|vote|war|attack|strike|riot|"
+    r"funeral|parade|talks|signing|delegation|session|parliament|congress|senate|debate|campaign|"
+    r"explosion|fire|flood|earthquake|accident|crash)\b", re.I)
+
+
 def resolve_visual(kind: str, query: str, work: Path, space: bool, credits: list[str]) -> Shot | None:
     kind = (kind or "thing").lower()
     if not query:
@@ -109,8 +118,12 @@ def resolve_visual(kind: str, query: str, work: Path, space: bool, credits: list
             credits.append(p.credit)
             return Shot(photo=p.image, tag="FILE PHOTO")
         return None
-    # place / thing
+    # place / thing: old footage of a DIFFERENT event (a visit, a summit, a protest...) would mislead,
+    # so only neutral footage of the place/thing itself is allowed.
     c = footage.find_clip(query, work, space=space)
+    if c and EVENTISH.search(f"{c.title} {c.credit}"):
+        print(f"Skipped file footage that shows another event: {c.title}")
+        c = None
     if c:
         credits.append(c.credit)
         return Shot(clip=c, tag="FILE FOOTAGE")

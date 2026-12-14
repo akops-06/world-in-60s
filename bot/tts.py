@@ -78,7 +78,8 @@ def _elevenlabs(text: str, out: Path, voice_id: str | None = None, model: str | 
             "text": text,
             "model_id": model,
             "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25,
-                               "use_speaker_boost": True, "speed": 1.04},
+                               "use_speaker_boost": True,
+                               "speed": float(os.getenv("ELEVENLABS_SPEED") or 1.1)},
         },
         timeout=180,
     )
