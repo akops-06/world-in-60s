@@ -43,7 +43,7 @@ class ReelScript(BaseModel):
     title: str = Field(description="Punchy on-screen headline, max 8 words")
     title_visual: Visual = Field(description="Opening shot: usually the event itself, or its main person")
     hook: str = Field(description="First spoken line, max 15 words. Must create curiosity in the first 2 seconds")
-    beats: list[Beat] = Field(description="4-5 beats: what happened, key details, background, why it matters globally")
+    beats: list[Beat] = Field(description="4-5 beats (weekly recap: one per story, 5-6): what happened, key details, background, why it matters globally")
     soundbite: Soundbite | None = Field(
         default=None,
         description="Optional: a key person whose own words about THIS story (any language) should be heard. "
@@ -64,7 +64,10 @@ world is talking about, or will be: the story people would stop scrolling for.
 There is no fixed topic list. It can be anything with global reach: politics,
 a war, a summit, a billionaire's move, a tech or AI breakthrough, a space
 mission, a scientific discovery, a market crash, a disaster, a record, a
-bizarre or surprising event that went viral worldwide, a cultural moment...
+bizarre or surprising event that went viral worldwide, a cultural moment,
+sport (football, the World Cup, Champions League, F1, Olympics, tennis, NBA,
+a record transfer or a star's big moment)... Sport only when it is big news
+far beyond one country's fans.
 Judge by: how many people worldwide care, how surprising it is, and how
 much it is being reported and shared right now.
 
@@ -101,6 +104,9 @@ must be 140-155 words.
 - Visuals must be REAL footage or photos and must never mislead: each beat
   shows exactly the person, place, thing or event its narration talks about.
   Never ask for footage of a different or older event to illustrate this one.
+- Sports: match and broadcast footage is copyrighted and will not be found.
+  Use 'person' visuals for the players and coaches, 'place' for stadiums and
+  'event' only for the opening shot.
 - If a soundbite is set, an ~10 second clip of that person speaking will be
   played (with English subtitles) after the first beat, so the narration
   should lead into it (e.g. "Here is what he said.").
@@ -109,9 +115,52 @@ Research notes:
 {notes}"""
 
 
-def _research(client: anthropic.Anthropic, today: str, recent: list[str]) -> str:
+WEEKLY_RESEARCH_PROMPT = """Today is {today}. You are the editor of "Globe 60sec" (@globe60sec), an
+English-language Instagram account about the world's biggest stories.
+
+Make this week's recap: search the web and pick the 5 or 6 biggest global
+stories of the last 7 days, the ones the whole world talked about. Mix the
+kinds of story (politics, conflict, economy, tech, science, space, sport,
+culture, viral moments). Skip purely local news.
+
+Stories we posted this week (useful hints, but choose by global impact):
+{recent}
+
+Rules:
+- Only stories confirmed by major outlets (Reuters, AP, BBC, Bloomberg, The
+  Guardian, Al Jazeera, NYT, FT, etc.). Cross-check key facts.
+- Strictly factual and neutral. Attribute claims to who made them.
+
+For each story write short notes: what happened, the day, key names and
+numbers, why it matters, and the source outlet with its URL. Order them
+from biggest to smallest."""
+
+WEEKLY_SCRIPT_PROMPT = """Turn these notes into a script for a weekly recap Reel
+in English, 75-90 seconds long. The full spoken text (hook + all beats + outro)
+must be 190-220 words.
+
+- title: "THE WEEK IN 60" style headline, max 8 words.
+- hook: max 15 words, a striking line about the week. No "Hello".
+- One beat per story (5-6 beats). on_screen names the story in max 5 words.
+  narration is 2 short sentences: what happened and why it matters.
+- No soundbite.
+- Visuals must be REAL photos and must never mislead. Most stories are
+  several days old, so prefer 'person' (the main person), 'place' or 'thing'
+  visuals; use 'event' only for something from the last 2 days. Sports match
+  footage is copyrighted: use the player as a 'person' visual.
+- source_name / source_url: the outlet of the biggest story.
+- Short sentences, nothing a TTS voice would mispronounce. Keep every fact
+  exactly as in the notes. Neutral tone.
+- outro: max 15 words, ending with 'Follow for more.'
+
+Notes:
+{notes}"""
+
+
+def _research(client: anthropic.Anthropic, today: str, recent: list[str], weekly: bool = False) -> str:
     recent_txt = "\n".join(f"- {r}" for r in recent) or "- (none)"
-    messages = [{"role": "user", "content": RESEARCH_PROMPT.format(today=today, recent=recent_txt)}]
+    prompt = WEEKLY_RESEARCH_PROMPT if weekly else RESEARCH_PROMPT
+    messages = [{"role": "user", "content": prompt.format(today=today, recent=recent_txt)}]
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
 
     for _ in range(5):  # resume pause_turn a few times at most
@@ -137,12 +186,13 @@ def _research(client: anthropic.Anthropic, today: str, recent: list[str]) -> str
     return notes
 
 
-def _script(client: anthropic.Anthropic, notes: str) -> ReelScript:
+def _script(client: anthropic.Anthropic, notes: str, weekly: bool = False) -> ReelScript:
+    prompt = WEEKLY_SCRIPT_PROMPT if weekly else SCRIPT_PROMPT
     response = client.messages.parse(
         model=MODEL,
         max_tokens=16000,
         output_config={"effort": "low"},
-        messages=[{"role": "user", "content": SCRIPT_PROMPT.format(notes=notes)}],
+        messages=[{"role": "user", "content": prompt.format(notes=notes)}],
         output_format=ReelScript,
     )
     if response.stop_reason == "refusal" or response.parsed_output is None:
@@ -150,7 +200,7 @@ def _script(client: anthropic.Anthropic, notes: str) -> ReelScript:
     return response.parsed_output
 
 
-def build_script(today: dt.date, recent: list[str]) -> tuple[ReelScript, str]:
+def build_script(today: dt.date, recent: list[str], weekly: bool = False) -> tuple[ReelScript, str]:
     client = anthropic.Anthropic()
-    notes = _research(client, today.strftime("%A, %d %B %Y"), recent)
-    return _script(client, notes), notes
+    notes = _research(client, today.strftime("%A, %d %B %Y"), recent, weekly)
+    return _script(client, notes, weekly), notes

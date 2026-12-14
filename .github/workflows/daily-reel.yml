@@ -2,14 +2,19 @@ name: Daily news Reel
 
 on:
   schedule:
-    - cron: "0 7 * * *"    # slot 1: 10:00 Türkiye
-    - cron: "0 17 * * *"   # slot 2: 20:00 Türkiye (only if REELS_PER_DAY >= 2)
+    - cron: "0 13 * * *"   # slot 1: 16:00 Türkiye = 09:00 New York, 13:00 London
+    - cron: "0 23 * * *"   # slot 2: 02:00 Türkiye = 18:00 New York (only if REELS_PER_DAY >= 2)
+    - cron: "0 19 * * 0"   # weekly recap: Sunday 22:00 Türkiye = 14:00 New York
   workflow_dispatch:
     inputs:
       publish:
         description: "Publish to Instagram (true/false). Empty = use repo variable PUBLISH"
         required: false
         default: ""
+      mode:
+        description: "daily or weekly"
+        required: false
+        default: "daily"
       script:
         description: "Optional: render a ready script instead of researching, e.g. examples/g20-miami.json"
         required: false
@@ -25,6 +30,9 @@ concurrency:
 
 jobs:
   reel:
+    # Scheduled runs only happen once the repo variable PUBLISH is 'true'.
+    # Until then nothing runs (and nothing is posted) unless started by hand.
+    if: github.event_name != 'schedule' || vars.PUBLISH == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -60,7 +68,8 @@ jobs:
           BRAND: ${{ vars.BRAND }}
           TTS_VOICE: ${{ vars.TTS_VOICE }}
           REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '2' }}
-          RUN_SLOT: ${{ github.event.schedule == '0 17 * * *' && '2' || '1' }}
+          RUN_SLOT: ${{ github.event.schedule == '0 23 * * *' && '2' || '1' }}
+          MODE: ${{ github.event.schedule == '0 19 * * 0' && 'weekly' || github.event.inputs.mode || 'daily' }}
           PUBLISH: ${{ github.event.inputs.publish || vars.PUBLISH || 'false' }}
           SCRIPT: ${{ github.event.inputs.script }}
         run: python -m bot.main ${SCRIPT:+--script "$SCRIPT"}

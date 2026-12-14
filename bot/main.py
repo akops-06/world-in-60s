@@ -7,7 +7,8 @@ Usage:
 Env:
   REELS_PER_DAY  2 (default) or 1. The workflow runs twice a day; the second
                  run exits early unless REELS_PER_DAY >= 2.
-  RUN_SLOT       Set by the workflow: 1 for the morning run, 2 for the evening run.
+  RUN_SLOT       Set by the workflow: 1 for the first daily run, 2 for the second.
+  MODE           "weekly" = a 75-90 s recap of the week's 5-6 biggest stories.
 """
 
 from __future__ import annotations
@@ -49,9 +50,10 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("output"))
     args = ap.parse_args()
 
+    weekly = (os.getenv("MODE") or "").strip().lower() == "weekly"
     slot = int(os.getenv("RUN_SLOT") or 1)
     per_day = int(os.getenv("REELS_PER_DAY") or 2)
-    if slot > per_day:
+    if not weekly and slot > per_day:
         print(f"Slot {slot} skipped (REELS_PER_DAY={per_day}).")
         return 0
 
@@ -63,8 +65,11 @@ def main() -> int:
     if args.script:
         script = ReelScript.model_validate_json(args.script.read_text())
     else:
-        recent = [f"{h['date']}: [{h['category']}] {h['title']}" for h in history[-14:]]
-        script, notes = build_script(now.date(), recent)
+        recent = [f"{h['date']}: [{h['category']}] {h['title']}" for h in history[-14:]
+                  if h.get("category") != "WEEKLY"]
+        script, notes = build_script(now.date(), recent, weekly)
+        if weekly:
+            script.category = "WEEKLY"
         (args.out / f"{stamp}-notes.md").write_text(notes)
     (args.out / f"{stamp}-script.json").write_text(script.model_dump_json(indent=2))
 
