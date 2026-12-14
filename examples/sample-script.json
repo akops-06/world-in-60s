@@ -1,0 +1,39 @@
+{
+  "category": "SPACE",
+  "title": "Sample: First Crewed Moon Landing in 50 Years",
+  "hook": "For the first time in over fifty years, humans are about to walk on the Moon again.",
+  "beats": [
+    {
+      "on_screen": "Crew lands near the south pole",
+      "narration": "A four person crew touched down near the lunar south pole early this morning. It is the first crewed landing since nineteen seventy two.",
+      "image_query": "Apollo lunar module"
+    },
+    {
+      "on_screen": "Searching for water ice",
+      "narration": "The landing site was chosen for one reason. Scientists believe the craters there hold frozen water. That water could one day become drinking water, oxygen and even rocket fuel.",
+      "image_query": "Shackleton crater"
+    },
+    {
+      "on_screen": "A new space race",
+      "narration": "The mission comes as several countries race to build bases on the Moon. Each wants access to the same resources at the pole.",
+      "image_query": "Lunar base concept"
+    },
+    {
+      "on_screen": "Why it matters",
+      "narration": "A permanent base would make the Moon a stepping stone to Mars. It could also shape who sets the rules for space in the coming decades.",
+      "image_query": "Mars planet"
+    }
+  ],
+  "outro": "The crew stays on the surface for a week. Follow for more.",
+  "source_name": "Reuters",
+  "source_url": "https://www.reuters.com",
+  "caption": "Humans are back on the Moon after more than 50 years. Here's why the south pole matters.",
+  "hashtags": [
+    "space",
+    "moon",
+    "worldnews",
+    "science",
+    "news"
+  ],
+  "title_image_query": "Moon south pole"
+}

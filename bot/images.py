@@ -1,0 +1,114 @@
+"""Find a free-to-use photo for a search query.
+
+Only real photographs, never generated graphics. Order:
+Wikimedia Commons (real people, places, events; only licenses that allow
+commercial reuse) -> NASA Image Library (space/science, public domain)
+-> Pexels stock photos (if PEXELS_API_KEY is set) -> None.
+Every image comes with a credit line that goes into the Instagram caption.
+"""
+
+from __future__ import annotations
+
+import io
+import os
+import re
+from dataclasses import dataclass
+
+import requests
+from PIL import Image
+
+UA = {"User-Agent": "reels-news-bot/1.0 (https://github.com/; daily news reels)"}
+OK_LICENSES = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by(-sa)?[ -]?\d)", re.I)
+BAD_LICENSES = re.compile(r"\b(nc|nd)\b", re.I)
+
+
+@dataclass
+class Photo:
+    image: Image.Image
+    credit: str  # "Author / Source, License"
+
+
+def _strip_html(s: str) -> str:
+    return re.sub(r"<[^>]+>", "", s or "").strip()
+
+
+def _download(url: str) -> Image.Image:
+    r = requests.get(url, headers=UA, timeout=60)
+    r.raise_for_status()
+    return Image.open(io.BytesIO(r.content)).convert("RGB")
+
+
+def from_commons(query: str) -> Photo | None:
+    params = {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 10,
+        "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600,
+    }
+    r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
+    r.raise_for_status()
+    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
+        if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
+            continue
+        if info.get("width", 0) < 800 or info.get("height", 0) < 600:
+            continue
+        try:
+            img = _download(info.get("thumburl") or info["url"])
+        except Exception:
+            continue
+        author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
+        return Photo(img, f"{author[:80]} / Wikimedia Commons, {lic}")
+    return None
+
+
+def from_nasa(query: str) -> Photo | None:
+    """NASA Image Library: real space/science photos, generally public domain."""
+    r = requests.get("https://images-api.nasa.gov/search",
+                     params={"q": query, "media_type": "image"}, headers=UA, timeout=30)
+    r.raise_for_status()
+    for item in r.json().get("collection", {}).get("items", [])[:5]:
+        href = (item.get("links") or [{}])[0].get("href", "")
+        if not href:
+            continue
+        data = (item.get("data") or [{}])[0]
+        for url in (href.replace("~thumb", "~large"), href):
+            try:
+                img = _download(url)
+            except Exception:
+                continue
+            if img.width >= 800:
+                return Photo(img, f"{data.get('center') or 'NASA'} / NASA, public domain")
+    return None
+
+
+def from_pexels(query: str) -> Photo | None:
+    key = os.getenv("PEXELS_API_KEY")
+    if not key:
+        return None
+    r = requests.get("https://api.pexels.com/v1/search",
+                     params={"query": query, "orientation": "portrait", "per_page": 1},
+                     headers={"Authorization": key}, timeout=30)
+    r.raise_for_status()
+    photos = r.json().get("photos", [])
+    if not photos:
+        return None
+    p = photos[0]
+    return Photo(_download(p["src"]["large2x"]), f"{p['photographer']} / Pexels")
+
+
+def find_photo(query: str, space: bool = False) -> Photo | None:
+    sources = (from_nasa, from_commons, from_pexels) if space else (from_commons, from_nasa, from_pexels)
+    # Try the exact query, then a shorter one (first 2 words) before giving up.
+    for q in dict.fromkeys([query, " ".join(query.split()[:2])]):
+        for source in sources:
+            try:
+                photo = source(q)
+            except Exception as e:
+                print(f"Image search failed ({source.__name__}, {q!r}): {e}")
+                continue
+            if photo:
+                return photo
+    return None

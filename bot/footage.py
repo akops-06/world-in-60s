@@ -1,0 +1,138 @@
+"""Find real, reusable video footage.
+
+Sources (only footage whose license allows commercial reuse):
+- Wikimedia Commons videos: public domain (e.g. White House, US military, NASA),
+  CC0, CC BY, CC BY-SA (e.g. Kremlin.ru, many government channels).
+- NASA Image and Video Library (public domain).
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+import requests
+
+from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html
+
+MAX_BYTES = 200 * 1024 * 1024
+
+
+@dataclass
+class Clip:
+    path: Path
+    duration: float
+    credit: str
+
+
+def _probe_duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                        "-of", "default=nw=1:nk=1", str(path)], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def _download(url: str, dest: Path) -> Path | None:
+    with requests.get(url, headers=UA, stream=True, timeout=120) as r:
+        if not r.ok:
+            return None
+        size = 0
+        with dest.open("wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                size += len(chunk)
+                if size > MAX_BYTES:
+                    return None
+                f.write(chunk)
+    return dest
+
+
+def _best_derivative(info: dict) -> str:
+    """Prefer a ~720p transcode (smaller, faster) over the original upload."""
+    derivs = info.get("derivatives") or []
+    scored = []
+    for d in derivs:
+        if not str(d.get("type", "")).startswith("video/"):
+            continue
+        h = int(d.get("height") or 0)
+        if h >= 360:
+            scored.append((abs(h - 720), d["src"]))
+    return min(scored)[1] if scored else info["url"]
+
+
+def from_commons(query: str, work: Path, min_secs: float = 4) -> Clip | None:
+    params = {
+        "action": "query", "format": "json", "generator": "search",
+        "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video", "gsrlimit": 10,
+        "prop": "videoinfo", "viprop": "url|size|extmetadata|derivatives",
+    }
+    r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
+    r.raise_for_status()
+    pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    for p in pages:
+        info = (p.get("videoinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
+        if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
+            continue
+        if int(info.get("size") or 0) > MAX_BYTES * 4:
+            continue
+        name = re.sub(r"[^A-Za-z0-9]+", "_", p["title"])[:60]
+        dest = work / f"commons_{name}.video"
+        try:
+            if not _download(_best_derivative(info), dest):
+                continue
+        except Exception:
+            continue
+        dur = _probe_duration(dest)
+        if dur < min_secs:
+            continue
+        author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
+        return Clip(dest, dur, f"{author[:80]} / Wikimedia Commons, {lic}")
+    return None
+
+
+def from_nasa(query: str, work: Path, min_secs: float = 4) -> Clip | None:
+    r = requests.get("https://images-api.nasa.gov/search",
+                     params={"q": query, "media_type": "video"}, headers=UA, timeout=30)
+    r.raise_for_status()
+    for item in r.json().get("collection", {}).get("items", [])[:5]:
+        try:
+            files = requests.get(item["href"], headers=UA, timeout=30).json()
+        except Exception:
+            continue
+        mp4s = [f for f in files if f.endswith(".mp4")]
+        pick = next((f for k in ("~mobile", "~medium", "~small", "~orig") for f in mp4s if k in f), None)
+        if not pick:
+            continue
+        dest = work / f"nasa_{abs(hash(pick)) % 10**8}.mp4"
+        try:
+            if not _download(pick.replace("http://", "https://"), dest):
+                continue
+        except Exception:
+            continue
+        dur = _probe_duration(dest)
+        if dur >= min_secs:
+            center = (item.get("data") or [{}])[0].get("center") or "NASA"
+            return Clip(dest, dur, f"{center} / NASA, public domain")
+    return None
+
+
+def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4) -> Clip | None:
+    if os.getenv("NO_FOOTAGE") == "1":
+        return None
+    sources = (from_nasa, from_commons) if space else (from_commons, from_nasa)
+    for source in sources:
+        try:
+            clip = source(query, work, min_secs)
+        except Exception as e:
+            print(f"Footage search failed ({source.__name__}, {query!r}): {e}")
+            continue
+        if clip:
+            print(f"Footage for {query!r}: {clip.path.name} ({clip.duration:.0f}s)")
+            return clip
+    return None

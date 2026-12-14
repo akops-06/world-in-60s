@@ -1,0 +1,95 @@
+name: Daily news Reel
+
+on:
+  schedule:
+    - cron: "0 7 * * *"    # slot 1: 10:00 Türkiye
+    - cron: "0 17 * * *"   # slot 2: 20:00 Türkiye (only if REELS_PER_DAY >= 2)
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to Instagram (true/false). Empty = use repo variable PUBLISH"
+        required: false
+        default: ""
+      script:
+        description: "Optional: render a ready script instead of researching, e.g. examples/g20-miami.json"
+        required: false
+        default: ""
+
+permissions:
+  contents: write   # to commit data/history.json (avoids repeating stories)
+  issues: write     # to open an alert issue (GitHub emails you)
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-inter
+
+      - run: pip install -r requirements.txt
+
+      - name: Cache speech-to-text model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Research, render and publish
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          IG_HANDLE: ${{ vars.IG_HANDLE }}
+          BRAND: ${{ vars.BRAND }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          REELS_PER_DAY: ${{ vars.REELS_PER_DAY || '1' }}
+          RUN_SLOT: ${{ github.event.schedule == '0 17 * * *' && '2' || '1' }}
+          PUBLISH: ${{ github.event.inputs.publish || vars.PUBLISH || 'false' }}
+          SCRIPT: ${{ github.event.inputs.script }}
+        run: python -m bot.main ${SCRIPT:+--script "$SCRIPT"}
+
+      - name: Save story history
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+            git add data/history.json
+            git commit -m "Update story history [skip ci]"
+            git push
+          fi
+
+      - name: Alert by GitHub issue (you get an e-mail)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          body=""
+          [ -f output/alerts.txt ] && body="$(cat output/alerts.txt)"
+          [ "$JOB_STATUS" != "success" ] && body="$body"$'\n'"- The run FAILED, today's Reel was not posted."
+          if [ -n "$body" ]; then
+            gh issue create --title "Reels bot alert $(date -u +%F)" --body "$body"$'\n\n'"Run: $RUN_URL"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reel-${{ github.run_id }}
+          path: output/
+          retention-days: 14
