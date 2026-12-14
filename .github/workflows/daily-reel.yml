@@ -73,6 +73,18 @@ jobs:
             git push
           fi
 
+      - name: Publish preview to the 'previews' branch
+        if: success()
+        run: |
+          mkdir -p /tmp/prev && cp output/*.mp4 output/*.jpg output/*-caption.txt /tmp/prev/ 2>/dev/null || true
+          f=$(ls output/*.mp4 | head -1)
+          for t in 1 6 12 20 30 40 50; do
+            ffmpeg -loglevel error -ss $t -i "$f" -frames:v 1 -vf scale=360:-1 /tmp/prev/still-$t.jpg || true
+          done
+          cd /tmp/prev && git init -q -b previews && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898699+github-actions[bot]@users.noreply.github.com" commit -qm "Preview ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" previews
+
       - name: Alert by GitHub issue (you get an e-mail)
         if: always()
         env:
