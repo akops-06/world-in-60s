@@ -104,7 +104,7 @@ def resolve_visual(kind: str, query: str, work: Path, space: bool, credits: list
             return Shot(photo=p.image)
         return None
     if kind == "person":
-        p = images.find_photo(query, space=space)
+        p = images.find_photo(query, person=True)
         if p:
             credits.append(p.credit)
             return Shot(photo=p.image, tag="FILE PHOTO")
@@ -308,7 +308,10 @@ def _bg_input(shot: Shot, dur: float, work: Path, idx: int, start: float | None 
         ss = start if start is not None else \
             (shot.clip.duration * 0.15 if shot.clip.duration > dur * 1.6 else 0)
         args = (["-stream_loop", "-1"] if loop else []) + ["-ss", f"{ss:.2f}", "-i", str(shot.clip.path)]
-        filt = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        # Vertical social videos (e.g. White House) carry their own title text at the
+        # top and bottom: cut those bands off so they don't clash with ours.
+        trim = "crop=iw:ih*0.66:0:ih*0.20," if _is_vertical(shot.clip.path) else ""
+        filt = (f"[0:v]{trim}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                 f"setsar=1,fps={FPS}[bg]")
         return args, filt
     img = shot.photo if shot.photo is not None else _gradient_bg()
@@ -322,6 +325,16 @@ def _bg_input(shot: Shot, dur: float, work: Path, idx: int, start: float | None 
     args = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", p.name]
     filt = f"[0:v]crop={2 * W}:{2 * H}:x='{xexpr}':y='{dy}/2',scale={W}:{H},setsar=1,fps={FPS}[bg]"
     return args, filt
+
+
+def _is_vertical(path: Path) -> bool:
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                        "stream=width,height", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    try:
+        w, h = (int(x) for x in r.stdout.strip().split(",")[:2])
+        return h > w
+    except ValueError:
+        return False
 
 
 def _render_segment(seg: Segment, work: Path, idx: int) -> Path:

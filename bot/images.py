@@ -82,23 +82,33 @@ def commons_search(params: dict) -> list[dict]:
     return []
 
 
-def from_commons(query: str, recent_days: int | None = None) -> Photo | None:
+def from_commons(query: str, recent_days: int | None = None, person: bool = False) -> Photo | None:
+    """person=True: the file name must contain the person's surname, portraits first."""
     params = {
         "action": "query", "format": "json", "generator": "search",
-        "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 10,
+        "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 20 if person else 10,
         "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600,
     }
+    surname = query.split()[-1].lower() if person else ""
+    candidates = []
     for p in commons_search(params):
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
         if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
             continue
-        if info.get("width", 0) < 800 or info.get("height", 0) < 600:
+        w, h = info.get("width", 0), info.get("height", 0)
+        if w < 800 and h < 800:
             continue
         date = commons_date(meta)
         if recent_days is not None and not is_recent(date, recent_days):
             continue
+        if person and surname not in p["title"].lower():
+            continue
+        # people: prefer portrait-shaped photos (usually one face, well framed)
+        rank = (0 if (not person or h >= 0.9 * w) else 1, p.get("index", 99))
+        candidates.append((rank, p, info, meta, lic, date))
+    for _, p, info, meta, lic, date in sorted(candidates, key=lambda c: c[0]):
         try:
             img = _download(info.get("thumburl") or info["url"])
         except Exception as e:
@@ -145,13 +155,19 @@ def from_pexels(query: str) -> Photo | None:
 
 
 def find_photo(query: str, space: bool = False, recent_days: int | None = None,
-               allow_stock: bool = False) -> Photo | None:
+               allow_stock: bool = False, person: bool = False) -> Photo | None:
     """recent_days: only accept photos taken in the last N days (photos of the event itself)."""
     if recent_days is not None:
         try:
             return from_commons(query, recent_days)
         except Exception as e:
             print(f"Image search failed (recent, {query!r}): {e}")
+            return None
+    if person:
+        try:
+            return from_commons(query, person=True)
+        except Exception as e:
+            print(f"Image search failed (person, {query!r}): {e}")
             return None
     # NASA only for space/science stories, otherwise it returns unrelated space photos.
     sources = (from_nasa, from_commons) if space else (from_commons,)
