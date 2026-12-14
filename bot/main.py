@@ -82,8 +82,15 @@ def main() -> int:
     entry = {"date": now.date().isoformat(), "category": script.category,
              "title": script.title, "published": False}
     if os.getenv("PUBLISH", "false").lower() == "true":
-        from .instagram import publish_reel
-        media_id = publish_reel(mp4, caption, os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"])
+        from . import instagram
+        ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+        if (os.getenv("IG_LOGIN") or "instagram") == "facebook":
+            media_id = instagram.publish_reel(mp4, caption, ig_id, token)
+        else:
+            from .hosting import publish_file
+            url = publish_file(mp4, f"reel-{stamp}")
+            print(f"Public video URL: {url}")
+            media_id = instagram.publish_reel_from_url(url, caption, ig_id, token)
         print(f"Published Reel: {media_id}")
         entry.update(published=True, media_id=media_id)
     else:

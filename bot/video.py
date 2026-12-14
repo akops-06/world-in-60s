@@ -390,7 +390,6 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         if clip0:
             _archive_tag(o)
         segs = [Segment(o, script.hook, photo0, clip0)]
-        last = (clip0, photo0)
 
         for i, b in enumerate(script.beats, 1):
             step += 1
@@ -402,8 +401,9 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                 step += 1
             c, p = visual(i, getattr(b, "video_query", ""), b.image_query)
             if not c and p is None:
-                c, p = last          # nothing found: keep the previous visual
-            last = (c, p)
+                # Nothing found: never reuse a picture of someone else; use a neutral blur.
+                base = photo0 or _gradient_bg()
+                p = base.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(6)).resize((W, H))
             o = ov()
             _beat_overlay(o, b.on_screen, script.source_name)
             if c:

@@ -46,7 +46,8 @@ def _download(url: str) -> Image.Image:
 def commons_search(params: dict) -> list[dict]:
     """Commons API search with retries; logs API errors instead of hiding them."""
     import time
-    for attempt in range(3):
+    for attempt in range(4):
+        time.sleep(1.5)  # be gentle: Commons search throttles bursts
         try:
             r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
             if r.status_code == 429:
@@ -59,7 +60,7 @@ def commons_search(params: dict) -> list[dict]:
             return sorted(pages.values(), key=lambda p: p.get("index", 99))
         except Exception as e:
             print(f"Commons search error (try {attempt + 1}): {e}")
-            time.sleep(4 * (attempt + 1))
+            time.sleep(10 * 2 ** attempt)
     return []
 
 
