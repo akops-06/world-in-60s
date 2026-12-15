@@ -13,7 +13,10 @@ voices = [v for v in (os.getenv("VOICES") or "").split(",") if v.strip()]
 if voices:
     for v in voices:
         vid, _, name = v.partition(":")
+        name, _, speed = name.partition("@")
         os.environ["ELEVENLABS_VOICE_ID"] = vid.strip()
+        if speed:
+            os.environ["ELEVENLABS_SPEED"] = speed
         try:
             s = speak(text, out / f"{name.strip() or vid}.mp3")
             print(f"{name}: {s.duration:.1f}s")
