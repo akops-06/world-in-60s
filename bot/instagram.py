@@ -17,7 +17,7 @@ from pathlib import Path
 
 import requests
 
-API_VERSION = "v21.0"
+API_VERSION = "v26.0"
 GRAPH = f"https://graph.facebook.com/{API_VERSION}"
 RUPLOAD = f"https://rupload.facebook.com/ig-api-upload/{API_VERSION}"
 
@@ -79,11 +79,13 @@ def publish_reel(video: Path, caption: str, ig_user_id: str, token: str,
         headers=auth, timeout=60,
     ))
     cid = container["id"]
+    print(f"Container: {container}")
+    upload_url = container.get("uri") or f"{RUPLOAD}/{cid}"
 
     # 2) Upload the bytes
     data = video.read_bytes()
     _check(requests.post(
-        f"{RUPLOAD}/{cid}",
+        upload_url,
         headers={**auth, "offset": "0", "file_size": str(len(data))},
         data=data, timeout=600,
     ))
