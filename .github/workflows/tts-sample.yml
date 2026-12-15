@@ -1,0 +1,22 @@
+name: TTS sample
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install requests edge-tts gTTS
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+        run: python tools/tts_sample.py /tmp/ts
+      - name: Push to the 'tts-sample' branch
+        run: |
+          cd /tmp/ts && git init -q -b tts-sample && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898699+github-actions[bot]@users.noreply.github.com" commit -qm "TTS sample"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tts-sample

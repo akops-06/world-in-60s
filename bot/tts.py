@@ -70,17 +70,22 @@ def _elevenlabs(text: str, out: Path, voice_id: str | None = None, model: str | 
 
     voice_id = voice_id or os.getenv("ELEVENLABS_VOICE_ID") or DEFAULT_ELEVEN_VOICE
     model = model or os.getenv("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
+    key = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}
+    # Use the voice's own recommended settings (what its creator tuned it for); only adjust speed.
+    settings = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}
+    try:
+        r = requests.get(f"https://api.elevenlabs.io/v1/voices/{voice_id}/settings", headers=key, timeout=30)
+        if r.ok:
+            settings.update({k: v for k, v in r.json().items() if v is not None})
+    except requests.RequestException:
+        pass
+    settings["speed"] = float(os.getenv("ELEVENLABS_SPEED") or 1.1)
+    print(f"ElevenLabs voice {voice_id} settings: {settings}")
     resp = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         params={"output_format": "mp3_44100_128"},
-        headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
-        json={
-            "text": text,
-            "model_id": model,
-            "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25,
-                               "use_speaker_boost": True,
-                               "speed": float(os.getenv("ELEVENLABS_SPEED") or 1.15)},
-        },
+        headers=key,
+        json={"text": text, "model_id": model, "voice_settings": settings},
         timeout=180,
     )
     if not resp.ok:
