@@ -1,5 +1,8 @@
 name: TTS sample
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: "comma separated ElevenLabs models", required: false, default: "eleven_multilingual_v2"}
 permissions:
   contents: write
 jobs:
@@ -14,6 +17,7 @@ jobs:
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          MODELS: ${{ inputs.models }}
         run: python tools/tts_sample.py /tmp/ts
       - name: Push to the 'tts-sample' branch
         run: |
