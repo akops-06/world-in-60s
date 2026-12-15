@@ -84,12 +84,16 @@ def publish_reel(video: Path, caption: str, ig_user_id: str, token: str,
 
     # 2) Upload the bytes
     data = video.read_bytes()
-    _check(requests.post(
-        upload_url,
-        headers={**auth, "offset": "0", "file_size": str(len(data)),
-                 "Content-Type": "application/octet-stream"},
-        data=data, timeout=600,
-    ))
+    up = requests.post(upload_url, headers={**auth, "offset": "0", "file_size": str(len(data))},
+                       data=data, timeout=600)
+    if not up.ok:
+        print("Upload failed:", up.status_code, up.text, dict(up.headers))
+        st = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status"}, headers=auth, timeout=60)
+        print("Container status:", st.text)
+        me = requests.get(f"{GRAPH}/{ig_user_id}", params={"fields": "username,account_type"}, headers=auth,
+                          timeout=60)
+        print("Account:", me.text)
+    _check(up)
 
     # 3) Wait for processing
     deadline = time.time() + timeout_s
