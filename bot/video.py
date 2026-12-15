@@ -463,7 +463,7 @@ def _bg_input(shot: Shot, dur: float, work: Path, idx: int, start: float | None 
         if _is_vertical(cp):
             # Keep only the footage strip (their title above, subtitles/logo below are cut),
             # shown full width over a blurred copy of itself.
-            filt = (f"[0:v]crop=iw:ih*0.42:0:ih*0.22,setsar=1,split[a][b];"
+            filt = (f"[0:v]crop=iw:ih*0.27:0:ih*0.345,setsar=1,split[a][b];"
                     f"[a]scale={W // 4}:{MEDIA_H // 4}:force_original_aspect_ratio=increase,"
                     f"crop={W // 4}:{MEDIA_H // 4},boxblur=12:2,scale={W}:{MEDIA_H}[blur];"
                     f"[b]scale={W}:-2[fg];[blur][fg]overlay=0:(H-h)/2,setsar=1,fps={FPS},"
