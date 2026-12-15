@@ -1,0 +1,5 @@
+voice_id: MnXpgT0t34GbXS2z7PH2
+name: Alan - Deep & Smooth Commercial Narrator
+category: professional
+description: A deep, smooth, and confident male voice with a rich, warm, resonant tone. Natural, conversational, charismatic, and persuasive. Ideal for commercials, advertisements, social media, UGC ads, product promotions, brand marketing, radio, TV ads, and sales videos. Versatile delivery from energetic to calm, authoritative, and sophisticated. Perfect for corporate narration, luxury brands, cinematic voiceovers, promotional content, and authentic storytelling.
+labels: {'accent': 'american', 'use_case': 'advertisement', 'gender': 'male', 'age': 'middle_aged', 'descriptive': 'professional', 'language': 'en'}
