@@ -7,7 +7,7 @@ on:
       caption_file: {description: "Approved caption file in the repo, e.g. captions/g20-v2.txt", required: false, default: ""}
       via_url: {description: "1 = let Meta fetch a temporary public copy instead of direct upload", required: false, default: "0"}
 permissions:
-  contents: read
+  contents: write
 concurrency: {group: publish, cancel-in-progress: false}
 jobs:
   publish:
@@ -24,4 +24,5 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           VIA_URL: ${{ inputs.via_url }}
           CAPTION_FILE: ${{ inputs.caption_file }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python tools/publish_preview.py "prev/${{ inputs.stamp }}.mp4" "prev/${{ inputs.stamp }}-caption.txt"

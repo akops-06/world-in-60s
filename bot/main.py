@@ -90,7 +90,13 @@ def main() -> int:
         from . import instagram
         ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
         if instagram.login_kind(token) == "facebook":
-            media_id = instagram.publish_reel(mp4, caption, ig_id, token)
+            try:
+                media_id = instagram.publish_reel(mp4, caption, ig_id, token)
+            except Exception as e:  # Meta sometimes refuses direct uploads -> let it fetch a public copy
+                print(f"Direct upload failed ({e}); publishing via a public URL instead")
+                from .hosting import publish_file
+                media_id = instagram.publish_reel_by_url_fb(publish_file(mp4, f"reel-{stamp}"), caption,
+                                                            ig_id, token)
         else:
             from .hosting import publish_file
             url = publish_file(mp4, f"reel-{stamp}")
