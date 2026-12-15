@@ -1,0 +1,14 @@
+{
+  "format": "clip",
+  "category": "G20",
+  "title": "Trump Opens the G20 at His Own Resort",
+  "title_visual": {"kind": "event", "query": "G20 Miami summit 2026"},
+  "hook": "Trump opens the G20 summit at his Doral golf resort.",
+  "beats": [],
+  "soundbite": {"speaker": "Donald Trump", "video_query": "President Trump kicks off the G20 Leaders Summit"},
+  "outro": "Follow for more.",
+  "source_name": "Al Jazeera",
+  "source_url": "https://aljazeera.com/economy/2026/12/13/trump-sets-a-back-to-basics-approach-for-g20-summit",
+  "caption": "Donald Trump opens the G20 leaders' summit at his own golf resort in Doral, Miami. Putin sent Lavrov, Zelenskyy was not invited, and climate is off the agenda.",
+  "hashtags": ["G20", "Trump", "Miami", "Doral", "WorldLeaders", "WorldNews", "Globe60sec"]
+}

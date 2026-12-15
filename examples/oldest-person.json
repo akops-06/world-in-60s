@@ -1,0 +1,59 @@
+{
+  "format": "narrated",
+  "category": "PEOPLE",
+  "title": "The World's Oldest Person Dies at 117",
+  "title_visual": {
+    "kind": "person",
+    "query": "Ethel Caterham"
+  },
+  "hook": "She was born before the Titanic sank. And she drove a car until she was ninety-seven.",
+  "beats": [
+    {
+      "on_screen": "Born in 1909",
+      "narration": "Ethel Caterham, the world's oldest person, has died at one hundred and seventeen in a care home near London. She was the last surviving Edwardian in Britain.",
+      "visual": {
+        "kind": "person",
+        "query": "Ethel Caterham"
+      }
+    },
+    {
+      "on_screen": "A life across the world",
+      "narration": "At eighteen she sailed to British-ruled India to work as a nanny. Later she ran a nursery school in Hong Kong. She married an army officer in nineteen thirty-one.",
+      "visual": {
+        "kind": "place",
+        "query": "Victoria Harbour Hong Kong 1930s"
+      }
+    },
+    {
+      "on_screen": "Beat COVID at 110",
+      "narration": "She survived COVID at one hundred and ten. Her secret? Never argue with anyone. Just listen, and do what you like.",
+      "visual": {
+        "kind": "place",
+        "query": "Lightwater Surrey"
+      }
+    },
+    {
+      "on_screen": "The title moves to the US",
+      "narration": "The new oldest person is Naomi Whitehead, a hundred and sixteen, from Pennsylvania. The first North American to hold the title in a decade.",
+      "visual": {
+        "kind": "place",
+        "query": "Pennsylvania State Capitol"
+      }
+    }
+  ],
+  "soundbite": null,
+  "outro": "Would you want to live to one hundred and seventeen? Follow for more.",
+  "source_name": "AP",
+  "source_url": "https://abc7news.com/post/ethel-caterham-british-great-grandmother-worlds-oldest-person-dies-117-title-passes-american/20153385/",
+  "caption": "Ethel Caterham, born in 1909 and the last surviving Edwardian in Britain, has died at 117. Her advice for a long life: never argue, listen, and do what you like.",
+  "hashtags": [
+    "EthelCaterham",
+    "OldestPerson",
+    "117",
+    "Longevity",
+    "History",
+    "UK",
+    "WorldNews",
+    "Globe60sec"
+  ]
+}

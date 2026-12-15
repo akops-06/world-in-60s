@@ -1,0 +1,60 @@
+{
+  "format": "narrated",
+  "category": "ISRAEL",
+  "title": "Netanyahu Is Out. Meet Israel's New PM",
+  "title_visual": {
+    "kind": "person",
+    "query": "Gadi Eisenkot"
+  },
+  "hook": "Israel's longest-serving prime minister has just been voted out of power.",
+  "beats": [
+    {
+      "on_screen": "Netanyahu ousted",
+      "narration": "Benjamin Netanyahu lost a vote in the Knesset on Thursday, only the second time he has been removed since two thousand nine. His Likud party now moves into opposition.",
+      "visual": {
+        "kind": "person",
+        "query": "Benjamin Netanyahu"
+      }
+    },
+    {
+      "on_screen": "58 votes to 50",
+      "narration": "Lawmakers backed former army chief Gadi Eisenkot by fifty-eight votes to fifty. Eleven abstained. He was sworn in the same day.",
+      "visual": {
+        "kind": "place",
+        "query": "Knesset building Jerusalem"
+      }
+    },
+    {
+      "on_screen": "A record coalition",
+      "narration": "His minority government spans right, centre, left and religious parties. And for the first time, it relies on Arab-led parties with a record nineteen seats. Yair Lapid becomes foreign minister, and Avigdor Lieberman takes defence.",
+      "visual": {
+        "kind": "person",
+        "query": "Yair Lapid"
+      }
+    },
+    {
+      "on_screen": "\"Judge us by our actions\"",
+      "narration": "Eisenkot promised a new page, and an independent inquiry into the October seventh attacks within a week. Netanyahu vowed tireless opposition.",
+      "visual": {
+        "kind": "person",
+        "query": "Gadi Eisenkot"
+      }
+    }
+  ],
+  "soundbite": null,
+  "outro": "Can such a broad coalition survive? Tell us in the comments. Follow for more.",
+  "source_name": "Reuters",
+  "source_url": "https://www.dailymaverick.co.za/article/2026-12-11-israels-benjamin-netanyahu-ousted-by-ex-army-chief-gadi-eisenkot/",
+  "caption": "Benjamin Netanyahu is out. Israel's parliament voted 58-50 for former army chief Gadi Eisenkot, who now leads a minority coalition that relies on Arab-led parties for the first time.",
+  "hashtags": [
+    "Israel",
+    "Netanyahu",
+    "Eisenkot",
+    "Knesset",
+    "MiddleEast",
+    "WorldNews",
+    "Politics",
+    "BreakingNews",
+    "Globe60sec"
+  ]
+}
