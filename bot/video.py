@@ -536,6 +536,35 @@ def _render_segment(seg: Segment, work: Path, idx: int) -> Path:
     return out
 
 
+def _continuous_audio(ordered: list, files: list[Path], work: Path, out: Path) -> None:
+    """Replace the per-segment audio with one continuous track: consecutive narration segments
+    are taken as one uninterrupted stretch of the voice file (no re-encode seams between shots)."""
+    runs: list[list] = []  # [kind, src, start, end]
+    for seg, f in zip(ordered, files):
+        if seg.soundbite is None and seg.audio is not None:
+            last = runs[-1] if runs else None
+            if last and last[0] == "voice" and last[1] == seg.audio and abs(last[3] - seg.a_start) < 1e-3:
+                last[3] = seg.a_end
+            else:
+                runs.append(["voice", seg.audio, seg.a_start, seg.a_end])
+        else:
+            runs.append(["seg", f, 0.0, None])
+    args, chains = [], []
+    for k, (kind, src, a, b) in enumerate(runs):
+        args += ["-i", str(src)]
+        if kind == "voice":
+            chains.append(f"[{k + 1}:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS,"
+                          f"apad=whole_dur={b - a:.4f},aresample=44100,aformat=channel_layouts=stereo[a{k}]")
+        else:
+            chains.append(f"[{k + 1}:a]aresample=44100,aformat=channel_layouts=stereo[a{k}]")
+    graph = ";".join(chains) + ";" + "".join(f"[a{k}]" for k in range(len(runs))) + \
+        f"concat=n={len(runs)}:v=0:a=1[a]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "joined.mp4", *args,
+                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
+                   check=True, cwd=work)
+
+
 def _split_part(texts: list[str], speech) -> list[tuple[float, float, list]]:
     """Map each text (segment) to its time range and words inside one spoken part."""
     tokens = [t.split() for t in texts]
@@ -643,6 +672,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         for pi, idxs in enumerate(parts):
             speech = tts.speak(" ".join(texts[i] for i in idxs), work / f"part{pi}.mp3", voice=voice)
             for i, (s, e, ws) in zip(idxs, _split_part([texts[i] for i in idxs], speech)):
+                # frame-aligned cuts, so the video parts line up exactly with one continuous voice track
+                s, e = round(s * FPS) / FPS, round(e * FPS) / FPS
                 segs[i] = Segment(overlays[i], shots[i], speech.path, s, e, ws,
                                   anim=anims[i][0], anim_dur=anims[i][1])
 
@@ -657,9 +688,10 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         out_path.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-             "-i", "parts.txt", "-c", "copy", "-movflags", "+faststart", str(out_path.resolve())],
+             "-i", "parts.txt", "-c", "copy", "joined.mp4"],
             check=True, cwd=work,
         )
+        _continuous_audio(ordered, files, work, out_path.resolve())
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(out_path.resolve()),
                         "-frames:v", "1", str(out_path.with_suffix(".jpg").resolve())], check=True)
     return out_path, list(dict.fromkeys(credits))

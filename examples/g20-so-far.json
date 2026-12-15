@@ -2,29 +2,67 @@
   "format": "narrated",
   "category": "G20 MIAMI",
   "title": "G20 in Miami: What Happened So Far",
-  "title_visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@20"},
-  "hook": "Two days. The world's biggest economies. One golf resort. Here is what happened at the G20.",
+  "title_visual": {
+    "kind": "event",
+    "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@20"
+  },
+  "hook": "The world's biggest economies have spent two days at Donald Trump's golf resort near Miami. Here's what you need to know.",
   "beats": [
-    {"on_screen": "Day 1 · Trump hosts at Doral",
-     "narration": "Donald Trump opened the first G20 on American soil in seventeen years, at his own Doral resort near Miami. Climate and development were dropped from the agenda.",
-     "visual": {"kind": "event", "query": "File:President Trump and the First Lady Greet G20 Leaders and Spouses.webm@40"}},
-    {"on_screen": "Who stayed away",
-     "narration": "Vladimir Putin stayed home and sent his foreign minister, Sergey Lavrov. Ukraine's Zelenskyy was not invited, and South Africa was shut out entirely.",
-     "visual": {"kind": "event", "query": "File:President Trump and the First Lady Participate in a G20 Leaders and Spouses Family Photo.webm@10"}},
-    {"on_screen": "Day 2 · Deals and energy",
-     "narration": "On day two, Trump signed trade deals with India and Vietnam on the sidelines, and pressed leaders to produce more energy.",
-     "visual": {"kind": "event", "query": "File:President Trump Signs Trade Deals With Vietnam and India.webm@0"}},
-    {"on_screen": "Xi Jinping in Miami",
-     "narration": "China's Xi Jinping arrived for his fourth meeting with Trump this year. Their tariff truce runs out on January tenth, and Trump says he will extend it.",
-     "visual": {"kind": "event", "query": "File:President Trump and the First Lady Greet the President of the People's Republic of China.webm@15"}},
-    {"on_screen": "Ukraine dominates the talks",
-     "narration": "Russia's war in Ukraine dominated the discussions. But the White House expected no big joint announcements.",
-     "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@900"}}
+    {
+      "on_screen": "Day 1 · Trump hosts at Doral",
+      "narration": "It's the first G20 in America in seventeen years, and climate and development were taken off the agenda.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump and the First Lady Greet G20 Leaders and Spouses.webm@40"
+      }
+    },
+    {
+      "on_screen": "Who stayed away",
+      "narration": "Vladimir Putin stayed in Moscow and sent his foreign minister, Sergey Lavrov. Ukraine's Zelenskyy was not invited, and South Africa was left out.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump and the First Lady Participate in a G20 Leaders and Spouses Family Photo.webm@10"
+      }
+    },
+    {
+      "on_screen": "Day 2 · Deals and energy",
+      "narration": "On day two, Trump signed trade deals with India and Vietnam, and urged leaders to produce more energy.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Signs Trade Deals With Vietnam and India.webm@0"
+      }
+    },
+    {
+      "on_screen": "Xi Jinping in Miami",
+      "narration": "China's Xi Jinping is here too. His tariff truce with Washington runs out in January, and Trump says he'll extend it.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump and the First Lady Greet the President of the People's Republic of China.webm@30"
+      }
+    },
+    {
+      "on_screen": "Ukraine dominates the talks",
+      "narration": "Behind closed doors, the war in Ukraine dominated the talks, but no big joint announcements are expected.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@900#cb=0.22"
+      }
+    }
   ],
   "soundbite": null,
   "outro": "The summit closes with a private Trump and Xi dinner. Follow for more.",
   "source_name": "AP, Reuters, Al Jazeera",
   "source_url": "https://www.aljazeera.com/news/liveblog/2026/12/15/g20-summit-live-trump-xi-talks-among-day-2",
-  "caption": "G20 Miami in 60 seconds: Trump hosts at his Doral resort, Putin sends Lavrov, Zelenskyy and South Africa left out, trade deals with India and Vietnam, and Xi Jinping arrives as the US-China tariff truce nears its January 10 deadline.",
-  "hashtags": ["G20", "G20Miami", "Trump", "XiJinping", "Doral", "WorldLeaders", "Geopolitics", "WorldNews", "Globe60sec"]
+  "caption": "G20 Miami, what you need to know: Trump hosts at his Doral resort, Putin stays home and sends Lavrov, Zelenskyy and South Africa left out, trade deals with India and Vietnam, and Xi Jinping arrives as the US-China tariff truce nears its January deadline.",
+  "hashtags": [
+    "G20",
+    "G20Miami",
+    "Trump",
+    "XiJinping",
+    "Doral",
+    "WorldLeaders",
+    "Geopolitics",
+    "WorldNews",
+    "Globe60sec"
+  ]
 }

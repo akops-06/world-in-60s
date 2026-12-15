@@ -146,6 +146,8 @@ def from_nasa(query: str, work: Path, min_secs: float = 4) -> Clip | None:
 def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
     """A specific Commons video chosen by the script writer: 'File:<name>.webm' or
     'File:<name>.webm@<start seconds>'. Only `secs` seconds are fetched, at 1080p when available."""
+    spec, _, opts = spec.partition("#")      # '#cb=0.2' crops the bottom 20% (e.g. a stream ticker)
+    cb = float(dict(o.split("=", 1) for o in opts.split(",") if "=" in o).get("cb", 0) or 0)
     title, _, start = spec.partition("@")
     start_s = float(start) if start else 0.0
     pages = commons_search({"action": "query", "format": "json", "titles": title.strip(),
@@ -166,6 +168,7 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
         dest = work / f"cf_{name}_{int(start_s)}.mp4"
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA["User-Agent"],
                             "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", src,
+                            *(["-vf", f"crop=iw:trunc(ih*{1 - cb:.3f}/2)*2:0:0"] if cb else []),
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac",
                             "-b:a", "160k", str(dest)])
         dur = _probe_duration(dest) if r.returncode == 0 else 0
