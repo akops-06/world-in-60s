@@ -28,7 +28,7 @@ HISTORY = Path("data/history.json")  # committed back by the workflow, avoids re
 
 def caption_text(script: ReelScript, credits: list[str]) -> str:
     tags = " ".join(f"#{h.lstrip('#')}" for h in script.hashtags)
-    photos = ("\n\nPhotos: " + "; ".join(credits)) if credits else ""
+    photos = ("\n\nVisuals: " + "; ".join(credits)) if credits else ""
     head = (f"{script.title}\n\n{script.caption.strip()}\n\n"
             f"Source: {script.source_name} {script.source_url}")
     return (head + f"\n\n{tags}" + photos)[:2200]
