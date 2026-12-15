@@ -1,0 +1,27 @@
+{
+  "format": "narrated",
+  "category": "FOOTBALL",
+  "title": "Man City Fight to Save Their Titles",
+  "title_visual": {"kind": "place", "query": "Etihad Stadium Manchester"},
+  "hook": "The biggest scandal in Premier League history is back in court this week.",
+  "beats": [
+    {"on_screen": "Guilty on 100+ charges",
+     "narration": "In September, an independent commission found Manchester City guilty of more than one hundred breaches of financial rules, from two thousand nine to two thousand eighteen.",
+     "visual": {"kind": "place", "query": "Etihad Stadium Manchester"}},
+    {"on_screen": "Over £900 million",
+     "narration": "It said City used sham contracts to inflate revenue and cut costs by more than nine hundred million pounds, and hid owner money as sponsorship.",
+     "visual": {"kind": "person", "query": "Sheikh Mansour bin Zayed Al Nahyan"}},
+    {"on_screen": "Hidden wages",
+     "narration": "Secret dual contracts were used to hide what the club paid manager Roberto Mancini and star Yaya Toure. City deny all wrongdoing.",
+     "visual": {"kind": "person", "query": "Roberto Mancini"}},
+    {"on_screen": "Titles at stake",
+     "narration": "City's appeal began on December fourteenth. If it fails, punishment could range from a fine to expulsion from the Premier League, and even stripped titles. A ruling is expected in the new year.",
+     "visual": {"kind": "thing", "query": "Premier League trophy"}}
+  ],
+  "soundbite": null,
+  "outro": "Should City lose their titles? Tell us in the comments. Follow for more.",
+  "source_name": "AFP",
+  "source_url": "https://www.nst.com.my/amp/sports/football/2026/12/1593918/man-city-appeal-ruling-set-2027-premier-league-releases-full",
+  "caption": "Manchester City's appeal against being found guilty of 100+ Premier League financial breaches (2009-2018) has begun. If it fails, sanctions range from a fine to expulsion. City deny wrongdoing.",
+  "hashtags": ["ManCity", "PremierLeague", "Football", "Soccer", "115Charges", "EPL", "SportsNews", "Globe60sec"]
+}
