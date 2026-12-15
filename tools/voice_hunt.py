@@ -47,20 +47,13 @@ out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 mine = {v["voice_id"] for v in requests.get(f"{API}/voices", headers=H, timeout=30).json().get("voices", [])}
 for item in [v for v in os.getenv("VOICES", "").split(",") if v.strip()]:
     vid, _, name = item.strip().partition(":")
-    if vid not in mine:  # library voice -> add to My Voices so the API can use it
-        r = requests.get(f"{API}/shared-voices", headers=H, params={"search": name, "page_size": 50}, timeout=30)
-        hit = next((v for v in r.json().get("voices", []) if v["voice_id"] == vid), None)
-        if not hit:
-            print(f"{name}: not found in library"); continue
-        r = requests.post(f"{API}/voices/add/{hit['public_owner_id']}/{vid}", headers=H,
-                          json={"new_name": name}, timeout=30)
-        print(f"add {name}: {r.status_code} {r.text[:200]}")
-        if not r.ok:
-            continue
-        vid = r.json().get("voice_id", vid)
+    # Library voices are used directly by id (adding to My Voices needs voices_write).
     os.environ["ELEVENLABS_VOICE_ID"] = vid
     try:
-        s = speak(TEXT, out / f"{name}.mp3")
-        print(f"{name}: {s.duration:.1f}s")
+        from bot.tts import _elevenlabs, _clean_voice, audio_duration
+        f = out / f"{name}.mp3"
+        _elevenlabs(TEXT, f)
+        _clean_voice(f)
+        print(f"{name}: {audio_duration(f):.1f}s")
     except Exception as e:
         print(f"{name}: failed {e}")
