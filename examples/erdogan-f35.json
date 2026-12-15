@@ -4,7 +4,7 @@
   "title": "Erdoğan and Trump: A Deal on the F-35?",
   "title_visual": {
     "kind": "event",
-    "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@87"
+    "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@86"
   },
   "hook": "Turkey's President Erdoğan met Donald Trump on the sidelines of the G20 in Miami, and fighter jets topped the agenda.",
   "beats": [
@@ -13,7 +13,7 @@
       "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35, though talks are still going on.",
       "visual": {
         "kind": "event",
-        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@112"
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@172"
       }
     },
     {
@@ -21,7 +21,7 @@
       "narration": "Turkey was removed from the F-35 programme in 2019, after it bought Russia's S-400 air defence system. US sanctions on its defence industry followed.",
       "visual": {
         "kind": "thing",
-        "query": "File:F-35A Airshow Maneuvers (47509546271).webm@8"
+        "query": "File:F-35A first GAU-22-A use.webm@14"
       }
     },
     {
@@ -37,7 +37,7 @@
       "narration": "Erdoğan said talks on Turkey's return to the programme are moving in a positive direction. Trump said Turkey wants a large number of jets.",
       "visual": {
         "kind": "event",
-        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@176"
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@213"
       }
     }
   ],
