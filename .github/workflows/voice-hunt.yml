@@ -1,0 +1,30 @@
+name: Voice hunt
+on:
+  workflow_dispatch:
+    inputs:
+      voices: {description: "empty = list candidates; or id:Name,id:Name to make samples", required: false, default: ""}
+permissions:
+  contents: write
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install requests edge-tts gTTS
+      - if: inputs.voices == ''
+        env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+        run: python tools/voice_hunt.py list
+      - if: inputs.voices != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VOICES: ${{ inputs.voices }}
+        run: python tools/voice_hunt.py sample /tmp/vh
+      - if: inputs.voices != ''
+        name: Push to the 'tts-sample' branch
+        run: |
+          cd /tmp/vh && git init -q -b tts-sample && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898699+github-actions[bot]@users.noreply.github.com" commit -qm "Voice hunt"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tts-sample

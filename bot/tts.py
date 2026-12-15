@@ -79,6 +79,9 @@ def _elevenlabs(text: str, out: Path, voice_id: str | None = None, model: str | 
             settings.update({k: v for k, v in r.json().items() if v is not None})
     except requests.RequestException:
         pass
+    # Newsreader delivery: steady tone (no emotional swings between sentences), natural pace.
+    settings["stability"] = float(os.getenv("ELEVENLABS_STABILITY") or 0.5)
+    settings["style"] = float(os.getenv("ELEVENLABS_STYLE") or 0.0)
     settings["speed"] = float(os.getenv("ELEVENLABS_SPEED") or 1.0)
     print(f"ElevenLabs voice {voice_id} settings: {settings}")
     resp = requests.post(
