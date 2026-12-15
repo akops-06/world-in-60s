@@ -79,7 +79,7 @@ def _elevenlabs(text: str, out: Path, voice_id: str | None = None, model: str | 
             "model_id": model,
             "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25,
                                "use_speaker_boost": True,
-                               "speed": float(os.getenv("ELEVENLABS_SPEED") or 1.1)},
+                               "speed": float(os.getenv("ELEVENLABS_SPEED") or 1.15)},
         },
         timeout=180,
     )
@@ -128,7 +128,7 @@ def _clean_voice(path: Path) -> None:
     and bring it to a standard loudness. Keeps the exact timing."""
     tmp = path.with_suffix(".clean.mp3")
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-af",
-                        "highpass=f=80,afftdn=nr=12:nf=-40:tn=1,loudnorm=I=-16:TP=-1.5:LRA=11",
+                        "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11",
                         "-ar", "44100", "-b:a", "192k", str(tmp)])
     if r.returncode == 0:
         tmp.replace(path)
