@@ -5,6 +5,9 @@ on:
     - cron: "0 13 * * *"   # slot 1: 16:00 Türkiye = 09:00 New York, 13:00 London
     - cron: "0 23 * * *"   # slot 2: 02:00 Türkiye = 18:00 New York (only if REELS_PER_DAY >= 2)
     - cron: "0 19 * * 0"   # weekly recap: Sunday 22:00 Türkiye = 14:00 New York
+  push:                    # a script written by the scheduled Claude session (no API credits)
+    branches: [main]
+    paths: ["queue/*.json"]
   workflow_dispatch:
     inputs:
       publish:
@@ -32,11 +35,15 @@ jobs:
   reel:
     # Scheduled runs only happen once the repo variable PUBLISH is 'true'.
     # Until then nothing runs (and nothing is posted) unless started by hand.
-    if: github.event_name != 'schedule' || vars.PUBLISH == 'true'
+    # With RESEARCH=routine the scripts come from a scheduled Claude session (push to queue/),
+    # so the cron runs (which would use API credits) do nothing.
+    if: github.event_name != 'schedule' || (vars.PUBLISH == 'true' && vars.RESEARCH != 'routine')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -72,7 +79,14 @@ jobs:
           MODE: ${{ github.event.schedule == '0 19 * * 0' && 'weekly' || github.event.inputs.mode || 'daily' }}
           PUBLISH: ${{ github.event.inputs.publish || vars.PUBLISH || 'false' }}
           SCRIPT: ${{ github.event.inputs.script }}
-        run: python -m bot.main ${SCRIPT:+--script "$SCRIPT"}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = push ]; then
+            SCRIPT=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'queue/*.json' | tail -1)
+            echo "Script from queue: $SCRIPT"
+            [ -n "$SCRIPT" ] || exit 0
+          fi
+          python -m bot.main ${SCRIPT:+--script "$SCRIPT"}
 
       - name: Save story history
         run: |

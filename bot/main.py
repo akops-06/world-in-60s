@@ -100,7 +100,7 @@ def main() -> int:
         entry.update(published=True, media_id=media_id)
     else:
         print("PUBLISH is not 'true' - skipped Instagram upload.")
-    if not args.script:
+    if not args.script or args.script.parts[0] == "queue":
         save_history(history + [entry])
     video.tts.check_elevenlabs_quota()
     return 0
