@@ -143,11 +143,53 @@ def from_nasa(query: str, work: Path, min_secs: float = 4) -> Clip | None:
     return None
 
 
+def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
+    """A specific Commons video chosen by the script writer: 'File:<name>.webm' or
+    'File:<name>.webm@<start seconds>'. Only `secs` seconds are fetched, at 1080p when available."""
+    title, _, start = spec.partition("@")
+    start_s = float(start) if start else 0.0
+    pages = commons_search({"action": "query", "format": "json", "titles": title.strip(),
+                            "prop": "videoinfo", "viprop": "url|size|extmetadata|derivatives"})
+    for p in pages:
+        info = (p.get("videoinfo") or [{}])[0]
+        if not info:
+            continue
+        meta = info.get("extmetadata", {})
+        lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
+        if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
+            print(f"  skip {p['title']}: license {lic!r}")
+            return None
+        derivs = [d for d in info.get("derivatives") or [] if str(d.get("type", "")).startswith("video/")]
+        derivs.sort(key=lambda d: abs(int(d.get("height") or 0) - 1080))
+        src = derivs[0]["src"] if derivs else info["url"]
+        name = re.sub(r"[^A-Za-z0-9]+", "_", p["title"])[:50]
+        dest = work / f"cf_{name}_{int(start_s)}.mp4"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA["User-Agent"],
+                            "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", src,
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac",
+                            "-b:a", "160k", str(dest)])
+        dur = _probe_duration(dest) if r.returncode == 0 else 0
+        if dur < 3:
+            print(f"Commons file fetch failed: {p['title']}")
+            return None
+        author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
+        t = re.sub(r"^File:|\.(webm|ogv|ogg|mp4|mpg|mpeg)$", "", p["title"], flags=re.I).replace("_", " ")
+        print(f"Commons file {p['title']} @ {start_s:.0f}s: {dur:.1f}s")
+        return Clip(dest, dur, f"{author[:80]} / Wikimedia Commons, {lic}", t, commons_date(meta))
+    return None
+
+
 def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4,
               recent_days: int | None = None) -> Clip | None:
     """recent_days: only accept footage shot/uploaded in the last N days (event footage)."""
     if os.getenv("NO_FOOTAGE") == "1":
         return None
+    if query.startswith("File:"):
+        try:
+            return from_commons_file(query, work, secs=max(30.0, min_secs + 5))
+        except Exception as e:
+            print(f"Commons file failed ({query!r}): {e}")
+            return None
     sources = (from_commons,) if recent_days is not None else \
         ((from_nasa, from_commons) if space else (from_commons,))
     for source in sources:
