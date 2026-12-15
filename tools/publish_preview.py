@@ -21,7 +21,18 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "c
 caption = caption_file.read_text().replace("\nPhotos: ", "\nFootage: ")
 ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
 print(f"Publishing {video} ({video.stat().st_size / 1e6:.1f} MB)")
-media_id = instagram.publish_reel(video, caption, ig_id, token)
+if os.getenv("VIA_URL") == "1":
+    # Temporary public copy (auto-deleted after 24 h) so Meta can fetch the file itself.
+    with video.open("rb") as f:
+        r = requests.post("https://litterbox.catbox.moe/resources/internals/api.php",
+                          data={"reqtype": "fileupload", "time": "24h"},
+                          files={"fileToUpload": (video.name, f, "video/mp4")}, timeout=300)
+    r.raise_for_status()
+    url = r.text.strip()
+    print("Temporary URL:", url)
+    media_id = instagram.publish_reel_by_url_fb(url, caption, ig_id, token)
+else:
+    media_id = instagram.publish_reel(video, caption, ig_id, token)
 print(f"Published Reel: {media_id}")
 r = requests.get(f"{instagram.GRAPH}/{media_id}", params={"fields": "permalink,timestamp"},
                  headers={"Authorization": f"OAuth {token}"}, timeout=30)

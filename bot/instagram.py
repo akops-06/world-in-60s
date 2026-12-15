@@ -121,3 +121,14 @@ def publish_reel(video: Path, caption: str, ig_user_id: str, token: str,
         params={"creation_id": cid}, headers=auth, timeout=60,
     ))
     return result["id"]
+
+
+def publish_reel_by_url_fb(video_url: str, caption: str, ig_user_id: str, token: str,
+                           timeout_s: int = 900) -> str:
+    """Facebook Login flow, video fetched by Meta from a public URL (no rupload)."""
+    auth = {"Authorization": f"OAuth {token}"}
+    c = _check(requests.post(f"{GRAPH}/{ig_user_id}/media", headers=auth, timeout=60,
+                             params={"media_type": "REELS", "video_url": video_url,
+                                     "caption": caption, "share_to_feed": "true"}))
+    print("Container:", c)
+    return _wait_and_publish(GRAPH, c["id"], ig_user_id, {}, auth, timeout_s)
