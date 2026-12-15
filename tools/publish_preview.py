@@ -18,7 +18,10 @@ src, caption_file = Path(sys.argv[1]), Path(sys.argv[2])
 video = src.with_name("ig-" + src.name)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-c:a", "aac",
                 "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
-caption = caption_file.read_text().replace("\nPhotos: ", "\nFootage: ")
+override = os.getenv("CAPTION_FILE")
+caption = Path(override).read_text().strip() if override else \
+    caption_file.read_text().replace("\nPhotos: ", "\nFootage: ")
+print("Caption:\n" + caption)
 ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
 print(f"Publishing {video} ({video.stat().st_size / 1e6:.1f} MB)")
 if os.getenv("VIA_URL") == "1":
