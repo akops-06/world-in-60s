@@ -459,8 +459,17 @@ def _bg_input(shot: Shot, dur: float, work: Path, idx: int, start: float | None 
         args = (["-stream_loop", "-1"] if loop else []) + ["-ss", f"{ss:.2f}", "-i", str(shot.clip.path)]
         # Vertical social videos (e.g. White House) carry their own title text at the
         # top and bottom: cut those bands off so they don't clash with ours.
-        trim = "crop=iw:ih*0.66:0:ih*0.20," if _is_vertical(shot.clip.path) else ""
-        filt = (f"[0:v]{trim}scale={W}:{MEDIA_H}:force_original_aspect_ratio=increase,crop={W}:{MEDIA_H},"
+        cp = shot.clip.path if Path(shot.clip.path).is_absolute() else work / shot.clip.path
+        if _is_vertical(cp):
+            # Keep only the footage strip (their title above, subtitles/logo below are cut),
+            # shown full width over a blurred copy of itself.
+            filt = (f"[0:v]crop=iw:ih*0.42:0:ih*0.22,setsar=1,split[a][b];"
+                    f"[a]scale={W // 4}:{MEDIA_H // 4}:force_original_aspect_ratio=increase,"
+                    f"crop={W // 4}:{MEDIA_H // 4},boxblur=12:2,scale={W}:{MEDIA_H}[blur];"
+                    f"[b]scale={W}:-2[fg];[blur][fg]overlay=0:(H-h)/2,setsar=1,fps={FPS},"
+                    f"pad={W}:{H}:0:0:black[bg]")
+            return args, filt
+        filt = (f"[0:v]scale={W}:{MEDIA_H}:force_original_aspect_ratio=increase,crop={W}:{MEDIA_H},"
                 f"setsar=1,fps={FPS},pad={W}:{H}:0:0:black[bg]")
         return args, filt
     img = shot.photo if shot.photo is not None else _gradient_bg()
@@ -675,13 +684,12 @@ def _render_clip(script, out_path: Path, date_text: str, handle: str, brand: str
         lang = "ORIGINAL AUDIO" if bite.language == "en" else f"{bite.language.upper()} → ENGLISH"
         label = f"{sb.speaker.upper()} · {lang}"
         base = _base_overlay(brand, date_text, "", label=label)
-        full = base.copy()
-        _headline(full, script.title, script.category)
+        plain = _base_overlay(brand, date_text, "")
 
         def anim(t):  # headline types in, stays ~3 s, then only the label remains
             if t >= 3.2:
                 return base
-            fr = base.copy()
+            fr = plain.copy()
             _headline(fr, script.title, script.category, reveal=min(1.0, t / 0.9))
             return fr
         segs = [Segment(base, Shot(clip=c), soundbite=bite, anim=anim, anim_dur=3.2),
