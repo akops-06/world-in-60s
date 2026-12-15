@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_VOICE = "en-US-AndrewNeural"              # Edge fallback voice
-DEFAULT_ELEVEN_VOICE = "MnXpgT0t34GbXS2z7PH2"      # "Alan - Deep & Smooth Commercial Narrator" (Voice Library)
+DEFAULT_ELEVEN_VOICE = "Dnd9VXpAjEGXiRGBf1O6"      # "Parker Springfield - TV Broadcaster" (Voice Library)
 ALERTS = Path("output/alerts.txt")  # the workflow opens a GitHub issue if this exists
 
 
@@ -79,7 +79,7 @@ def _elevenlabs(text: str, out: Path, voice_id: str | None = None, model: str | 
             settings.update({k: v for k, v in r.json().items() if v is not None})
     except requests.RequestException:
         pass
-    settings["speed"] = float(os.getenv("ELEVENLABS_SPEED") or 1.1)
+    settings["speed"] = float(os.getenv("ELEVENLABS_SPEED") or 1.0)
     print(f"ElevenLabs voice {voice_id} settings: {settings}")
     resp = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
