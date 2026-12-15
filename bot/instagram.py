@@ -93,7 +93,10 @@ def publish_reel(video: Path, caption: str, ig_user_id: str, token: str,
         me = requests.get(f"{GRAPH}/{ig_user_id}", params={"fields": "username,account_type"}, headers=auth,
                           timeout=60)
         print("Account:", me.text)
-    _check(up)
+        # Meta sometimes answers the upload with an error although it received the bytes and the
+        # container goes on processing; only give up if the container itself does not finish.
+        if "IN_PROGRESS" not in st.text and "FINISHED" not in st.text:
+            _check(up)
 
     # 3) Wait for processing
     deadline = time.time() + timeout_s
@@ -103,6 +106,7 @@ def publish_reel(video: Path, caption: str, ig_user_id: str, token: str,
             headers=auth, timeout=60,
         ))
         code = status.get("status_code")
+        print("Container:", status)
         if code == "FINISHED":
             break
         if code in ("ERROR", "EXPIRED"):
