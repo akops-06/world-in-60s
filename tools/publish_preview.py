@@ -1,0 +1,22 @@
+"""Publish an already-approved preview video (exactly the file the user watched) to Instagram.
+
+Usage: python tools/publish_preview.py <video.mp4> <caption.txt>
+"""
+import os
+import sys
+from pathlib import Path
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from bot import instagram  # noqa: E402
+
+video, caption_file = Path(sys.argv[1]), Path(sys.argv[2])
+caption = caption_file.read_text().replace("\nPhotos: ", "\nFootage: ")
+ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
+print(f"Publishing {video} ({video.stat().st_size / 1e6:.1f} MB)")
+media_id = instagram.publish_reel(video, caption, ig_id, token)
+print(f"Published Reel: {media_id}")
+r = requests.get(f"{instagram.GRAPH}/{media_id}", params={"fields": "permalink,timestamp"},
+                 headers={"Authorization": f"OAuth {token}"}, timeout=30)
+print("Permalink:", r.json())
