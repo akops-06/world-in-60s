@@ -1,0 +1,59 @@
+{
+  "format": "narrated",
+  "category": "TURKEY · G20",
+  "title": "Erdoğan and Trump: A Deal on the F-35?",
+  "title_visual": {
+    "kind": "event",
+    "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@87"
+  },
+  "hook": "Turkey's President Erdoğan met Donald Trump on the sidelines of the G20 in Miami, and fighter jets topped the agenda.",
+  "beats": [
+    {
+      "on_screen": "Miami · Talks behind closed doors",
+      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35, though talks are still going on.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@112"
+      }
+    },
+    {
+      "on_screen": "Why Turkey lost the F-35",
+      "narration": "Turkey was removed from the F-35 programme in 2019, after it bought Russia's S-400 air defence system. US sanctions on its defence industry followed.",
+      "visual": {
+        "kind": "thing",
+        "query": "File:F-35A Lightning II takeoffs in CENTCOM AOR (1030884).webm@0"
+      }
+    },
+    {
+      "on_screen": "Where the S-400s go",
+      "narration": "Ankara now plans to sell the S-400s. Trump says they are going to another country, but he would not name it. Some reports point to Indonesia.",
+      "visual": {
+        "kind": "thing",
+        "query": "File:S-400 firing at the Ashuluk Training Ground (2020-09-15).webm@10"
+      }
+    },
+    {
+      "on_screen": "Erdoğan: talks are positive",
+      "narration": "Erdoğan said talks on Turkey's return to the programme are moving in a positive direction. Trump said Turkey wants a large number of jets.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@176"
+      }
+    }
+  ],
+  "soundbite": null,
+  "outro": "No deal has been signed yet. Follow for more.",
+  "source_name": "Turkish Presidency, Hürriyet, Türkiye Today",
+  "source_url": "https://www.hurriyet.com.tr/dunya/live-cumhurbaskani-erdogan-ile-trump-miamide-bir-araya-geliyor-masada-f-35-s-400-ve-caatsa-var-43414061",
+  "caption": "Erdoğan and Trump met at the G20 in Miami. Trump says the two sides have more or less reached a deal on Turkey's return to the F-35 programme, as Ankara prepares to sell its Russian S-400s to another country.",
+  "hashtags": [
+    "Turkey",
+    "Erdogan",
+    "F35",
+    "S400",
+    "G20",
+    "G20Miami",
+    "WorldNews",
+    "Globe60sec"
+  ]
+}
