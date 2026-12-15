@@ -94,7 +94,7 @@ def relevant(query: str, title: str) -> bool:
         return True
     t = re.sub(r"[^a-z0-9]+", " ", title.lower())
     hits = sum(1 for w in words if re.search(rf"\b{re.escape(w)}", t))
-    return hits >= max(1, (len(words) + 1) // 2)
+    return hits >= max(1, len(words) // 2)
 
 
 def from_commons(query: str, recent_days: int | None = None, person: bool = False) -> Photo | None:
