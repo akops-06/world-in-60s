@@ -11,7 +11,13 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from bot import instagram  # noqa: E402
 
-video, caption_file = Path(sys.argv[1]), Path(sys.argv[2])
+import subprocess  # noqa: E402
+
+src, caption_file = Path(sys.argv[1]), Path(sys.argv[2])
+# Same picture and sound; audio re-encoded to Instagram's Reels spec (AAC 128 kbps, 48 kHz).
+video = src.with_name("ig-" + src.name)
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-c:v", "copy", "-c:a", "aac",
+                "-b:a", "128k", "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
 caption = caption_file.read_text().replace("\nPhotos: ", "\nFootage: ")
 ig_id, token = os.environ["IG_USER_ID"], os.environ["IG_ACCESS_TOKEN"]
 print(f"Publishing {video} ({video.stat().st_size / 1e6:.1f} MB)")

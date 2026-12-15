@@ -86,7 +86,8 @@ def publish_reel(video: Path, caption: str, ig_user_id: str, token: str,
     data = video.read_bytes()
     _check(requests.post(
         upload_url,
-        headers={**auth, "offset": "0", "file_size": str(len(data))},
+        headers={**auth, "offset": "0", "file_size": str(len(data)),
+                 "Content-Type": "application/octet-stream"},
         data=data, timeout=600,
     ))
 
