@@ -1,0 +1,24 @@
+name: Voice info
+on:
+  workflow_dispatch:
+    inputs:
+      voice_id: {description: "ElevenLabs voice ID", required: true}
+permissions:
+  contents: write
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VID: ${{ inputs.voice_id }}
+        run: python tools/voice_info.py "$VID" /tmp/vi
+      - name: Push to the 'voice-info' branch
+        run: |
+          cd /tmp/vi && git init -q -b voice-info && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898699+github-actions[bot]@users.noreply.github.com" commit -qm "Voice info"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-info
