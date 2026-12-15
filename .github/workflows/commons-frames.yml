@@ -1,0 +1,21 @@
+name: Commons frames
+on:
+  workflow_dispatch:
+    inputs:
+      specs: {description: "File:A.webm@start+len/step;File:B.webm@...", required: true}
+permissions:
+  contents: write
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg && pip install requests pillow
+      - env: {S: "${{ inputs.specs }}"}
+        run: IFS=';' read -ra A <<< "$S"; python tools/commons_frames.py /tmp/cf "${A[@]}"
+      - run: |
+          cd /tmp/cf && rm -rf _* && git init -q -b frames && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898699+github-actions[bot]@users.noreply.github.com" commit -qm frames
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" frames
