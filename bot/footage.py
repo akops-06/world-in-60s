@@ -16,7 +16,7 @@ from pathlib import Path
 
 import requests
 
-from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html, commons_date, commons_search, is_recent
+from .images import BAD_LICENSES, OK_LICENSES, UA, _strip_html, commons_date, commons_search, is_recent, relevant
 
 MAX_BYTES = 200 * 1024 * 1024
 
@@ -88,6 +88,9 @@ def from_commons(query: str, work: Path, min_secs: float = 4, recent_days: int |
         lic = _strip_html(meta.get("LicenseShortName", {}).get("value", ""))
         if not OK_LICENSES.search(lic) or BAD_LICENSES.search(lic):
             print(f"  skip {p['title']}: license {lic!r}")
+            continue
+        if not relevant(query, p["title"]):
+            print(f"  skip {p['title']}: not about {query!r}")
             continue
         date = commons_date(meta)
         if recent_days is not None and not is_recent(date, recent_days):

@@ -82,6 +82,21 @@ def commons_search(params: dict) -> list[dict]:
     return []
 
 
+_STOP = {"the", "and", "for", "with", "from", "into", "of", "in", "on", "at", "to", "a", "an",
+         "file", "photo", "video", "footage", "remarks", "december", "november", "january"}
+
+
+def relevant(query: str, title: str) -> bool:
+    """Commons search is loose: require at least half of the query's key words in the file title."""
+    words = [w for w in re.findall(r"[a-z0-9]+", query.lower())
+             if len(w) >= 3 and w not in _STOP and not re.fullmatch(r"(19|20)\d\d", w)]
+    if not words:
+        return True
+    t = re.sub(r"[^a-z0-9]+", " ", title.lower())
+    hits = sum(1 for w in words if re.search(rf"\b{re.escape(w)}", t))
+    return hits >= max(1, (len(words) + 1) // 2)
+
+
 def from_commons(query: str, recent_days: int | None = None, person: bool = False) -> Photo | None:
     """person=True: the file name must contain the person's surname, portraits first."""
     params = {
@@ -104,6 +119,9 @@ def from_commons(query: str, recent_days: int | None = None, person: bool = Fals
         if recent_days is not None and not is_recent(date, recent_days):
             continue
         if person and surname not in p["title"].lower():
+            continue
+        if not person and not relevant(query, p["title"]):
+            print(f"  skip photo {p['title']}: not about {query!r}")
             continue
         # people: prefer portrait-shaped photos (usually one face, well framed)
         rank = (0 if (not person or h >= 0.9 * w) else 1, p.get("index", 99))
