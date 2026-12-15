@@ -9,6 +9,17 @@ out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 text = ("Leaders of the world's biggest economies are meeting in Miami. "
         "Here is what has happened at the G20 so far.")
 import os  # noqa: E402
+voices = [v for v in (os.getenv("VOICES") or "").split(",") if v.strip()]
+if voices:
+    for v in voices:
+        vid, _, name = v.partition(":")
+        os.environ["ELEVENLABS_VOICE_ID"] = vid.strip()
+        try:
+            s = speak(text, out / f"{name.strip() or vid}.mp3")
+            print(f"{name}: {s.duration:.1f}s")
+        except Exception as e:
+            print(f"{name}: failed {e}")
+    sys.exit(0)
 for model in (os.getenv("MODELS") or "eleven_multilingual_v2").split(","):
     os.environ["ELEVENLABS_MODEL"] = model.strip()
     try:
