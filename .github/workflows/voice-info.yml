@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       voice_id: {description: "ElevenLabs voice ID", required: true}
+      add: {description: "1 = add it to My Voices", required: false, default: "0"}
 permissions:
   contents: write
 jobs:
@@ -16,6 +17,7 @@ jobs:
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           VID: ${{ inputs.voice_id }}
+          ADD: ${{ inputs.add }}
         run: python tools/voice_info.py "$VID" /tmp/vi
       - name: Push to the 'voice-info' branch
         run: |

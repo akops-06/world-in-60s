@@ -58,11 +58,14 @@ class Beat(BaseModel):
 
 
 class ReelScript(BaseModel):
+    format: str = Field(default="narrated", description="'narrated' = voice-over explainer; 'clip' = no "
+                        "voice-over: one speech by a newsmaker with its original audio and English subtitles "
+                        "(needs a free-licence video of that speech, e.g. US government or EU footage)")
     category: str = Field(description="One word topic label, e.g. GEOPOLITICS, TECH, ECONOMY, SPACE, CLIMATE")
     title: str = Field(description="Punchy on-screen headline, max 8 words")
     title_visual: Visual = Field(description="Opening shot: usually the event itself, or its main person")
     hook: str = Field(description="First spoken line, max 15 words. Must create curiosity in the first 2 seconds")
-    beats: list[Beat] = Field(description="4-5 beats (weekly recap: one per story, 5-6): what happened, key details, background, why it matters globally")
+    beats: list[Beat] = Field(default_factory=list, description="4-5 beats (weekly recap: one per story, 5-6): what happened, key details, background, why it matters globally")
     soundbite: Soundbite | None = Field(
         default=None,
         description="Optional: a key person whose own words about THIS story (any language) should be heard. "

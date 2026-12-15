@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_VOICE = "en-US-AndrewNeural"              # Edge fallback voice
-DEFAULT_ELEVEN_VOICE = "xS4rWdm7XjmSzwmzOl3j"      # "Tyler - Natural American Narrator" (Voice Library)
+DEFAULT_ELEVEN_VOICE = "MnXpgT0t34GbXS2z7PH2"      # "Alan - Deep & Smooth Commercial Narrator" (Voice Library)
 ALERTS = Path("output/alerts.txt")  # the workflow opens a GitHub issue if this exists
 
 

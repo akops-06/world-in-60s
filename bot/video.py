@@ -142,17 +142,67 @@ def _neutral(from_shot: Shot | None) -> Shot:
 
 
 # ---------- overlays ----------
+#
+# Layout (inspired by broadcaster Reels): footage on top, a red caption band,
+# and a navy brand zone at the bottom (where Instagram puts its own UI anyway).
 
-def _shade_layer() -> Image.Image:
-    """Soft dark gradients at the top and bottom so text reads on any footage."""
-    a = Image.new("L", (1, H))
-    for y in range(H):
-        t = y / (H - 1)
-        top = max(0.0, 1 - t / 0.30) ** 1.4
-        bottom = max(0.0, (t - 0.50) / 0.50) ** 1.3
-        a.putpixel((0, y), int(255 * min(0.82, 0.78 * max(top, bottom) + 0.08)))
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    layer.putalpha(a.resize((W, H)))
+MEDIA_H = 1240                  # footage area height
+BAND_Y, BAND_H = MEDIA_H, 176   # red caption band
+NAVY = (12, 24, 52)
+FONT_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+_FONT_CACHE: dict = {}
+
+
+def _anton(size: int) -> ImageFont.FreeTypeFont:
+    key = ("anton", size)
+    if key not in _FONT_CACHE:
+        p = FONT_DIR / "Anton-Regular.ttf"
+        _FONT_CACHE[key] = ImageFont.truetype(str(p), size) if p.exists() else _font(True, size)
+    return _FONT_CACHE[key]
+
+
+def _oswald(size: int, weight: str = "SemiBold") -> ImageFont.FreeTypeFont:
+    key = ("oswald", size, weight)
+    if key not in _FONT_CACHE:
+        p = FONT_DIR / "Oswald[wght].ttf"
+        if p.exists():
+            f = ImageFont.truetype(str(p), size)
+            f.set_variation_by_name(weight)
+        else:
+            f = _font(weight in ("SemiBold", "Bold"), size)
+        _FONT_CACHE[key] = f
+    return _FONT_CACHE[key]
+
+
+_BRAND_ZONE: Image.Image | None = None
+
+
+def _brand_zone() -> Image.Image:
+    """Navy zone below the band with subtle diagonal stripes (cached)."""
+    global _BRAND_ZONE
+    if _BRAND_ZONE is None:
+        h = H - BAND_Y - BAND_H
+        z = Image.new("RGBA", (W, h), NAVY + (255,))
+        d = ImageDraw.Draw(z)
+        for k in range(-h, W + h, 46):
+            d.polygon([(k, h), (k + 18, h), (k + 18 + h, 0), (k + h, 0)], fill=(18, 34, 70, 255))
+        # soft light from the band edge
+        g = Image.new("L", (1, h))
+        for y in range(h):
+            g.putpixel((0, y), int(70 * max(0.0, 1 - y / 260)))
+        glow = Image.new("RGBA", (W, h), (40, 70, 140, 0))
+        glow.putalpha(g.resize((W, h)))
+        z.alpha_composite(glow)
+        _BRAND_ZONE = z
+    return _BRAND_ZONE
+
+
+def _top_shade() -> Image.Image:
+    a = Image.new("L", (1, 300))
+    for y in range(300):
+        a.putpixel((0, y), int(170 * (1 - y / 300) ** 1.6))
+    layer = Image.new("RGBA", (W, 300), (0, 0, 0, 0))
+    layer.putalpha(a.resize((W, 300)))
     return layer
 
 
@@ -161,81 +211,143 @@ _LOGO: Image.Image | None = None
 
 
 def _logo(size: int) -> Image.Image | None:
-    global _LOGO
-    if _LOGO is None and LOGO.exists():
-        img = Image.open(LOGO).convert("RGBA").resize((size, size), Image.LANCZOS)
-        m = Image.new("L", (size * 4, size * 4), 0)
-        ImageDraw.Draw(m).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
-        img.putalpha(m.resize((size, size), Image.LANCZOS))
-        _LOGO = img
-    return _LOGO
+    if not LOGO.exists():
+        return None
+    img = Image.open(LOGO).convert("RGBA").resize((size, size), Image.LANCZOS)
+    m = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    img.putalpha(m.resize((size, size), Image.LANCZOS))
+    return img
 
 
-def _base_overlay(brand: str, date_text: str, tag: str) -> Image.Image:
+def _label(d: ImageDraw.ImageDraw, x: int, y: int, text: str, size: int = 44,
+           fill=(10, 14, 24, 215), color=WHITE, bullet=RED) -> int:
+    """Dark rounded label with a red bullet. Returns its width."""
+    f = _oswald(size, "Medium")
+    tw = d.textlength(text, font=f)
+    pad, bw = 22, (16 if bullet else 0)
+    wdt = int(tw + 2 * pad + (bw + 14 if bullet else 0))
+    d.rounded_rectangle((x, y, x + wdt, y + size + 30), radius=8, fill=fill)
+    tx = x + pad
+    if bullet:
+        cy = y + (size + 30) // 2
+        d.rectangle((tx, cy - bw // 2, tx + bw, cy + bw // 2), fill=bullet)
+        tx += bw + 14
+    d.text((tx, y + 9), text, font=f, fill=color)
+    return wdt
+
+
+def _base_overlay(brand: str, date_text: str, tag: str, label: str = "", source: str = "") -> Image.Image:
+    """Everything that stays still during a segment (no captions)."""
     global _SHADE
     if _SHADE is None:
-        _SHADE = _shade_layer()
-    o = _SHADE.copy()
+        _SHADE = _top_shade()
+    o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    o.alpha_composite(_SHADE, (0, 0))
+    o.alpha_composite(_brand_zone(), (0, BAND_Y + BAND_H))
     d = ImageDraw.Draw(o)
-    x = 60
-    lg = _logo(92)
-    if lg:
-        o.alpha_composite(lg, (60, 110))
-        x = 60 + 92 + 22
-    d.text((x, 118), brand, font=_font(True, 44), fill=WHITE)
-    d.text((x, 170), date_text, font=_font(False, 30), fill=MUTED)
+    d.rectangle((0, BAND_Y, W, BAND_Y + BAND_H), fill=RED + (255,))
+    d.rectangle((0, BAND_Y, W, BAND_Y + 5), fill=(255, 255, 255, 70))
+    x = 54
+    global _LOGO
+    if _LOGO is None:
+        _LOGO = _logo(84)
+    if _LOGO:
+        o.alpha_composite(_LOGO, (54, 96))
+        x = 54 + 84 + 20
+    d.text((x, 96), brand, font=_anton(46), fill=WHITE)
+    d.text((x, 150), date_text.upper(), font=_oswald(26, "Regular"), fill=MUTED)
     if tag:
-        f = _font(True, 28)
+        f = _oswald(26, "Medium")
         tw = d.textlength(tag, font=f)
-        d.rounded_rectangle((W - 60 - tw - 32, 128, W - 60, 180), radius=10, fill=(0, 0, 0, 150))
-        d.text((W - 60 - tw - 16, 139), tag, font=f, fill=MUTED)
+        d.rounded_rectangle((W - 54 - tw - 32, 112, W - 54, 160), radius=8, fill=(0, 0, 0, 150))
+        d.text((W - 54 - tw - 16, 118), tag, font=f, fill=MUTED)
+    if label:
+        _label(d, 54, MEDIA_H - 112, label.upper())
+    if source:
+        d.text((54, BAND_Y + BAND_H + 34), f"SOURCE: {source.upper()}", font=_oswald(28, "Regular"),
+               fill=(150, 165, 200))
     return o
 
 
-def _headline(o: Image.Image, text: str, kicker: str = "") -> None:
+def _headline(o: Image.Image, text: str, kicker: str = "", reveal: float = 1.0) -> None:
+    """Opening headline on the footage. `reveal` 0..1 types it in letter by letter."""
     d = ImageDraw.Draw(o)
-    y = 290
+    f = _anton(104)
+    lines = _wrap(d, text.upper(), f, W - 120)[:4]
+    total = sum(len(l) for l in lines) or 1
+    shown = int(round(total * reveal))
+    y = MEDIA_H - 60 - len(lines) * 118
     if kicker:
-        f = _font(True, 40)
-        tw = d.textlength(kicker.upper(), font=f)
-        d.rounded_rectangle((60, y, 60 + tw + 36, y + 62), radius=8, fill=RED)
-        d.text((78, y + 8), kicker.upper(), font=f, fill=WHITE)
-        y += 86
-    f = _font(True, 76)
-    for line in _wrap(d, text.upper(), f, W - 150):
-        d.text((60, y), line, font=f, fill=WHITE, stroke_width=4, stroke_fill=(0, 0, 0))
-        y += 90
-
-
-def _source(o: Image.Image, source: str) -> None:
-    d = ImageDraw.Draw(o)
-    d.text((60, H - 330), f"Source: {source}", font=_font(False, 30), fill=MUTED,
-           stroke_width=2, stroke_fill=(0, 0, 0))
+        kf = _oswald(34, "SemiBold")
+        tw = d.textlength(kicker.upper(), font=kf)
+        d.rectangle((54, y - 74, 54 + tw + 36, y - 20), fill=RED)
+        d.text((72, y - 72), kicker.upper(), font=kf, fill=WHITE)
+    # dark box behind the headline for contrast on any footage
+    if shown:
+        maxw = max(d.textlength(l, font=f) for l in lines)
+        d.rectangle((40, y - 8, 40 + maxw + 40, y + len(lines) * 118 + 4), fill=(8, 12, 22, 190))
+    for line in lines:
+        part = line[:max(0, shown)]
+        shown -= len(line)
+        d.text((60, y), part, font=f, fill=WHITE)
+        y += 118
 
 
 def _caption(o: Image.Image, words: list[str], active: int | None) -> None:
-    """Big centered caption; the spoken word is highlighted."""
+    """2-3 words in the red band, big condensed capitals (spoken word slightly brighter)."""
     d = ImageDraw.Draw(o)
-    f = _font(True, 82)
+    text = " ".join(words).upper()
+    size = 104
+    while size > 56 and d.textlength(text, font=_anton(size)) > W - 100:
+        size -= 4
+    f = _anton(size)
     space = d.textlength(" ", font=f)
-    lines, line, lw = [], [], 0.0
+    x = (W - d.textlength(text, font=f)) / 2
+    y = BAND_Y + (BAND_H - size * 1.18) / 2 - 4
     for i, w in enumerate(words):
-        ww = d.textlength(w, font=f)
-        if line and lw + space + ww > W - 220:
-            lines.append((line, lw))
-            line, lw = [], 0.0
-        lw = lw + (space if line else 0) + ww
-        line.append((i, w, ww))
-    if line:
-        lines.append((line, lw))
-    y = 1150 - (len(lines) - 1) * 50
-    for items, width in lines:
-        x = (W - width) / 2
-        for i, w, ww in items:
-            d.text((x, y), w, font=f, fill=YELLOW if i == active else WHITE,
-                   stroke_width=7, stroke_fill=(0, 0, 0))
-            x += ww + space
-        y += 100
+        w = w.upper()
+        d.text((x, y), w, font=f, fill=WHITE if (active is None or i <= active) else (255, 200, 200))
+        x += d.textlength(w, font=f) + space
+
+
+def _band_subtitle(o: Image.Image, text: str) -> None:
+    """Translated soundbite line in the band (up to 2 lines)."""
+    d = ImageDraw.Draw(o)
+    for size in (60, 54, 48, 42):
+        f = _oswald(size, "SemiBold")
+        lines = _wrap(d, text, f, W - 100)
+        if len(lines) <= 2:
+            break
+    lines = lines[:2]
+    lh = size * 1.22
+    y = BAND_Y + (BAND_H - lh * len(lines)) / 2 - 6
+    for line in lines:
+        tw = d.textlength(line, font=f)
+        d.text(((W - tw) / 2, y), line, font=f, fill=WHITE)
+        y += lh
+
+
+def _end_card(brand: str, handle: str, scale: float = 1.0) -> Image.Image:
+    """Final card: logo + follow call, over the brand background."""
+    o = Image.new("RGBA", (W, H), NAVY + (255,))
+    z = _brand_zone()
+    for y0 in range(0, H, z.height):
+        o.alpha_composite(z, (0, y0))
+    d = ImageDraw.Draw(o)
+    size = max(8, int(380 * scale))
+    lg = _logo(size)
+    if lg:
+        o.alpha_composite(lg, ((W - size) // 2, 300 + (380 - size) // 2))
+    if scale >= 0.98:
+        f = _anton(120)
+        for text, y, font, col in [("FOLLOW", 740, f, WHITE),
+                                   (handle or "@globe60sec", 880, _anton(84), YELLOW),
+                                   ("THE WORLD IN 60 SECONDS", 1000, _oswald(40, "Medium"), MUTED)]:
+            tw = d.textlength(text, font=font)
+            d.text(((W - tw) / 2, y), text, font=font, fill=col)
+    d.rectangle((0, BAND_Y, W, BAND_Y + BAND_H), fill=RED + (255,))
+    return o
 
 
 def _chunks(words: list, max_words: int = 3) -> list[list]:
@@ -250,6 +362,20 @@ def _chunks(words: list, max_words: int = 3) -> list[list]:
     return out
 
 
+def _wipe(img: Image.Image, t: float, dur: float = 0.28) -> Image.Image:
+    """Red diagonal swipe across the footage at the start of a segment."""
+    p = t / dur
+    if p >= 1:
+        return img
+    fr = img.copy()
+    d = ImageDraw.Draw(fr)
+    x = -700 + p * (W + 1400)
+    d.polygon([(x, 0), (x + 260, 0), (x + 260 - 420, MEDIA_H), (x - 420, MEDIA_H)], fill=RED + (255,))
+    d.polygon([(x + 280, 0), (x + 310, 0), (x + 310 - 420, MEDIA_H), (x + 280 - 420, MEDIA_H)],
+              fill=YELLOW + (255,))
+    return fr
+
+
 # ---------- rendering ----------
 
 @dataclass
@@ -261,30 +387,18 @@ class Segment:
     a_end: float = 0.0
     words: list | None = None           # tts.Word list, times relative to a_start
     soundbite: object | None = None     # soundbite.Soundbite (uses shot.clip's own audio)
+    anim: object | None = None          # f(t) -> overlay for the first `anim_dur` seconds
+    anim_dur: float = 0.0
 
 
 def _overlay_track(seg: Segment, dur: float, work: Path, idx: int) -> Path:
-    entries: list[tuple[Image.Image, float]] = []
+    # (start, end, draw) where draw(base) adds captions/subtitles to a copy of base
+    timeline: list[tuple[float, float, object]] = []
     if seg.soundbite is not None:
-        t = 0.0
         for a, b, text in seg.soundbite.lines:
-            if a > t + 0.05:
-                entries.append((seg.overlay, a - t))
-            fr = seg.overlay.copy()
-            d = ImageDraw.Draw(fr)
-            f = _font(True, 60)
-            y = 1100
-            for line in _wrap(d, text, f, W - 200)[:4]:
-                tw = d.textlength(line, font=f)
-                d.text(((W - tw) / 2, y), line, font=f, fill=WHITE, stroke_width=6, stroke_fill=(0, 0, 0))
-                y += 76
-            entries.append((fr, b - max(a, t)))
-            t = b
-        if dur > t:
-            entries.append((seg.overlay, dur - t))
+            timeline.append((a, b, lambda base, text=text: _band_subtitle(base, text)))
     else:
         words = seg.words or []
-        t = 0.0
         for chunk in _chunks(words):
             texts = [w.text for w in chunk]
             for j, w in enumerate(chunk):
@@ -293,21 +407,43 @@ def _overlay_track(seg: Segment, dur: float, work: Path, idx: int) -> Path:
                 else:  # hold the chunk until the next one starts (or the segment ends)
                     k = words.index(w)
                     nxt = words[k + 1].start if k + 1 < len(words) else dur
-                nxt = min(max(nxt, t), dur)
-                if nxt - t <= 0.02:
-                    continue
-                fr = seg.overlay.copy()
-                _caption(fr, texts, j)
-                entries.append((fr, nxt - t))
-                t = nxt
-        if dur > t + 0.02 or not entries:
-            entries.append((seg.overlay, max(dur - t, 0.04)))
+                a = chunk[0].start if j == 0 else w.start
+                timeline.append((a, nxt, lambda base, texts=texts, j=j: _caption(base, texts, j)))
+    # make it gap-free from 0 to dur
+    entries: list[tuple[float, float, object]] = []
+    t = 0.0
+    for a, b, fn in sorted(timeline, key=lambda e: e[0]):
+        a, b = max(a, t), min(b, dur)
+        if a > t + 0.02:
+            entries.append((t, a, None))
+        if b - a > 0.02:
+            entries.append((a, b, fn))
+            t = b
+    if dur > t + 0.02 or not entries:
+        entries.append((t, max(dur, t + 0.04), None))
+
+    frames: list[tuple[Image.Image, float]] = []
+    step = 1 / FPS
+    for a, b, fn in entries:
+        x = a
+        while x < b - 1e-6:
+            animated = seg.anim is not None and x < seg.anim_dur
+            y = min(b, x + step) if animated else b
+            base = seg.anim(x) if animated else seg.overlay
+            img = base.copy()
+            if fn:
+                fn(img)
+            if x < 0.28 and seg.soundbite is None and idx > 0:
+                img = _wipe(img, x)
+                y = min(y, x + step)
+            frames.append((img, y - x))
+            x = y
 
     lines = []
-    for j, (img, d) in enumerate(entries):
+    for j, (img, d) in enumerate(frames):
         fp = work / f"ov{idx}_{j}.png"
         img.save(fp, compress_level=1)
-        lines += [f"file '{fp.name}'", f"duration {max(d, 0.034):.3f}"]
+        lines += [f"file '{fp.name}'", f"duration {max(d, 0.001):.4f}"]
     lines.append(f"file '{fp.name}'")
     lst = work / f"ov{idx}.txt"
     lst.write_text("\n".join(lines) + "\n")
@@ -324,19 +460,20 @@ def _bg_input(shot: Shot, dur: float, work: Path, idx: int, start: float | None 
         # Vertical social videos (e.g. White House) carry their own title text at the
         # top and bottom: cut those bands off so they don't clash with ours.
         trim = "crop=iw:ih*0.66:0:ih*0.20," if _is_vertical(shot.clip.path) else ""
-        filt = (f"[0:v]{trim}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-                f"setsar=1,fps={FPS}[bg]")
+        filt = (f"[0:v]{trim}scale={W}:{MEDIA_H}:force_original_aspect_ratio=increase,crop={W}:{MEDIA_H},"
+                f"setsar=1,fps={FPS},pad={W}:{H}:0:0:black[bg]")
         return args, filt
     img = shot.photo if shot.photo is not None else _gradient_bg()
     # Scale so the photo covers the frame with ~10% room, then pan across it.
-    s = max(2 * W / img.width, 2 * H / img.height) * (1.0 if shot.blurred else 1.10)
+    s = max(2 * W / img.width, 2 * MEDIA_H / img.height) * (1.0 if shot.blurred else 1.10)
     big = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
     p = work / f"bg{idx}.jpg"
-    big.save(p, quality=90)
-    dx, dy = big.width - 2 * W, big.height - 2 * H
+    big.convert("RGB").save(p, quality=90)
+    dx, dy = big.width - 2 * W, big.height - 2 * MEDIA_H
     xexpr = f"{dx}*(1-t/{dur:.3f})" if idx % 2 else f"{dx}*t/{dur:.3f}"
     args = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", p.name]
-    filt = f"[0:v]crop={2 * W}:{2 * H}:x='{xexpr}':y='{dy}/2',scale={W}:{H},setsar=1,fps={FPS}[bg]"
+    filt = (f"[0:v]crop={2 * W}:{2 * MEDIA_H}:x='{xexpr}':y='{dy}/2',scale={W}:{MEDIA_H},setsar=1,"
+            f"fps={FPS},pad={W}:{H}:0:0:black[bg]")
     return args, filt
 
 
@@ -373,6 +510,14 @@ def _render_segment(seg: Segment, work: Path, idx: int) -> Path:
     dur = seg.a_end - seg.a_start
     ov = _overlay_track(seg, dur, work, idx)
     bg_args, bg_filt = _bg_input(seg.shot, dur, work, idx)
+    if seg.audio is None:  # silent card
+        graph = bg_filt + ";" + f"[1:v]fps={FPS},format=rgba[ov];[bg][ov]overlay=0:0[v]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *bg_args,
+                        "-f", "concat", "-safe", "0", "-i", ov.name,
+                        "-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=44100:cl=stereo",
+                        "-filter_complex", graph, "-map", "[v]", "-map", "2:a", *enc,
+                        "-t", f"{dur:.3f}", out.name], check=True, cwd=work)
+        return out
     graph = bg_filt + ";" + f"[1:v]fps={FPS},format=rgba[ov];[bg][ov]overlay=0:0[v]"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *bg_args,
                     "-f", "concat", "-safe", "0", "-i", ov.name,
@@ -419,6 +564,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
     `offline_shots` skips all footage/photo search (local layout tests)."""
     credits: list[str] = []
     space = script.category.upper() in ("SPACE", "SCIENCE")
+    if getattr(script, "format", "narrated") == "clip":
+        return _render_clip(script, out_path, date_text, handle, brand, credits)
 
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -459,21 +606,26 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
             shots.append(shot_for(i, b.visual) or _neutral(title_shot))
         shots.append(title_shot or _neutral(None))
 
-        overlays = []
+        overlays, anims = [], []
         for i, sh in enumerate(shots):
-            o = _base_overlay(brand, date_text, sh.tag)
             if i == 0:
-                _headline(o, script.title, script.category)
+                base = _base_overlay(brand, date_text, sh.tag)
+                full = base.copy()
+                _headline(full, script.title, script.category)
+
+                def type_in(t, base=base):
+                    fr = base.copy()
+                    _headline(fr, script.title, script.category, reveal=min(1.0, t / 0.9))
+                    return fr
+                overlays.append(full)
+                anims.append((type_in, 0.9))
             elif i == len(shots) - 1:
-                d = ImageDraw.Draw(o)
-                d.text((60, 330), "FOLLOW", font=_font(True, 92), fill=WHITE,
-                       stroke_width=4, stroke_fill=(0, 0, 0))
-                d.text((60, 440), handle or "@globe60sec", font=_font(True, 70), fill=YELLOW,
-                       stroke_width=4, stroke_fill=(0, 0, 0))
+                overlays.append(_end_card(brand, handle))
+                anims.append((lambda t: _end_card(brand, handle, scale=1 - (1 - min(1.0, t / 0.45)) ** 3), 0.45))
             else:
-                _headline(o, script.beats[i - 1].on_screen)
-                _source(o, script.source_name)
-            overlays.append(o)
+                overlays.append(_base_overlay(brand, date_text, sh.tag, label=script.beats[i - 1].on_screen,
+                                              source=script.source_name))
+                anims.append((None, 0.0))
 
         # Voice-over: one part, or two parts around the soundbite (after beat 1).
         split_at = 2 if bite_seg else len(texts)
@@ -482,17 +634,13 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         for pi, idxs in enumerate(parts):
             speech = tts.speak(" ".join(texts[i] for i in idxs), work / f"part{pi}.mp3", voice=voice)
             for i, (s, e, ws) in zip(idxs, _split_part([texts[i] for i in idxs], speech)):
-                segs[i] = Segment(overlays[i], shots[i], speech.path, s, e, ws)
+                segs[i] = Segment(overlays[i], shots[i], speech.path, s, e, ws,
+                                  anim=anims[i][0], anim_dur=anims[i][1])
 
         ordered = list(segs)
         if bite_seg:
             c, bite, label = bite_seg
-            o = _base_overlay(brand, date_text, "")
-            d = ImageDraw.Draw(o)
-            f = _font(True, 40)
-            tw = d.textlength(label, font=f)
-            d.rounded_rectangle((60, 300, 60 + tw + 44, 368), radius=10, fill=RED)
-            d.text((82, 310), label, font=f, fill=WHITE)
+            o = _base_overlay(brand, date_text, "", label=label)
             ordered.insert(2, Segment(o, Shot(clip=c), soundbite=bite))
 
         files = [_render_segment(s, work, i) for i, s in enumerate(ordered)]
@@ -503,6 +651,48 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
              "-i", "parts.txt", "-c", "copy", "-movflags", "+faststart", str(out_path.resolve())],
             check=True, cwd=work,
         )
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.8", "-i", str(out_path.resolve()),
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(out_path.resolve()),
+                        "-frames:v", "1", str(out_path.with_suffix(".jpg").resolve())], check=True)
+    return out_path, list(dict.fromkeys(credits))
+
+
+def _render_clip(script, out_path: Path, date_text: str, handle: str, brand: str,
+                 credits: list[str]) -> tuple[Path, list[str]]:
+    """'clip' format: one speech with its own audio + English subtitles, no voice-over."""
+    from . import soundbite
+    sb = script.soundbite
+    if not sb:
+        raise RuntimeError("clip format needs a soundbite (speaker + video_query)")
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        c = footage.find_clip(sb.video_query, work, min_secs=20, recent_days=EVENT_DAYS)
+        if not c or sb.speaker.split()[-1].lower() not in (c.title + c.credit).lower():
+            raise RuntimeError(f"clip format: no recent free video of {sb.speaker} found")
+        bite = soundbite.extract(c, work, min_len=25, max_len=58)
+        if not bite:
+            raise RuntimeError("clip format: no clear stretch of speech found")
+        credits.append(c.credit)
+        lang = "ORIGINAL AUDIO" if bite.language == "en" else f"{bite.language.upper()} → ENGLISH"
+        label = f"{sb.speaker.upper()} · {lang}"
+        base = _base_overlay(brand, date_text, "", label=label)
+        full = base.copy()
+        _headline(full, script.title, script.category)
+
+        def anim(t):  # headline types in, stays ~3 s, then only the label remains
+            if t >= 3.2:
+                return base
+            fr = base.copy()
+            _headline(fr, script.title, script.category, reveal=min(1.0, t / 0.9))
+            return fr
+        segs = [Segment(base, Shot(clip=c), soundbite=bite, anim=anim, anim_dur=3.2),
+                Segment(_end_card(brand, handle), _neutral(None), audio=None, a_start=0, a_end=2.2,
+                        anim=lambda t: _end_card(brand, handle, scale=1 - (1 - min(1.0, t / 0.45)) ** 3),
+                        anim_dur=0.45)]
+        files = [_render_segment(sg, work, i) for i, sg in enumerate(segs)]
+        (work / "parts.txt").write_text("".join(f"file '{p.name}'\n" for p in files))
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "parts.txt",
+                        "-c", "copy", "-movflags", "+faststart", str(out_path.resolve())], check=True, cwd=work)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.2", "-i", str(out_path.resolve()),
                         "-frames:v", "1", str(out_path.with_suffix(".jpg").resolve())], check=True)
     return out_path, list(dict.fromkeys(credits))
