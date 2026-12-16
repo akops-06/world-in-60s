@@ -1,0 +1,50 @@
+{
+  "format": "narrated",
+  "category": "G20 MIAMI",
+  "title": "The G20 Moments Everyone Is Sharing",
+  "title_visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@92+5"},
+  "hook": "Handshakes, flasks and a polo shirt. These are the G20 moments people can't stop sharing.",
+  "beats": [
+    {
+      "on_screen": "Front row at the family photo",
+      "narration": "For the family photo, Trump stood front and centre, between Xi Jinping and Recep Tayyip Erdogan.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@112+8"}
+    },
+    {
+      "on_screen": "Lavrov lands in a polo shirt",
+      "narration": "Russia's Sergey Lavrov arrived in a brown polo shirt and jeans, while a US honour guard held up the Russian flag. In America, that welcome sparked anger.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/mfa_russia/status/2132200334688690289@3+14#credit=Russian Foreign Ministry"}
+    },
+    {
+      "on_screen": "Xi brings his own flask",
+      "narration": "At the table, Xi skipped the bottled water and drank only from his own white flask. When he stepped out, an aide brought him a second one.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@1090+12#cb=0.22"}
+    },
+    {
+      "on_screen": "Three-dollar Trump water",
+      "narration": "Reporters at Trump's resort got no free water at all. They had to buy three-dollar bottles of Trump-branded spring water.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@60+6"}
+    },
+    {
+      "on_screen": "'We're becoming friends'",
+      "narration": "Old rivals Azerbaijan and Armenia looked relaxed. When Erdogan found Ilham Aliyev chatting with Nikol Pashinyan, he said, you two get along well. We're becoming friends, Aliyev replied.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@3758+14#cb=0.22"}
+    },
+    {
+      "on_screen": "Trump and Xi share a laugh",
+      "narration": "And on the final day, Trump and Xi were caught laughing together.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@91+8#cb=0.22"}
+    }
+  ],
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "after_beat": 6,
+    "context": "Signing ceremony, Dec 15",
+    "video_query": "File:President Trump Participates in a Multilateral Signing Ceremony 2026-12-15 15-29.webm@319.5+10.4#cb=0.2,cx=0.47,cy=0.5,z=2.2"
+  },
+  "outro": "Follow for more.",
+  "source_name": "SCMP, Newsweek, Diken, Türkgün",
+  "source_url": "https://www.scmp.com/news/us/article/3378068/g20-xi-drinks-his-own-flask-again",
+  "caption": "The G20 moments people can't stop sharing.",
+  "hashtags": ["G20", "G20Miami", "WorldNews", "Globe60sec"]
+}
