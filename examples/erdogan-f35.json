@@ -10,7 +10,7 @@
   "beats": [
     {
       "on_screen": "Miami · Talks behind closed doors",
-      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35. He first promised to lift US sanctions in July, in Ankara.",
+      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35. Later, he praised Turkey's military in front of reporters.",
       "visual": {
         "kind": "event",
         "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@172"
@@ -51,8 +51,8 @@
   ],
   "soundbite": {
     "speaker": "Donald Trump",
-    "video_query": "File:President Trump Participates in a Bilateral Meeting with the President of the Republic of Turkey.webm@1538#cb=0.2,cx=0.2",
-    "context": "Ankara, July 2026"
+    "video_query": "File:President Trump Participates in a Multilateral Signing Ceremony 2026-12-15 15-29.webm@775#cb=0.2,cx=0.53",
+    "context": "G20, Miami"
   },
   "outro": "No deal has been signed yet. Follow for more.",
   "source_name": "Turkish Presidency, AP, Hurriyet Daily News",
