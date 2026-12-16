@@ -1,0 +1,16 @@
+name: Commons transcribe
+on:
+  workflow_dispatch:
+    inputs:
+      file: {description: "File:Name.webm", required: true}
+      keywords: {description: "space separated", required: false, default: ""}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg && pip install requests pillow faster-whisper
+      - env: {F: "${{ inputs.file }}", K: "${{ inputs.keywords }}"}
+        run: python tools/commons_transcribe.py "$F" $K

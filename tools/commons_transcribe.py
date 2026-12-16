@@ -1,0 +1,22 @@
+"""Transcribe a Commons video (English) and print timed segments, to find an exact quote. Free.
+
+Usage: python tools/commons_transcribe.py "File:A.webm" [keyword ...]
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from bot.images import UA, commons_search  # noqa: E402
+
+title, keys = sys.argv[1], [k.lower() for k in sys.argv[2:]]
+pages = commons_search({"action": "query", "format": "json", "titles": title, "prop": "videoinfo", "viprop": "url"})
+src = pages[0]["videoinfo"][0]["url"]
+subprocess.run(["ffmpeg", "-loglevel", "error", "-user_agent", UA["User-Agent"], "-i", src, "-vn", "-ac", "1",
+                "-ar", "16000", "/tmp/a.wav"], check=True)
+from faster_whisper import WhisperModel  # noqa: E402
+model = WhisperModel("small.en", device="cpu", compute_type="int8")
+segs, _ = model.transcribe("/tmp/a.wav", language="en", vad_filter=True)
+for s in segs:
+    hit = any(k in s.text.lower() for k in keys)
+    print(f"{'>>' if hit else '  '} {s.start:7.1f}-{s.end:7.1f} {s.text.strip()}", flush=True)
