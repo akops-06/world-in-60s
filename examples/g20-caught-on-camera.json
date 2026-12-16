@@ -1,0 +1,49 @@
+{
+  "format": "narrated",
+  "category": "G20 MIAMI",
+  "title": "Caught on Camera at the G20",
+  "title_visual": {
+    "kind": "event",
+    "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@132"
+  },
+  "hook": "The G20 in Miami was meant to be about trade and war. But the moments people keep sharing happened off script.",
+  "beats": [
+    {
+      "on_screen": "Fighter jets over the family photo",
+      "narration": "It began with fighter jets roaring over Trump's golf resort, as leaders lined up for the family photo.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@126+8"
+      }
+    },
+    {
+      "on_screen": "A four-hour session",
+      "narration": "Inside, the first session ran for about four hours. Photographers caught the host, seated between Xi Jinping and Recep Tayyip Erdogan, with his eyes closed and his head dropping, and critics online called it dozing.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@7438+6#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "Meloni and Trump, together again",
+      "narration": "Across the table sat Italy's Giorgia Meloni. In July, Trump had posted that he needed a restraining order against her. In Miami they met face to face, and she called the atmosphere cordial.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@6005#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "Lula refuses to sign",
+      "narration": "Not everyone was charmed. Brazil's Lula was the only leader who refused to sign the final declaration, and called it a pompous G20 in a very sumptuous place.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@2650#cb=0.22"
+      }
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, Reuters, The Daily Beast, Euronews",
+  "source_url": "https://www.thedailybeast.com/trump-80-struggles-to-keep-his-eyes-open-at-g20-summit-at-trump-national-doral-miami-florida",
+  "caption": "The G20 moments people kept sharing.",
+  "hashtags": ["G20", "G20Miami", "WorldNews", "Globe60sec"]
+}
