@@ -225,7 +225,8 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
         if not raw.exists():
             print(f"Web video download failed: {url}")
             return None
-    dest = work / f"{raw.stem}_{int(start_s)}.mp4"
+    # "_crop": the script writer chose the window, so the renderer shows it as is (no vertical-strip cut)
+    dest = work / f"{raw.stem}_{int(start_s)}{'_crop' if 'cx' in o else ''}.mp4"
     vf = []
     if "cx" in o:   # '#cx=0.5,z=2' keeps a window centred at cx (e.g. the vertical video inside a 16:9 frame)
         z = float(o.get("z", 1) or 1)

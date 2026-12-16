@@ -493,6 +493,8 @@ def _bg_input(shot: Shot, dur: float, work: Path, idx: int, start: float | None 
 
 
 def _is_vertical(path: Path) -> bool:
+    if Path(path).stem.endswith("_crop"):   # hand-cropped web clip: use it as framed
+        return False
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                         "stream=width,height", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
     try:
