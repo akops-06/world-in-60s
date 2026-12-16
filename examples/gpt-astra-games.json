@@ -1,0 +1,34 @@
+{
+  "format": "narrated",
+  "category": "TECH",
+  "title": "Games Made With ChatGPT's New AI",
+  "title_visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@0+6#credit=@xikhar on X"},
+  "hook": "OpenAI's newest model has been out for five days, and people are already using it to build video games.",
+  "beats": [
+    {
+      "on_screen": "GPT-6.3 Astra is out",
+      "narration": "GPT-6.3 Astra arrived on December 11 for paying ChatGPT users. A new persistent mode lets it keep working on one task for hours.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@12+12#credit=@xikhar on X"}
+    },
+    {
+      "on_screen": "A city in 12 hours",
+      "narration": "One creator, Shikhar, says it helped him build this Cyberpunk-style city in Unreal Engine in about twelve hours, with cars you can drive. His clip passed a million views within hours.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@39+16#credit=@xikhar on X"}
+    },
+    {
+      "on_screen": "Web-swinging in a browser",
+      "narration": "Another, Jake Fitzgerald, made a web-swinging game in a painted New York, and it runs right in a browser.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/earthtojake/status/2131870709098107222@0+14#credit=@earthtojake on X"}
+    },
+    {
+      "on_screen": "How much was AI?",
+      "narration": "Some viewers question how much human help went into these demos. Still, the clips are spreading fast.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@72+12#credit=@xikhar on X"}
+    }
+  ],
+  "outro": "Would you play a game made by AI? Follow for more.",
+  "source_name": "Wccftech, OpenAI",
+  "source_url": "https://wccftech.com/openais-gpt-6-3-astra-helps-build-stunning-cyberpunk-2077-like-game-demo-in-just-12-hours-using-unreal-engine-5/",
+  "caption": "People are already building games with OpenAI's new GPT-6.3 Astra. Clips: @xikhar and @earthtojake on X.",
+  "hashtags": ["AI", "ChatGPT", "OpenAI", "Gaming", "Globe60sec"]
+}
