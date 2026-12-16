@@ -1,0 +1,40 @@
+{
+  "format": "narrated",
+  "category": "G20 MIAMI",
+  "title": "The G20 Moments Off the Agenda",
+  "title_visual": {"kind": "event", "query": "URL:https://x.com/mfa_russia/status/2132200334688690289@1+5#credit=Russian Foreign Ministry"},
+  "hook": "Some of the best moments at the G20 in Miami were never on the agenda.",
+  "beats": [
+    {
+      "on_screen": "Lavrov lands in a polo shirt",
+      "narration": "Russia's foreign minister Sergey Lavrov stepped off his plane in a brown polo shirt and jeans, as a US honour guard held up Russian and American flags. In the US, that welcome sparked anger.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/mfa_russia/status/2132200334688690289@3+15#credit=Russian Foreign Ministry"}
+    },
+    {
+      "on_screen": "'We're becoming friends'",
+      "narration": "Azerbaijan's Ilham Aliyev thanked Trump for helping end the conflict with Armenia. On the sidelines, Erdogan found him chatting with Armenia's Nikol Pashinyan. You two get along well, Erdogan said. We're becoming friends, Aliyev replied.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@3758+14#cb=0.22"}
+    },
+    {
+      "on_screen": "Putin on the big screen",
+      "narration": "Vladimir Putin skipped the trip and joined by video link. Britain's Andy Burnham told the room that Putin could end the killing and agree to a permanent ceasefire.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@2170+12#cb=0.22"}
+    },
+    {
+      "on_screen": "Trump and Xi share a laugh",
+      "narration": "And before the last session, Trump and Xi Jinping were caught laughing together, a month before their tariff truce runs out.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@91+8#cb=0.22"}
+    }
+  ],
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "after_beat": 4,
+    "context": "G20, Miami",
+    "video_query": "File:President Trump Participates in a Multilateral Signing Ceremony 2026-12-15 15-29.webm@319.5+10.4#cb=0.2,cx=0.47,cy=0.5,z=2.2"
+  },
+  "outro": "Follow for more.",
+  "source_name": "Newsweek, Raw Story, Türkgün, Reuters",
+  "source_url": "https://newsweek.com/us-soldier-holding-russian-flag-for-lavrov-g20-arrival-sparks-anger-12821777",
+  "caption": "The G20 moments that weren't on the agenda.",
+  "hashtags": ["G20", "G20Miami", "WorldNews", "Globe60sec"]
+}
