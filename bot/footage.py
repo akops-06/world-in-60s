@@ -160,6 +160,9 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
                   f"x='max(0,min(iw-ow,iw*{cx:.3f}-ow/2))':y='max(0,min(ih-oh,ih*{cy:.3f}-oh/2))'")
         if z > 1:
             vf.append("scale=1920:-2:flags=lanczos")
+    if o.get("fit"):   # '#fit=1' shows the whole (cropped) width over a blurred copy, for wide group shots
+        vf.append("split[a][b];[a]scale=270:310:force_original_aspect_ratio=increase,crop=270:310,"
+                  "boxblur=10:2,scale=1080:1240[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2")
     title, _, start = spec.partition("@")
     start, _, length = start.partition("+")   # 'File:A.webm@320+11' fetches exactly 11 s
     start_s = float(start) if start else 0.0
