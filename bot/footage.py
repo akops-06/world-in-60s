@@ -197,11 +197,47 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
     return None
 
 
+def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
+    """A creator's own public post, used with on-screen credit:
+    'URL:https://x.com/user/status/1@start+len#credit=@user on X'. Downloaded with yt-dlp."""
+    spec, _, opts = spec.partition("#")
+    o = dict(x.split("=", 1) for x in opts.split(",") if "=" in x)
+    url, _, rng = spec[4:].strip().rpartition("@") if "@" in spec[4:].split("/")[-1] else (spec[4:].strip(), "", "")
+    start, _, length = rng.partition("+")
+    start_s = float(start) if start else 0.0
+    if length:
+        secs = float(length)
+    raw = work / f"web_{abs(hash(url)) % 10**8}.mp4"
+    if not raw.exists():
+        r = subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
+                            "--merge-output-format", "mp4", "-o", str(raw), url])
+        if r.returncode != 0 or not raw.exists():
+            print(f"Web video download failed: {url}")
+            return None
+    dest = work / f"{raw.stem}_{int(start_s)}.mp4"
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}",
+                        "-i", str(raw), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                        "-c:a", "aac", "-b:a", "160k", str(dest)])
+    dur = _probe_duration(dest) if r.returncode == 0 else 0
+    if dur < 2:
+        print(f"Web video cut failed: {url}")
+        return None
+    credit = o.get("credit", url)
+    print(f"Web video {url} @ {start_s:.0f}s: {dur:.1f}s ({credit})")
+    return Clip(dest, dur, f"Video: {credit}", f"web:{credit}")
+
+
 def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4,
               recent_days: int | None = None) -> Clip | None:
     """recent_days: only accept footage shot/uploaded in the last N days (event footage)."""
     if os.getenv("NO_FOOTAGE") == "1":
         return None
+    if query.startswith("URL:"):
+        try:
+            return from_web(query, work, secs=max(30.0, min_secs + 5))
+        except Exception as e:
+            print(f"Web video failed ({query!r}): {e}")
+            return None
     if query.startswith("File:"):
         try:
             return from_commons_file(query, work, secs=max(30.0, min_secs + 5))

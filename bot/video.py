@@ -102,6 +102,12 @@ def resolve_visual(kind: str, query: str, work: Path, space: bool, credits: list
     kind = (kind or "thing").lower()
     if not query:
         return None
+    if query.startswith("URL:"):
+        c = footage.find_clip(query, work)
+        if c:
+            credits.append(c.credit)
+            return Shot(clip=c, tag=c.credit.upper())
+        return None
     if kind == "event":
         c = footage.find_clip(query, work, recent_days=EVENT_DAYS)
         if c:

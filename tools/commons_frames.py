@@ -15,12 +15,21 @@ from bot.footage import UA  # noqa: E402
 
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 for n, spec in enumerate(sys.argv[2:]):
-    title, _, rng = spec.partition("@")
+    title, _, rng = spec.rpartition("@") if spec.startswith("URL:") else spec.partition("@")
     m = re.match(r"([\d.]+)\+([\d.]+)/([\d.]+)", rng or "0+300/5")
     start, length, step = map(float, m.groups())
-    pages = commons_search({"action": "query", "format": "json", "titles": title, "prop": "videoinfo",
+    if title.startswith("URL:"):
+        raw = out / f"_web{n}.mp4"
+        subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
+                        "--merge-output-format", "mp4", "-o", str(raw), title[4:]])
+        if not raw.exists():
+            print("download failed", title); continue
+        info = {"url": str(raw)}
+        pages = None
+    else:
+        pages = commons_search({"action": "query", "format": "json", "titles": title, "prop": "videoinfo",
                             "viprop": "url|derivatives"})
-    info = (pages[0].get("videoinfo") or [{}])[0] if pages else {}
+        info = (pages[0].get("videoinfo") or [{}])[0] if pages else {}
     d = sorted([x for x in info.get("derivatives") or [] if str(x.get("type", "")).startswith("video/")],
                key=lambda x: abs(int(x.get("height") or 0) - 480))
     src = d[0]["src"] if d else info.get("url")
