@@ -1,7 +1,7 @@
-OpenAI's new GPT-6.3 Astra came out on December 11, and people are already using it to build games: a Cyberpunk-style city in Unreal Engine and a web-swinging game that runs in a browser.
+OpenAI's new GPT-6.3 Astra came out on December 11, and people are already building games with it: a zombie shooter, an open-world racing game, a Cyberpunk-style city and a web-swinging game that runs in a browser.
 
-Clips: @xikhar and @earthtojake on X
-Source: Wccftech, OpenAI
+Clips: @TokenGremlin, @xikhar and @earthtojake on X
+Source: OpenAI, Fortune, Wccftech
 
 #AI #ChatGPT #OpenAI #Gaming #Globe60sec
 
