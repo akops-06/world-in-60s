@@ -16,3 +16,5 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
    (`pip install pydantic` if needed).
 5. Commit only that file with message `Queue: <title>` and push to `main`
    (`git pull --rebase origin main` first). Do nothing else in the repo.
+
+- Write names in plain English spelling on screen and in narration (Erdogan, not Erdoğan; Turkiye/Turkey, not Türkiye).

@@ -1,12 +1,12 @@
 {
   "format": "narrated",
   "category": "TURKEY · G20",
-  "title": "Erdoğan and Trump: A Deal on the F-35?",
+  "title": "Erdogan and Trump: A Deal on the F-35?",
   "title_visual": {
     "kind": "event",
     "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@86"
   },
-  "hook": "Turkey's President Erdoğan met Donald Trump on the sidelines of the G20 in Miami, and fighter jets topped the agenda.",
+  "hook": "Turkey's President Erdogan met Donald Trump on the sidelines of the G20 in Miami, and fighter jets topped the agenda.",
   "beats": [
     {
       "on_screen": "Miami · Talks behind closed doors",
@@ -33,8 +33,8 @@
       }
     },
     {
-      "on_screen": "Erdoğan: talks are positive",
-      "narration": "Erdoğan said talks on Turkey's return to the programme are moving in a positive direction. Trump said Turkey wants a large number of jets.",
+      "on_screen": "Erdogan: talks are positive",
+      "narration": "Erdogan said talks on Turkey's return to the programme are moving in a positive direction. Trump said Turkey wants a large number of jets.",
       "visual": {
         "kind": "event",
         "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@213"
@@ -43,9 +43,9 @@
   ],
   "soundbite": null,
   "outro": "No deal has been signed yet. Follow for more.",
-  "source_name": "Turkish Presidency, Hürriyet, Türkiye Today",
+  "source_name": "Turkish Presidency, Hurriyet, Turkiye Today",
   "source_url": "https://www.hurriyet.com.tr/dunya/live-cumhurbaskani-erdogan-ile-trump-miamide-bir-araya-geliyor-masada-f-35-s-400-ve-caatsa-var-43414061",
-  "caption": "Erdoğan and Trump met at the G20 in Miami. Trump says the two sides have more or less reached a deal on Turkey's return to the F-35 programme, as Ankara prepares to sell its Russian S-400s to another country.",
+  "caption": "Erdogan and Trump met at the G20 in Miami. Trump says the two sides have more or less reached a deal on Turkey's return to the F-35 programme, as Ankara prepares to sell its Russian S-400s to another country.",
   "hashtags": [
     "Turkey",
     "Erdogan",
