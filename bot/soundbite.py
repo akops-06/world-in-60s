@@ -43,7 +43,11 @@ def extract(clip: Clip, work: Path, min_len: float = 7, max_len: float = 14,
     pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(wav), "-f", "s16le", "-ac", "1",
                           "-ar", "16000", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
-    segments, info = _model().transcribe(audio, task="translate", vad_filter=True, beam_size=5)
+    # English speech: plain transcription (exact words); other languages: translate to English.
+    segments, info = _model().transcribe(audio, task="transcribe", vad_filter=True, beam_size=5)
+    segments = list(segments)
+    if info.language != "en":
+        segments, info = _model().transcribe(audio, task="translate", vad_filter=True, beam_size=5)
     segs = [(s.start, s.end, s.text.strip()) for s in segments if s.text.strip()]
     if not segs:
         return None
