@@ -19,3 +19,25 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
 
 - Captions end with "Voiceover: AI-generated" (Instagram AI-label rule).
 - Write names in plain English spelling on screen and in narration (Erdogan, not Erdoğan; Turkiye/Turkey, not Türkiye).
+
+## Editorial rules from the owner (permanent)
+
+- Schedule: morning, midday and evening posts. Topics are yours to choose.
+- Pick "event" news people are talking about today (politics, leaders, viral
+  moments, clashes, scandals), not documentary-style or week-old stories.
+  Global: no country or leader gets priority. Mix in light/viral, sport, art.
+- REAL footage of the event only. Never show other footage as if it were this
+  story. Older footage only with place and date on screen (FILE FOOTAGE).
+  Creators' / outlets' clips are allowed with the source credited on screen,
+  but never with another outlet's logo visible (crop it out).
+- When someone speaks in the story (a leader, a minister...), use their own
+  clip with original audio and English subtitles (`soundbite`, or
+  `extra_soundbites` with hand-checked `lines`) instead of narrating the quote.
+- Length follows the story: a small story is combined with other stories in
+  one video; a medium one is a single video; a big one is a single, longer
+  video. Never pad with filler to reach a length; never cut a strong story short.
+- Flowing anchor narration that connects topics. No numbered "1, 2, 3" lists
+  and no listicle titles. Short names in narration (Erdogan, not Recep Tayyip
+  Erdogan).
+- Voice: ElevenLabs Michael Dan, stability 0.65, style 0, speed 1.15.
+- End with one question to the viewer before "Follow for more."
