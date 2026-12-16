@@ -16,7 +16,11 @@ subprocess.run(["ffmpeg", "-loglevel", "error", "-user_agent", UA["User-Agent"],
                 "-ar", "16000", "/tmp/a.wav"], check=True)
 from faster_whisper import WhisperModel  # noqa: E402
 model = WhisperModel("small.en", device="cpu", compute_type="int8")
-segs, _ = model.transcribe("/tmp/a.wav", language="en", vad_filter=True)
+import wave  # noqa: E402
+import numpy as np  # noqa: E402
+with wave.open("/tmp/a.wav") as w:
+    audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+segs, _ = model.transcribe(audio, language="en", vad_filter=True)
 for s in segs:
     hit = any(k in s.text.lower() for k in keys)
     print(f"{'>>' if hit else '  '} {s.start:7.1f}-{s.end:7.1f} {s.text.strip()}", flush=True)
