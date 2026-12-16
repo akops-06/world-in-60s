@@ -36,7 +36,8 @@ for n, spec in enumerate(sys.argv[2:]):
     if not src:
         print("not found", title); continue
     tmp = out / f"_{n}"; tmp.mkdir(exist_ok=True)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-user_agent", UA["User-Agent"], "-ss", str(start),
+    ua = [] if title.startswith("URL:") else ["-user_agent", UA["User-Agent"]]
+    subprocess.run(["ffmpeg", "-loglevel", "error", *ua, "-ss", str(start),
                     "-t", str(length), "-i", src, "-vf", f"fps=1/{step},scale=320:-2",
                     str(tmp / "%04d.jpg")])
     frames = sorted(tmp.glob("*.jpg"))
