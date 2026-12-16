@@ -157,7 +157,8 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
     z = float(o.get("z", 1) or 1)               # '#z=2,cy=0.5' zooms in (2x) around (cx, cy)
     cy = float(o.get("cy", 0.5))
     if cx is not None:
-        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/{z:.3f}/2)*2':h='trunc(ih/{z:.3f}/2)*2':"
+        hexpr = f"ih*{float(o['ch']):.3f}" if "ch" in o else f"ih/{z:.3f}"   # ch: crop height as a share of ih
+        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/{z:.3f}/2)*2':h='trunc({hexpr}/2)*2':"
                   f"x='max(0,min(iw-ow,iw*{cx:.3f}-ow/2))':y='max(0,min(ih-oh,ih*{cy:.3f}-oh/2))'")
         if z > 1:
             vf.append("scale=1920:-2:flags=lanczos")
@@ -229,7 +230,8 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
     if "cx" in o:   # '#cx=0.5,z=2' keeps a window centred at cx (e.g. the vertical video inside a 16:9 frame)
         z = float(o.get("z", 1) or 1)
         cy = float(o.get("cy", 0.5))
-        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/{z:.3f}/2)*2':h='trunc(ih/{z:.3f}/2)*2':"
+        hexpr = f"ih*{float(o['ch']):.3f}" if "ch" in o else f"ih/{z:.3f}"   # ch: crop height as a share of ih
+        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/{z:.3f}/2)*2':h='trunc({hexpr}/2)*2':"
                   f"x='max(0,min(iw-ow,iw*{float(o['cx']):.3f}-ow/2))':y='max(0,min(ih-oh,ih*{cy:.3f}-oh/2))'")
         vf.append("scale=-2:1920:flags=lanczos")
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}",

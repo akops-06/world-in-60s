@@ -2,7 +2,7 @@
   "format": "narrated",
   "category": "GOLAN HEIGHTS",
   "title": "Israeli Fire Kills Two UN Peacekeepers",
-  "title_visual": {"kind": "event", "query": "URL:https://x.com/UN_News_Centre/status/2133281195458711788@75+4#credit=UN News,cx=0.5,cy=0.4,z=1.25"},
+  "title_visual": {"kind": "event", "query": "URL:https://x.com/UN_News_Centre/status/2133281195458711788@75+4#credit=UN News,cx=0.5,cy=0.4,ch=0.65"},
   "hook": "Israeli fire has killed two UN peacekeepers from Nepal on the Golan Heights.",
   "beats": [
     {
@@ -25,7 +25,7 @@
     "speaker": "Antonio Guterres",
     "after_beat": 2,
     "context": "UN chief, Dec 16",
-    "video_query": "URL:https://x.com/UN_News_Centre/status/2133281195458711788@0+23.1#credit=UN News,cx=0.5,cy=0.4,z=1.25",
+    "video_query": "URL:https://x.com/UN_News_Centre/status/2133281195458711788@0+23.1#credit=UN News,cx=0.5,cy=0.4,ch=0.65",
     "lines": [
       [0.0, 4.6, "I want to express my profound sorrow and my deep condolences"],
       [4.6, 9.1, "to the families and colleagues"],
