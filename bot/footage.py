@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -211,10 +212,16 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
     if length:
         secs = float(length)
     raw = work / f"web_{abs(hash(url)) % 10**8}.mp4"
-    if not raw.exists():
-        r = subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
-                            "--merge-output-format", "mp4", "-o", str(raw), url])
-        if r.returncode != 0 or not raw.exists():
+    for attempt in range(4):
+        if raw.exists():
+            break
+        if attempt:
+            time.sleep(10 * attempt)
+        subprocess.run(["yt-dlp", "-q", "--no-playlist", "--retries", "5", "-f",
+                        "bv*[height<=1080]+ba/b[height<=1080]/b", "--merge-output-format", "mp4",
+                        "-o", str(raw), url])
+    if True:
+        if not raw.exists():
             print(f"Web video download failed: {url}")
             return None
     dest = work / f"{raw.stem}_{int(start_s)}.mp4"
