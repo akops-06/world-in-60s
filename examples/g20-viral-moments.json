@@ -2,38 +2,59 @@
   "format": "narrated",
   "category": "G20 MIAMI",
   "title": "The G20 Moments Everyone Is Sharing",
-  "title_visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@92+5"},
+  "title_visual": {
+    "kind": "event",
+    "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@92+5"
+  },
   "hook": "Handshakes, flasks and a polo shirt. These are the G20 moments people can't stop sharing.",
   "beats": [
     {
       "on_screen": "Front row at the family photo",
-      "narration": "For the family photo, Trump stood front and centre, between Xi Jinping and Recep Tayyip Erdogan.",
-      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@112+8"}
+      "narration": "For the family photo, Trump stood front and centre, between Xi Jinping and Erdogan.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@112+8"
+      }
     },
     {
       "on_screen": "Lavrov lands in a polo shirt",
       "narration": "Russia's Sergey Lavrov arrived in a brown polo shirt and jeans, while a US honour guard held up the Russian flag. In America, that welcome sparked anger.",
-      "visual": {"kind": "event", "query": "URL:https://x.com/mfa_russia/status/2132200334688690289@3+14#credit=Russian Foreign Ministry"}
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/mfa_russia/status/2132200334688690289@3+14#credit=Russian Foreign Ministry"
+      }
     },
     {
       "on_screen": "Xi brings his own flask",
       "narration": "At the table, Xi skipped the bottled water and drank only from his own white flask. When he stepped out, an aide brought him a second one.",
-      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@1090+12#cb=0.22"}
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@1090+12#cb=0.22"
+      }
     },
     {
       "on_screen": "Three-dollar Trump water",
       "narration": "Reporters at Trump's resort got no free water at all. They had to buy three-dollar bottles of Trump-branded spring water.",
-      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@60+6"}
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@60+6"
+      }
     },
     {
       "on_screen": "'We're becoming friends'",
-      "narration": "Old rivals Azerbaijan and Armenia looked relaxed. When Erdogan found Ilham Aliyev chatting with Nikol Pashinyan, he said, you two get along well. We're becoming friends, Aliyev replied.",
-      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@3758+14#cb=0.22"}
+      "narration": "Old rivals Azerbaijan and Armenia looked relaxed, too. Erdogan walked up as Ilham Aliyev chatted with Armenia's Nikol Pashinyan.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@3758+14#cb=0.22"
+      }
     },
     {
       "on_screen": "Trump and Xi share a laugh",
       "narration": "And on the final day, Trump and Xi were caught laughing together.",
-      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@91+8#cb=0.22"}
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@91+8#cb=0.22"
+      }
     }
   ],
   "soundbite": {
@@ -46,5 +67,30 @@
   "source_name": "SCMP, Newsweek, Diken, Türkgün",
   "source_url": "https://www.scmp.com/news/us/article/3378068/g20-xi-drinks-his-own-flask-again",
   "caption": "The G20 moments people can't stop sharing.",
-  "hashtags": ["G20", "G20Miami", "WorldNews", "Globe60sec"]
+  "hashtags": [
+    "G20",
+    "G20Miami",
+    "WorldNews",
+    "Globe60sec"
+  ],
+  "extra_soundbites": [
+    {
+      "speaker": "Erdogan, Aliyev, Pashinyan",
+      "after_beat": 5,
+      "context": "G20, Miami",
+      "video_query": "URL:https://www.sabah.com.tr/video/haber/baskan-erdogan-aliyev-ile-pasinyanin-sohbetine-dahil-oldu-muhabbetiniz-iyi@0+11#credit=Sabah TV,cx=0.5,z=2",
+      "lines": [
+        [
+          0.3,
+          5.0,
+          "Erdogan: You two seem to get along well."
+        ],
+        [
+          5.0,
+          10.4,
+          "Aliyev: We're becoming friends."
+        ]
+      ]
+    }
+  ]
 }
