@@ -10,7 +10,7 @@
   "beats": [
     {
       "on_screen": "Miami · Talks behind closed doors",
-      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35. Later, he praised Turkey's military in front of reporters.",
+      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35. He had already made that promise at the White House earlier this month.",
       "visual": {
         "kind": "event",
         "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@172"
@@ -37,7 +37,7 @@
       "narration": "Not everyone is happy. Israel's former Prime Minister Benjamin Netanyahu repeatedly said Turkey should not get the jets.",
       "visual": {
         "kind": "person",
-        "query": "Benjamin Netanyahu"
+        "query": "File:Benjamin Netanyahu, February 2023 (cropped)(b).jpg"
       }
     },
     {
@@ -45,14 +45,14 @@
       "narration": "And Greece's defence minister, Nikos Dendias, said in July that Athens will not be happy if Turkey receives F-35s.",
       "visual": {
         "kind": "person",
-        "query": "Nikos Dendias"
+        "query": "File:Nikos Dendias in 2023 (cropped).jpg"
       }
     }
   ],
   "soundbite": {
     "speaker": "Donald Trump",
-    "video_query": "File:President Trump Participates in a Multilateral Signing Ceremony 2026-12-15 15-29.webm@775#cb=0.2,cx=0.53",
-    "context": "G20, Miami"
+    "video_query": "File:President Trump Participates in a Bilateral Meeting with the President of Azerbaijan.webm@511#cb=0.2,cx=0.5",
+    "context": "White House, Dec. 1"
   },
   "outro": "No deal has been signed yet. Follow for more.",
   "source_name": "Turkish Presidency, AP, Hurriyet Daily News",

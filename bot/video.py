@@ -629,7 +629,7 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
             if c:
                 from . import soundbite
                 try:
-                    bite = soundbite.extract(c, work, max_len=16 if exact_old else 14)
+                    bite = soundbite.extract(c, work, max_len=25 if exact_old else 14)
                 except Exception as e:
                     print(f"Soundbite failed: {e}")
                     bite = None
