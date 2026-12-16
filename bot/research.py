@@ -51,6 +51,8 @@ class Soundbite(BaseModel):
     after_beat: int = Field(default=1, description="The soundbite plays after this beat (1 = after the first)")
     context: str = Field(default="", description="Only for an older, exactly chosen 'File:...' clip: where and "
                          "when it was said, shown on screen, e.g. 'ANKARA, JULY 2026'")
+    lines: list[tuple[float, float, str]] = Field(default_factory=list, description="Optional hand-checked "
+                         "English subtitles (start, end, text), seconds from the clip start; skips transcription")
 
 
 class Beat(BaseModel):
@@ -73,6 +75,8 @@ class ReelScript(BaseModel):
         default=None,
         description="Optional: a key person whose own words about THIS story (any language) should be heard. "
                     "Only if they spoke publicly about it in the last few days")
+    extra_soundbites: list[Soundbite] = Field(default_factory=list, description="More soundbites, each placed "
+                                              "after its own beat")
     outro: str = Field(description="Closing line, max 15 words: a forward-looking point, then 'Follow for more.'")
     source_name: str = Field(description="Main outlet the facts come from, e.g. Reuters")
     source_url: str

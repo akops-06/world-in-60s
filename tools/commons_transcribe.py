@@ -10,17 +10,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from bot.images import UA, commons_search  # noqa: E402
 
 title, keys = sys.argv[1], [k.lower() for k in sys.argv[2:]]
-pages = commons_search({"action": "query", "format": "json", "titles": title, "prop": "videoinfo", "viprop": "url"})
-src = pages[0]["videoinfo"][0]["url"]
-subprocess.run(["ffmpeg", "-loglevel", "error", "-user_agent", UA["User-Agent"], "-i", src, "-vn", "-ac", "1",
+if title.startswith("URL:"):   # a public post (yt-dlp); transcribed in its own language
+    subprocess.run(["yt-dlp", "-q", "-f", "b/bv*+ba", "--merge-output-format", "mp4", "-o", "/tmp/web.mp4",
+                    title[4:]], check=True)
+    ua, src = [], "/tmp/web.mp4"
+else:
+    pages = commons_search({"action": "query", "format": "json", "titles": title, "prop": "videoinfo",
+                            "viprop": "url"})
+    ua, src = ["-user_agent", UA["User-Agent"]], pages[0]["videoinfo"][0]["url"]
+subprocess.run(["ffmpeg", "-loglevel", "error", *ua, "-i", src, "-vn", "-ac", "1",
                 "-ar", "16000", "/tmp/a.wav"], check=True)
 from faster_whisper import WhisperModel  # noqa: E402
-model = WhisperModel("small.en", device="cpu", compute_type="int8")
+web = title.startswith("URL:")
+model = WhisperModel("small" if web else "small.en", device="cpu", compute_type="int8")
 import wave  # noqa: E402
 import numpy as np  # noqa: E402
 with wave.open("/tmp/a.wav") as w:
     audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-segs, _ = model.transcribe(audio, language="en", vad_filter=True)
+segs, _ = model.transcribe(audio, language=None if web else "en", vad_filter=not web)
 for s in segs:
     hit = any(k in s.text.lower() for k in keys)
     print(f"{'>>' if hit else '  '} {s.start:7.1f}-{s.end:7.1f} {s.text.strip()}", flush=True)

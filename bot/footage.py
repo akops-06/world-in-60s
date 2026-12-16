@@ -215,8 +215,15 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
             print(f"Web video download failed: {url}")
             return None
     dest = work / f"{raw.stem}_{int(start_s)}.mp4"
+    vf = []
+    if "cx" in o:   # '#cx=0.5,z=2' keeps a window centred at cx (e.g. the vertical video inside a 16:9 frame)
+        z = float(o.get("z", 1) or 1)
+        cy = float(o.get("cy", 0.5))
+        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/{z:.3f}/2)*2':h='trunc(ih/{z:.3f}/2)*2':"
+                  f"x='max(0,min(iw-ow,iw*{float(o['cx']):.3f}-ow/2))':y='max(0,min(ih-oh,ih*{cy:.3f}-oh/2))'")
+        vf.append("scale=-2:1920:flags=lanczos")
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}",
-                        "-i", str(raw), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
+                        "-i", str(raw), *(["-vf", ",".join(vf)] if vf else []), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17",
                         "-c:a", "aac", "-b:a", "160k", str(dest)])
     dur = _probe_duration(dest) if r.returncode == 0 else 0
     if dur < 2:

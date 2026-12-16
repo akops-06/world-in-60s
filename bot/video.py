@@ -619,33 +619,41 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                 return offline_shots.get(i)
             return resolve_visual(v.kind, v.query, work, space, credits)
 
-        # Soundbite: only a clip of THIS story (recent), of the named speaker.
-        bite_seg = None
+        # Soundbites: only clips of THIS story (recent), of the named speaker, or exactly chosen ones.
+        bites = []   # (after_beat, clip, Soundbite, label)
         sb = getattr(script, "soundbite", None)
-        if sb and offline_shots is None:
-            # An exactly chosen older clip ('File:...') is allowed only with its place/date on screen.
-            exact_old = sb.video_query.startswith("File:") and bool(getattr(sb, "context", ""))
-            c = footage.find_clip(sb.video_query, work, min_secs=8,
-                                  recent_days=None if exact_old else EVENT_DAYS)
+        all_sb = ([sb] if sb else []) + list(getattr(script, "extra_soundbites", []) or [])
+        for sb_i in (all_sb if offline_shots is None else []):
+            exact = sb_i.video_query.startswith("URL:") or \
+                (sb_i.video_query.startswith("File:") and bool(getattr(sb_i, "context", "")))
+            c = footage.find_clip(sb_i.video_query, work, min_secs=8,
+                                  recent_days=None if exact else EVENT_DAYS)
             if not c:
-                print(f"Soundbite: no recent clip of {sb.speaker} found; skipped")
-            if c and sb.speaker.split()[-1].lower() not in (c.title + c.credit).lower():
-                print(f"Soundbite clip {c.title!r} does not name {sb.speaker}; skipped")
-                c = None
-            if c:
-                from . import soundbite
+                print(f"Soundbite: no clip of {sb_i.speaker} found; skipped")
+                continue
+            if not sb_i.video_query.startswith("URL:") and \
+                    sb_i.speaker.split()[-1].lower() not in (c.title + c.credit).lower():
+                print(f"Soundbite clip {c.title!r} does not name {sb_i.speaker}; skipped")
+                continue
+            from . import soundbite
+            if getattr(sb_i, "lines", None):
+                end = min(c.duration, max(e for _, e, _ in sb_i.lines) + 0.4)
+                bite = soundbite.Soundbite(0.0, end, "manual", [tuple(x) for x in sb_i.lines])
+            else:
                 try:
-                    bite = soundbite.extract(c, work, max_len=25 if exact_old else 14)
+                    bite = soundbite.extract(c, work, max_len=25 if exact else 14)
                 except Exception as e:
                     print(f"Soundbite failed: {e}")
                     bite = None
-                if not bite:
-                    print("Soundbite: no clear stretch of speech found; skipped")
-                if bite:
-                    credits.append(c.credit)
-                    lang = "ORIGINAL AUDIO" if bite.language == "en" else f"{bite.language.upper()} → ENGLISH"
-                    when = f" · {sb.context.upper()}" if exact_old else ""
-                    bite_seg = (c, bite, f"{sb.speaker.upper()}{when}")
+            if not bite:
+                print("Soundbite: no clear stretch of speech found; skipped")
+                continue
+            credits.append(c.credit)
+            when = f" · {sb_i.context.upper()}" if getattr(sb_i, "context", "") else ""
+            after_i = max(1, min(int(getattr(sb_i, "after_beat", 1) or 1), len(script.beats)))
+            tag = c.credit.upper() if sb_i.video_query.startswith("URL:") else ""
+            bites.append((after_i, c, bite, f"{sb_i.speaker.upper()}{when}", tag))
+        bites.sort(key=lambda x: x[0])
 
         title_shot = shot_for(0, script.title_visual)
         texts = [script.hook] + [b.narration for b in script.beats] + [script.outro]
@@ -675,10 +683,10 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                                               source=script.source_name))
                 anims.append((None, 0.0))
 
-        # Voice-over: one part, or two parts around the soundbite (after beat 1).
-        after = max(1, min(int(getattr(sb, "after_beat", 1) or 1), len(script.beats))) if sb else 1
-        split_at = after + 1 if bite_seg else len(texts)
-        parts = [list(range(0, split_at))] + ([list(range(split_at, len(texts)))] if bite_seg else [])
+        # Voice-over: one continuous part between soundbites (each after its beat).
+        cuts = sorted({after_i + 1 for after_i, *_ in bites})
+        bounds = [0] + cuts + [len(texts)]
+        parts = [list(range(bounds[k], bounds[k + 1])) for k in range(len(bounds) - 1) if bounds[k] < bounds[k + 1]]
         segs: list = [None] * len(texts)
         for pi, idxs in enumerate(parts):
             speech = tts.speak(" ".join(texts[i] for i in idxs), work / f"part{pi}.mp3", voice=voice)
@@ -688,11 +696,13 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                 segs[i] = Segment(overlays[i], shots[i], speech.path, s, e, ws,
                                   anim=anims[i][0], anim_dur=anims[i][1])
 
-        ordered = list(segs)
-        if bite_seg:
-            c, bite, label = bite_seg
-            o = _base_overlay(brand, date_text, "", label=label)
-            ordered.insert(split_at, Segment(o, Shot(clip=c), soundbite=bite))
+        ordered = []
+        for i, sg in enumerate(segs):
+            ordered.append(sg)
+            for after_i, c, bite, label, tag in bites:
+                if after_i == i:
+                    o = _base_overlay(brand, date_text, tag, label=label)
+                    ordered.append(Segment(o, Shot(clip=c), soundbite=bite))
 
         files = [_render_segment(s, work, i) for i, s in enumerate(ordered)]
         (work / "parts.txt").write_text("".join(f"file '{p.name}'\n" for p in files))
