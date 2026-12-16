@@ -2,33 +2,38 @@
   "format": "narrated",
   "category": "TECH",
   "title": "Games Made With ChatGPT's New AI",
-  "title_visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@0+6#credit=@xikhar on X"},
-  "hook": "OpenAI's newest model has been out for five days, and people are already using it to build video games.",
+  "title_visual": {"kind": "thing", "query": "URL:https://x.com/TokenGremlin/status/2131546330287784256@0+6#credit=@TokenGremlin on X"},
+  "hook": "OpenAI's new model is five days old, and people are already building entire video games with it.",
   "beats": [
     {
-      "on_screen": "GPT-6.3 Astra is out",
-      "narration": "GPT-6.3 Astra arrived on December 11 for paying ChatGPT users. A new persistent mode lets it keep working on one task for hours.",
-      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@12+12#credit=@xikhar on X"}
+      "on_screen": "'Please forgive us'",
+      "narration": "GPT-6.3 Astra launched on December 11. Sam Altman wrote on X: please forgive us for the last model. We are so back.",
+      "visual": {"kind": "person", "query": "Sam Altman"}
+    },
+    {
+      "on_screen": "A zombie shooter in 50 minutes",
+      "narration": "One creator, Token Gremlin, says it built this zombie shooter, set in a burning city in the middle of a storm, in fifty minutes.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/TokenGremlin/status/2131546330287784256@3+12#credit=@TokenGremlin on X"}
+    },
+    {
+      "on_screen": "A racing game from two prompts",
+      "narration": "His next one, an open-world racing game through a neon city, took two prompts and about an hour.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/TokenGremlin/status/2132062028676112460@6+12#credit=@TokenGremlin on X"}
     },
     {
       "on_screen": "A city in 12 hours",
-      "narration": "One creator, Shikhar, says it helped him build this Cyberpunk-style city in Unreal Engine in about twelve hours, with cars you can drive. His clip passed a million views within hours.",
-      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@39+16#credit=@xikhar on X"}
+      "narration": "Another creator, Shikhar, built this Cyberpunk-style city in Unreal Engine in about twelve hours.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@39+12#credit=@xikhar on X"}
     },
     {
       "on_screen": "Web-swinging in a browser",
-      "narration": "Another, Jake Fitzgerald, made a web-swinging game in a painted New York, and it runs right in a browser.",
-      "visual": {"kind": "thing", "query": "URL:https://x.com/earthtojake/status/2131870709098107222@0+14#credit=@earthtojake on X"}
-    },
-    {
-      "on_screen": "How much was AI?",
-      "narration": "Some viewers question how much human help went into these demos. Still, the clips are spreading fast.",
-      "visual": {"kind": "thing", "query": "URL:https://x.com/xikhar/status/2131710174582960467@72+12#credit=@xikhar on X"}
+      "narration": "And Jake Fitzgerald made this web-swinging game over a painted New York. It runs right in a browser.",
+      "visual": {"kind": "thing", "query": "URL:https://x.com/earthtojake/status/2131870709098107222@0+12#credit=@earthtojake on X"}
     }
   ],
-  "outro": "Would you play a game made by AI? Follow for more.",
-  "source_name": "Wccftech, OpenAI",
-  "source_url": "https://wccftech.com/openais-gpt-6-3-astra-helps-build-stunning-cyberpunk-2077-like-game-demo-in-just-12-hours-using-unreal-engine-5/",
-  "caption": "People are already building games with OpenAI's new GPT-6.3 Astra. Clips: @xikhar and @earthtojake on X.",
+  "outro": "How much human help went into these isn't always clear. Would you play one? Follow for more.",
+  "source_name": "OpenAI, Fortune, Wccftech",
+  "source_url": "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
+  "caption": "People are already building games with OpenAI's new GPT-6.3 Astra.",
   "hashtags": ["AI", "ChatGPT", "OpenAI", "Gaming", "Globe60sec"]
 }
