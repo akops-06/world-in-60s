@@ -1,0 +1,42 @@
+{
+  "format": "narrated",
+  "category": "GOLAN HEIGHTS",
+  "title": "Israeli Fire Kills Two UN Peacekeepers",
+  "title_visual": {"kind": "event", "query": "URL:https://x.com/UN_News_Centre/status/2133281195458711788@75+4#credit=UN News,cx=0.5,cy=0.4,z=1.25"},
+  "hook": "Israeli fire has killed two UN peacekeepers from Nepal on the Golan Heights.",
+  "beats": [
+    {
+      "on_screen": "UN post hit on the Golan",
+      "narration": "They served with UNDOF, the UN force that has watched the line between Israel and Syria since 1974. Early on Wednesday, their position was hit.",
+      "visual": {"kind": "place", "query": "File:Puesto de observación de UNDOF en Bental, Altos del Golán, 2017 03.jpg"}
+    },
+    {
+      "on_screen": "Israel: an 'unintended hit'",
+      "narration": "Israel's military said an artillery shell, fired during operations in southern Syria, struck the UN site by mistake. It expressed regret and promised an investigation.",
+      "visual": {"kind": "place", "query": "File:UNDOF - camp Ziouani.jpg"}
+    },
+    {
+      "on_screen": "Syria: 'blatant violation'",
+      "narration": "Twelve more Nepalese peacekeepers were wounded. Syria called the strike a blatant violation of international law. Should peacekeepers still stand between Israel and Syria?",
+      "visual": {"kind": "place", "query": "File:UNDOF - border crossing from camp Ziouani.jpg"}
+    }
+  ],
+  "soundbite": {
+    "speaker": "Antonio Guterres",
+    "after_beat": 2,
+    "context": "UN chief, Dec 16",
+    "video_query": "URL:https://x.com/UN_News_Centre/status/2133281195458711788@0+23.1#credit=UN News,cx=0.5,cy=0.4,z=1.25",
+    "lines": [
+      [0.0, 4.6, "I want to express my profound sorrow and my deep condolences"],
+      [4.6, 9.1, "to the families and colleagues"],
+      [9.1, 13.0, "of the two Nepalese peacekeepers who were killed early this morning"],
+      [13.0, 18.5, "when their position in the Golan"],
+      [18.5, 23.1, "was struck by fire from the Israeli defence forces."]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "UN News, Al Jazeera",
+  "source_url": "https://news.un.org/en/story/2026/12/1169017",
+  "caption": "Two UN peacekeepers from Nepal killed by Israeli fire on the Golan.",
+  "hashtags": ["Golan", "UN", "Nepal", "Israel", "Syria", "WorldNews", "Globe60sec"]
+}

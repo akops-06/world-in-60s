@@ -1,0 +1,52 @@
+{
+  "format": "narrated",
+  "category": "ISRAEL",
+  "title": "Netanyahu Is Out. His Supporters Hit the Streets",
+  "title_visual": {"kind": "event", "query": "URL:https://x.com/netanyahu/status/2131832094817153330@18+5#credit=Benjamin Netanyahu on X,cx=0.5"},
+  "hook": "Netanyahu has lost power, and his supporters are taking it to the streets.",
+  "beats": [
+    {
+      "on_screen": "New government: 58 to 50",
+      "narration": "On December 10, the Knesset backed Gadi Eisenkot's new government, 58 votes to 50, with help from the Arab party Ra'am.",
+      "visual": {"kind": "person", "query": "File:Gadi Eisenkot 2 (cropped) 3x4.jpg"}
+    },
+    {
+      "on_screen": "Thousands rally in Tel Aviv",
+      "narration": "Two days later, thousands of Netanyahu supporters packed Kaplan Street in Tel Aviv. Netanyahu spoke to them by video.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/netanyahu/status/2131832094817153330@0+11#credit=Benjamin Netanyahu on X,cx=0.5"}
+    },
+    {
+      "on_screen": "Ben-Gvir hit by water cannon",
+      "narration": "Then the crowd blocked the Ayalon highway for hours. Police fired water cannon, and former minister Itamar Ben-Gvir was soaked. Dozens were arrested.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/itamarbengvir/status/2131847958723534904@8+9#credit=Itamar Ben-Gvir on X,cx=0.5"}
+    },
+    {
+      "on_screen": "Bus blocked in Nahariya",
+      "narration": "On Wednesday night, rioters in the northern town of Nahariya surrounded a bus with an Arab driver, chanting death to Arabs. Police arrested ten people in the north.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/kann_news/status/2133304649646329919@1+11#credit=Kan News,cx=0.5"}
+    },
+    {
+      "on_screen": "Eisenkot: 'a red line'",
+      "narration": "Eisenkot said the racist attacks cross a red line, and vowed to root out the incitement. Netanyahu's camp has called another rally for Saturday. Can Israel's new government calm the streets?",
+      "visual": {"kind": "person", "query": "File:Gadi Eisenkot 2 (cropped).jpg"}
+    }
+  ],
+  "soundbite": {
+    "speaker": "Benjamin Netanyahu",
+    "after_beat": 2,
+    "context": "Video address, Dec 12",
+    "video_query": "URL:https://x.com/clashreport/status/2131861829248778607@0+16.3#credit=Clash Report on X,cx=0.5,cy=0.42,z=1.25",
+    "lines": [
+      [0.0, 3.2, "My friends, history will record"],
+      [3.2, 7.0, "that for the first time in Israel's history,"],
+      [7.0, 10.8, "a government was formed without a Jewish and Zionist majority."],
+      [11.3, 14.1, "There is no Jewish majority."],
+      [14.2, 16.2, "No Jewish majority."]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "Reuters, Times of Israel, AFP, Kan",
+  "source_url": "https://www.usnews.com/news/world/articles/2026-12-13/netanyahu-says-weve-only-just-begun-after-protest-ends-in-violence",
+  "caption": "Netanyahu is out, and his supporters are on the streets.",
+  "hashtags": ["Israel", "Netanyahu", "Eisenkot", "WorldNews", "Globe60sec"]
+}
