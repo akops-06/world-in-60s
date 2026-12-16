@@ -670,7 +670,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                 anims.append((None, 0.0))
 
         # Voice-over: one part, or two parts around the soundbite (after beat 1).
-        split_at = 2 if bite_seg else len(texts)
+        after = max(1, min(int(getattr(sb, "after_beat", 1) or 1), len(script.beats))) if sb else 1
+        split_at = after + 1 if bite_seg else len(texts)
         parts = [list(range(0, split_at))] + ([list(range(split_at, len(texts)))] if bite_seg else [])
         segs: list = [None] * len(texts)
         for pi, idxs in enumerate(parts):
@@ -685,7 +686,7 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         if bite_seg:
             c, bite, label = bite_seg
             o = _base_overlay(brand, date_text, "", label=label)
-            ordered.insert(2, Segment(o, Shot(clip=c), soundbite=bite))
+            ordered.insert(split_at, Segment(o, Shot(clip=c), soundbite=bite))
 
         files = [_render_segment(s, work, i) for i, s in enumerate(ordered)]
         (work / "parts.txt").write_text("".join(f"file '{p.name}'\n" for p in files))

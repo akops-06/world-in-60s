@@ -156,7 +156,10 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
     if cx is not None:
         vf.append(f"crop=w='trunc(min(iw,ih*1.13)/2)*2':h=ih:x='max(0,min(iw-ow,iw*{cx:.3f}-ow/2))':y=0")
     title, _, start = spec.partition("@")
+    start, _, length = start.partition("+")   # 'File:A.webm@320+11' fetches exactly 11 s
     start_s = float(start) if start else 0.0
+    if length:
+        secs = float(length)
     pages = commons_search({"action": "query", "format": "json", "titles": title.strip(),
                             "prop": "videoinfo", "viprop": "url|size|extmetadata|derivatives"})
     for p in pages:

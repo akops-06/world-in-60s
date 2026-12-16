@@ -31,7 +31,8 @@ def caption_text(script: ReelScript, credits: list[str]) -> str:
     photos = ("\n\nVisuals: " + "; ".join(credits)) if credits else ""
     head = (f"{script.title}\n\n{script.caption.strip()}\n\n"
             f"Source: {script.source_name} {script.source_url}")
-    return (head + f"\n\n{tags}" + photos)[:2200]
+    ai = "\nVoiceover: AI-generated" if getattr(script, "format", "narrated") != "clip" else ""
+    return (head + f"\n\n{tags}" + photos + ai)[:2200]
 
 
 def load_history() -> list[dict]:

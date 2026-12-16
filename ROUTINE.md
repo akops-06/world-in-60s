@@ -17,4 +17,5 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
 5. Commit only that file with message `Queue: <title>` and push to `main`
    (`git pull --rebase origin main` first). Do nothing else in the repo.
 
+- Captions end with "Voiceover: AI-generated" (Instagram AI-label rule).
 - Write names in plain English spelling on screen and in narration (Erdogan, not Erdoğan; Turkiye/Turkey, not Türkiye).

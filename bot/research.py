@@ -48,6 +48,7 @@ class Soundbite(BaseModel):
     speaker: str = Field(description="Who speaks, e.g. 'Giorgia Meloni'")
     video_query: str = Field(description="Wikimedia Commons search for a video of this person speaking about "
                              "THIS story in the last few days, e.g. 'Meloni press conference December 2026'")
+    after_beat: int = Field(default=1, description="The soundbite plays after this beat (1 = after the first)")
     context: str = Field(default="", description="Only for an older, exactly chosen 'File:...' clip: where and "
                          "when it was said, shown on screen, e.g. 'ANKARA, JULY 2026'")
 
