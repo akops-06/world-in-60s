@@ -23,6 +23,12 @@ def publish_file(path: Path, tag: str, keep: int = 10) -> str:
     repo = os.environ["GITHUB_REPOSITORY"]
     r = requests.post(f"{API}/repos/{repo}/releases", headers=_headers(), timeout=60,
                       json={"tag_name": tag, "name": tag, "body": "Reel video (auto)", "prerelease": True})
+    if r.status_code == 422:   # this tag exists already (an earlier, failed attempt): reuse its release
+        r = requests.get(f"{API}/repos/{repo}/releases/tags/{tag}", headers=_headers(), timeout=60)
+        r.raise_for_status()
+        for asset in r.json().get("assets", []):
+            if asset["name"] == path.name:
+                return asset["browser_download_url"]
     r.raise_for_status()
     rel = r.json()
     upload = rel["upload_url"].split("{")[0]
