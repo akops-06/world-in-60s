@@ -64,7 +64,7 @@ def _download(url: str) -> Image.Image:
 def commons_search(params: dict) -> list[dict]:
     """Commons API search with retries; logs API errors instead of hiding them."""
     import time
-    for attempt in range(4):
+    for attempt in range(6):
         time.sleep(1.5)  # be gentle: Commons search throttles bursts
         try:
             r = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=UA, timeout=30)
@@ -78,7 +78,7 @@ def commons_search(params: dict) -> list[dict]:
             return sorted(pages.values(), key=lambda p: p.get("index", 99))
         except Exception as e:
             print(f"Commons search error (try {attempt + 1}): {e}")
-            time.sleep(10 * 2 ** attempt)
+            time.sleep(min(60, 10 * 2 ** attempt))
     return []
 
 
@@ -99,11 +99,16 @@ def relevant(query: str, title: str) -> bool:
 
 def from_commons(query: str, recent_days: int | None = None, person: bool = False) -> Photo | None:
     """person=True: the file name must contain the person's surname, portraits first."""
+    exact = query.startswith("File:")  # an exact file chosen by the script writer (no search needed)
     params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 20 if person else 10,
         "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600,
     }
+    if exact:
+        params = {"action": "query", "format": "json", "titles": query,
+                  "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1600}
+        person = False
     surname = query.split()[-1].lower() if person else ""
     candidates = []
     for p in commons_search(params):
@@ -120,7 +125,7 @@ def from_commons(query: str, recent_days: int | None = None, person: bool = Fals
             continue
         if person and surname not in p["title"].lower():
             continue
-        if not person and not relevant(query, p["title"]):
+        if not person and not exact and not relevant(query, p["title"]):
             print(f"  skip photo {p['title']}: not about {query!r}")
             continue
         # people: prefer portrait-shaped photos (usually one face, well framed)
@@ -133,6 +138,7 @@ def from_commons(query: str, recent_days: int | None = None, person: bool = Fals
             print(f"Photo download failed ({p['title']}): {e}")
             continue
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
+        print(f"Photo: {p['title']}")
         return Photo(img, f"{author[:80]} / Wikimedia Commons, {lic}", date)
     return None
 
