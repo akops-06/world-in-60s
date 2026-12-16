@@ -153,8 +153,13 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
     vf = []
     if cb:
         vf.append(f"crop=iw:trunc(ih*{1 - cb:.3f}/2)*2:0:0")
+    z = float(o.get("z", 1) or 1)               # '#z=2,cy=0.5' zooms in (2x) around (cx, cy)
+    cy = float(o.get("cy", 0.5))
     if cx is not None:
-        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/2)*2':h=ih:x='max(0,min(iw-ow,iw*{cx:.3f}-ow/2))':y=0")
+        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/{z:.3f}/2)*2':h='trunc(ih/{z:.3f}/2)*2':"
+                  f"x='max(0,min(iw-ow,iw*{cx:.3f}-ow/2))':y='max(0,min(ih-oh,ih*{cy:.3f}-oh/2))'")
+        if z > 1:
+            vf.append("scale=1920:-2:flags=lanczos")
     title, _, start = spec.partition("@")
     start, _, length = start.partition("+")   # 'File:A.webm@320+11' fetches exactly 11 s
     start_s = float(start) if start else 0.0

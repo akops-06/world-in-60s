@@ -2,30 +2,67 @@
   "format": "narrated",
   "category": "G20 MIAMI",
   "title": "G20 Miami: 5 Moments That Made Headlines",
-  "title_visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@1900#cb=0.22"},
+  "title_visual": {
+    "kind": "event",
+    "query": "File:President Trump Participates in a G20 Plenary Session.webm@1900#cb=0.22"
+  },
   "hook": "Two days at Trump's golf resort produced plenty of headlines. Here are five moments from the G20 in Miami.",
   "beats": [
-    {"on_screen": "1 · Lavrov left out",
-     "narration": "One. Russia's foreign minister, Sergey Lavrov, was left out of the leaders' family photo.",
-     "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@3400#cb=0.22"}},
-    {"on_screen": "2 · Putin joins by video",
-     "narration": "Two. Vladimir Putin joined by video link. Trump called himself a neutral mediator, and said he does not believe Zelenskyy wants a deal.",
-     "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@2200#cb=0.22"}},
-    {"on_screen": "3 · An AI warning",
-     "narration": "Three. The final declaration speaks of superintelligence, not artificial intelligence, while Finland's president warned of an AI catastrophe within six months.",
-     "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@4600#cb=0.22"}},
-    {"on_screen": "4 · Brazil says no",
-     "narration": "Four. Brazil was the only country that refused to sign. The text leaves out Ukraine and climate change, and Lula called it a pompous G20.",
-     "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@2600#cb=0.22"}},
-    {"on_screen": "5 · Dinner with Xi",
-     "narration": "Five. Trump closed the summit with a private dinner with Xi Jinping. Earlier, he told reporters what he thinks of him.",
-     "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@87"}}
+    {
+      "on_screen": "1 · Lavrov left out",
+      "narration": "One. Russia's foreign minister, Sergey Lavrov, was left out of the leaders' family photo.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session, Dec. 15, 2026.webm@3400#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "2 · Putin joins by video",
+      "narration": "Two. Vladimir Putin joined by video link. Trump called himself a neutral mediator, and said he does not believe Zelenskyy wants a deal.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@2200#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "3 · An AI warning",
+      "narration": "Three. The final declaration speaks of superintelligence, not artificial intelligence, while Finland's president warned of an AI catastrophe within six months.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@4600#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "4 · Brazil says no",
+      "narration": "Four. Brazil was the only country that refused to sign. The text leaves out Ukraine and climate change, and Lula called it a pompous G20.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Plenary Session.webm@2600#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "5 · Dinner with Xi",
+      "narration": "Five. Trump closed the summit with a private dinner with Xi Jinping. Earlier, he told reporters what he thinks of him.",
+      "visual": {
+        "kind": "event",
+        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@89"
+      }
+    }
   ],
-  "soundbite": {"speaker": "Donald Trump", "after_beat": 5, "context": "G20, Miami",
-                "video_query": "File:President Trump Participates in a Multilateral Signing Ceremony 2026-12-15 15-29.webm@319.5+11#cb=0.2,cx=0.47"},
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "after_beat": 5,
+    "context": "G20, Miami",
+    "video_query": "File:President Trump Participates in a Multilateral Signing Ceremony 2026-12-15 15-29.webm@319.5+10.4#cb=0.2,cx=0.47,cy=0.5,z=2.2"
+  },
   "outro": "Their tariff truce still runs out next month. Follow for more.",
   "source_name": "AP, Reuters, Irish Times, SCMP",
   "source_url": "https://www.irishtimes.com/world/us/2026/12/16/five-takeaways-from-trumps-g20-summit/",
   "caption": "G20 Miami in five moments.",
-  "hashtags": ["G20", "G20Miami", "WorldNews", "Globe60sec"]
+  "hashtags": [
+    "G20",
+    "G20Miami",
+    "WorldNews",
+    "Globe60sec"
+  ]
 }
