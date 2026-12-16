@@ -147,7 +147,14 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
     """A specific Commons video chosen by the script writer: 'File:<name>.webm' or
     'File:<name>.webm@<start seconds>'. Only `secs` seconds are fetched, at 1080p when available."""
     spec, _, opts = spec.partition("#")      # '#cb=0.2' crops the bottom 20% (e.g. a stream ticker)
-    cb = float(dict(o.split("=", 1) for o in opts.split(",") if "=" in o).get("cb", 0) or 0)
+    o = dict(x.split("=", 1) for x in opts.split(",") if "=" in x)
+    cb = float(o.get("cb", 0) or 0)
+    cx = float(o["cx"]) if "cx" in o else None   # '#cx=0.2' keeps a portrait window centred at 20% width
+    vf = []
+    if cb:
+        vf.append(f"crop=iw:trunc(ih*{1 - cb:.3f}/2)*2:0:0")
+    if cx is not None:
+        vf.append(f"crop=w='trunc(min(iw,ih*1.13)/2)*2':h=ih:x='max(0,min(iw-ow,iw*{cx:.3f}-ow/2))':y=0")
     title, _, start = spec.partition("@")
     start_s = float(start) if start else 0.0
     pages = commons_search({"action": "query", "format": "json", "titles": title.strip(),
@@ -168,7 +175,7 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
         dest = work / f"cf_{name}_{int(start_s)}.mp4"
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA["User-Agent"],
                             "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", src,
-                            *(["-vf", f"crop=iw:trunc(ih*{1 - cb:.3f}/2)*2:0:0"] if cb else []),
+                            *(["-vf", ",".join(vf)] if vf else []),
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac",
                             "-b:a", "160k", str(dest)])
         dur = _probe_duration(dest) if r.returncode == 0 else 0
