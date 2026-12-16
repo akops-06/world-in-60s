@@ -78,16 +78,21 @@
       "speaker": "Erdogan, Aliyev, Pashinyan",
       "after_beat": 5,
       "context": "G20, Miami",
-      "video_query": "URL:https://www.sabah.com.tr/video/haber/baskan-erdogan-aliyev-ile-pasinyanin-sohbetine-dahil-oldu-muhabbetiniz-iyi@0+11#credit=Sabah TV,cx=0.5,z=2",
+      "video_query": "URL:https://www.sabah.com.tr/video/haber/baskan-erdogan-aliyev-ile-pasinyanin-sohbetine-dahil-oldu-muhabbetiniz-iyi@0+14#credit=Sabah TV,cx=0.5,z=2",
       "lines": [
         [
-          0.3,
-          5.0,
+          1.0,
+          4.5,
+          "Erdogan: How are you? Aliyev: Thank you."
+        ],
+        [
+          5.5,
+          9.5,
           "Erdogan: You two seem to get along well."
         ],
         [
-          5.0,
-          10.4,
+          9.5,
+          13.5,
           "Aliyev: We're becoming friends."
         ]
       ]
