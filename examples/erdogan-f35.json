@@ -6,11 +6,11 @@
     "kind": "event",
     "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@86"
   },
-  "hook": "Turkey's President Erdogan met Donald Trump on the sidelines of the G20 in Miami, and fighter jets topped the agenda.",
+  "hook": "Erdogan met Trump at the G20 in Miami, with fighter jets at the top of the agenda.",
   "beats": [
     {
       "on_screen": "Miami · Talks behind closed doors",
-      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35, though talks are still going on.",
+      "narration": "The meeting was closed to the press. Afterwards, Trump said he believes they have a deal on the F-35. He first promised to lift US sanctions in July, in Ankara.",
       "visual": {
         "kind": "event",
         "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@172"
@@ -18,7 +18,7 @@
     },
     {
       "on_screen": "Why Turkey lost the F-35",
-      "narration": "Turkey was removed from the F-35 programme in 2019, after it bought Russia's S-400 air defence system. US sanctions on its defence industry followed.",
+      "narration": "Turkey was thrown out of the F-35 programme in 2019, after it bought Russia's S-400 air defence system.",
       "visual": {
         "kind": "thing",
         "query": "File:F-35A first GAU-22-A use.webm@14"
@@ -26,26 +26,38 @@
     },
     {
       "on_screen": "Where the S-400s go",
-      "narration": "Ankara now plans to sell the S-400s. Trump says they are going to another country, but he would not name it. Some reports point to Indonesia.",
+      "narration": "Ankara now plans to sell them to another country, which Trump would not name.",
       "visual": {
         "kind": "thing",
         "query": "File:S-400 firing at the Ashuluk Training Ground (2020-09-15).webm@10"
       }
     },
     {
-      "on_screen": "Erdogan: talks are positive",
-      "narration": "Erdogan said talks on Turkey's return to the programme are moving in a positive direction. Trump said Turkey wants a large number of jets.",
+      "on_screen": "Israel: Turkey should not get F-35s",
+      "narration": "Not everyone is happy. Israel's Prime Minister Benjamin Netanyahu has repeatedly said Turkey should not get the jets.",
       "visual": {
-        "kind": "event",
-        "query": "File:President Trump Participates in a G20 Welcome Ceremony and Family Photo, Dec. 14, 2026.webm@213"
+        "kind": "person",
+        "query": "Benjamin Netanyahu"
+      }
+    },
+    {
+      "on_screen": "Greece: \"not happy\"",
+      "narration": "And Greece's defence minister, Nikos Dendias, said in July that Athens will not be happy if Turkey receives F-35s.",
+      "visual": {
+        "kind": "person",
+        "query": "Nikos Dendias"
       }
     }
   ],
-  "soundbite": null,
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "video_query": "File:President Trump Participates in a Bilateral Meeting with the President of the Republic of Turkey.webm@1538",
+    "context": "Ankara, July 2026"
+  },
   "outro": "No deal has been signed yet. Follow for more.",
-  "source_name": "Turkish Presidency, Hurriyet, Turkiye Today",
+  "source_name": "Turkish Presidency, AP, Hurriyet Daily News",
   "source_url": "https://www.hurriyet.com.tr/dunya/live-cumhurbaskani-erdogan-ile-trump-miamide-bir-araya-geliyor-masada-f-35-s-400-ve-caatsa-var-43414061",
-  "caption": "Erdogan and Trump met at the G20 in Miami. Trump says the two sides have more or less reached a deal on Turkey's return to the F-35 programme, as Ankara prepares to sell its Russian S-400s to another country.",
+  "caption": "Erdogan and Trump met at the G20 in Miami. Trump says the two sides are close to a deal on Turkey's return to the F-35 programme, while Israel and Greece oppose it.",
   "hashtags": [
     "Turkey",
     "Erdogan",

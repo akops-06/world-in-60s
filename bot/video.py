@@ -617,7 +617,10 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
         bite_seg = None
         sb = getattr(script, "soundbite", None)
         if sb and offline_shots is None:
-            c = footage.find_clip(sb.video_query, work, min_secs=8, recent_days=EVENT_DAYS)
+            # An exactly chosen older clip ('File:...') is allowed only with its place/date on screen.
+            exact_old = sb.video_query.startswith("File:") and bool(getattr(sb, "context", ""))
+            c = footage.find_clip(sb.video_query, work, min_secs=8,
+                                  recent_days=None if exact_old else EVENT_DAYS)
             if not c:
                 print(f"Soundbite: no recent clip of {sb.speaker} found; skipped")
             if c and sb.speaker.split()[-1].lower() not in (c.title + c.credit).lower():
@@ -626,7 +629,7 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
             if c:
                 from . import soundbite
                 try:
-                    bite = soundbite.extract(c, work)
+                    bite = soundbite.extract(c, work, max_len=16 if exact_old else 14)
                 except Exception as e:
                     print(f"Soundbite failed: {e}")
                     bite = None
@@ -635,7 +638,8 @@ def render(script, out_path: Path, date_text: str, handle: str = "",
                 if bite:
                     credits.append(c.credit)
                     lang = "ORIGINAL AUDIO" if bite.language == "en" else f"{bite.language.upper()} → ENGLISH"
-                    bite_seg = (c, bite, f"{sb.speaker.upper()} · {lang}")
+                    when = f" · {sb.context.upper()}" if exact_old else ""
+                    bite_seg = (c, bite, f"{sb.speaker.upper()}{when}")
 
         title_shot = shot_for(0, script.title_visual)
         texts = [script.hook] + [b.narration for b in script.beats] + [script.outro]
