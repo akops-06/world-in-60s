@@ -18,12 +18,12 @@
     {
       "on_screen": "Ship caught: Nov 14",
       "narration": "Last month, the tower caught the upper stage too, as it came back from orbit. A first.",
-      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2122814338893332591@33+14#credit=SpaceX,cx=0.5"}
+      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2122814338893332591@38+12#credit=SpaceX,cx=0.5"}
     },
     {
       "on_screen": "Now: both in one flight",
       "narration": "But on that flight, the booster ran low on fuel and was lost in the Gulf. This time SpaceX wants both, calling it the first full recovery of an orbital rocket.",
-      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2122814338893332591@60+14#credit=SpaceX,cx=0.5"}
+      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2121715216597827756@51+12#credit=SpaceX,cx=0.5,cy=0.42,ch=0.8"}
     },
     {
       "on_screen": "Next stop: Florida",
