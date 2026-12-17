@@ -8,7 +8,7 @@
     {
       "on_screen": "Jan 3 · Venezuela",
       "narration": "It began with a shock: US forces seized Venezuela's Nicolas Maduro and flew him to New York.",
-      "visual": {"kind": "thing", "query": "File:Nicolás Maduro being escorted by the DEA.jpg"}
+      "visual": {"kind": "thing", "query": "File:Nicolás Maduro being escorted by the DEA.jpg#crop=0,0.1,1,1"}
     },
     {
       "on_screen": "Feb 28 · Iran",
@@ -18,7 +18,7 @@
     {
       "on_screen": "Strait of Hormuz",
       "narration": "Iran shut the Strait of Hormuz. The US answered with a naval blockade.",
-      "visual": {"kind": "event", "query": "File:U S Forces Disable Cargo Vessel Attempting to Violate Naval Blockade (1029004).webm@0+10"}
+      "visual": {"kind": "event", "query": "File:U S Forces Disable Cargo Vessel Attempting to Violate Naval Blockade (1029004).webm@5+9"}
     },
     {
       "on_screen": "Apr 6 · The Moon",

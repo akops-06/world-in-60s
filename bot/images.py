@@ -100,6 +100,10 @@ def relevant(query: str, title: str) -> bool:
 def from_commons(query: str, recent_days: int | None = None, person: bool = False) -> Photo | None:
     """person=True: the file name must contain the person's surname, portraits first."""
     exact = query.startswith("File:")  # an exact file chosen by the script writer (no search needed)
+    box = None   # 'File:X.jpg#crop=0,0.08,1,1' keeps that part (fractions x0,y0,x1,y1), e.g. to cut a watermark
+    if exact and "#crop=" in query:
+        query, _, c = query.partition("#crop=")
+        box = [float(v) for v in c.split(",")[:4]]
     params = {
         "action": "query", "format": "json", "generator": "search",
         "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 20 if person else 10,
@@ -137,6 +141,9 @@ def from_commons(query: str, recent_days: int | None = None, person: bool = Fals
         except Exception as e:
             print(f"Photo download failed ({p['title']}): {e}")
             continue
+        if box:
+            w, h = img.size
+            img = img.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
         author = _strip_html(meta.get("Artist", {}).get("value", "")) or "Unknown author"
         print(f"Photo: {p['title']}")
         return Photo(img, f"{author[:80]} / Wikimedia Commons, {lic}", date)
