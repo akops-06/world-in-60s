@@ -1,0 +1,51 @@
+{
+  "format": "narrated",
+  "category": "EUROPE · TÜRKIYE",
+  "title": "Europe's 'Made in Europe' Law Leaves Out Türkiye",
+  "title_visual": {"kind": "thing", "query": "File:EP Plenary Session European Citizens' Initiative \"Stop Destroying Videogames\".webm@325+5"},
+  "hook": "Europe wants public money to buy European. And Türkiye has been left off the list.",
+  "beats": [
+    {
+      "on_screen": "EU lawmakers back the bill",
+      "narration": "On Monday, EU lawmakers backed the 'Made in Europe' law, 106 votes to 54. Subsidies and public contracts would favour products made in Europe.",
+      "visual": {"kind": "thing", "query": "File:EP Plenary Session European Citizens' Initiative \"Stop Destroying Videogames\".webm@330+9"}
+    },
+    {
+      "on_screen": "Cars: 75% European parts",
+      "narration": "For electric cars to get EU support, 75 percent of their parts, not counting the battery, would have to come from Europe. Britain, Norway and Switzerland count. So do Japanese and Korean parts.",
+      "visual": {"kind": "thing", "query": "File:EP Plenary Session European Citizens' Initiative \"Stop Destroying Videogames\".webm@352+9"}
+    },
+    {
+      "on_screen": "Türkiye is not on the list",
+      "narration": "But Türkiye is not, despite thirty years in a customs union with the EU. Cars built there could miss out, and the EU buys about 43 percent of Türkiye's exports.",
+      "visual": {"kind": "thing", "query": "File:Ford Otosan, IAA 2024, Hanover (P1190918).jpg"}
+    },
+    {
+      "on_screen": "China is a target too",
+      "narration": "The law also targets China. Big Chinese investments would need European partners, local jobs and European parts. Beijing has threatened to hit back.",
+      "visual": {"kind": "event", "query": "File:President Trump Participates in a G20 Plenary Session.webm@1090+10#cb=0.22"}
+    },
+    {
+      "on_screen": "Not final yet",
+      "narration": "It is not law yet. The full Parliament and EU governments still have to agree, likely in 2027. Should Türkiye be part of 'Made in Europe'?",
+      "visual": {"kind": "thing", "query": "File:EP Plenary Session European Citizens' Initiative \"Stop Destroying Videogames\".webm@0+9"}
+    }
+  ],
+  "soundbite": {
+    "speaker": "Erdogan",
+    "after_beat": 3,
+    "context": "G20, Miami, Dec 14",
+    "video_query": "URL:https://www.takvim.com.tr/video/guncel/baskan-erdogan-g20-zirvesinde-konustu-turkiyesiz-bir-avrupa-ekonomisi-rekabet-gucunu-kaybeder@61.2+23.4#credit=A Haber,cx=0.5,cy=0.36,ch=0.55,z=1.8",
+    "lines": [
+      [0.0, 7.0, "As a member of the European Customs Union for 30 years,"],
+      [7.0, 14.6, "we view the EU's 'Made in EU' approach in this light."],
+      [14.6, 19.0, "We know that a European economy without Türkiye"],
+      [19.0, 23.4, "would weaken the competitiveness of the whole continent."]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "Euronews, electrive, Türkiye Today",
+  "source_url": "https://www.euronews.com/2026/12/14/meps-back-made-in-europe-car-rules-despite-chinese-retaliation-threats",
+  "caption": "Europe's 'Made in Europe' law leaves out Türkiye.",
+  "hashtags": ["MadeInEurope", "EU", "Turkey", "Erdogan", "WorldNews", "Globe60sec", "AIvoice"]
+}
