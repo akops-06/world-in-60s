@@ -6,7 +6,7 @@
     "kind": "thing",
     "query": "File:European Parliament (20).jpg"
   },
-  "hook": "Europe wants public money to buy European. And Türkiye has been left off the list.",
+  "hook": "Europe wants public money to buy European. And Turkey has been left off the list.",
   "beats": [
     {
       "on_screen": "EU lawmakers back the bill",
@@ -26,7 +26,7 @@
     },
     {
       "on_screen": "Türkiye is not on the list",
-      "narration": "But Türkiye is not, despite thirty years in a customs union with the EU. Cars built there could miss out, and the EU buys about 43 percent of Türkiye's exports.",
+      "narration": "But Turkey is not, despite thirty years in a customs union with the EU. Cars built there could miss out, and the EU buys about 43 percent of Turkey's exports.",
       "visual": {
         "kind": "thing",
         "query": "File:Ford Otosan, IAA 2024, Hanover (P1190918).jpg"
@@ -42,7 +42,7 @@
     },
     {
       "on_screen": "Not final yet",
-      "narration": "It is not law yet. The full Parliament and EU governments still have to agree, likely in 2027. Should Türkiye be part of 'Made in Europe'?",
+      "narration": "It is not law yet. The full Parliament and EU governments still have to agree, likely in 2027. Should Turkey be part of 'Made in Europe'?",
       "visual": {
         "kind": "thing",
         "query": "File:European Parliament (22).jpg"
