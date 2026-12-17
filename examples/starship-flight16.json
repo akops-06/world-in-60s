@@ -1,0 +1,39 @@
+{
+  "format": "narrated",
+  "category": "SPACE",
+  "title": "SpaceX Wants to Catch Both Halves of Starship",
+  "title_visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2121374779680964991@18+4#credit=SpaceX,cx=0.5,cy=0.4,ch=0.8"},
+  "hook": "This Sunday, SpaceX will try something no one has done: catch both halves of the biggest rocket ever built.",
+  "beats": [
+    {
+      "on_screen": "Last liftoff: Nov 13",
+      "narration": "Starship Flight 16 is set to launch from Texas on December 20, carrying 24 Starlink satellites to orbit.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2121374779680964991@20+10#credit=SpaceX,cx=0.5,cy=0.4,ch=0.8"}
+    },
+    {
+      "on_screen": "First booster catch, Oct 2024",
+      "narration": "Back in 2024, the launch tower's giant arms caught the Super Heavy booster for the first time.",
+      "visual": {"kind": "thing", "query": "File:SpaceX Starship integrated flight test -5 - launch and catch - 13 October 2024.webm@33+12#cx=0.55,cy=0.65,z=2.5"}
+    },
+    {
+      "on_screen": "Ship caught: Nov 14",
+      "narration": "Last month, the tower caught the upper stage too, as it came back from orbit. A first.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2122814338893332591@33+14#credit=SpaceX,cx=0.5"}
+    },
+    {
+      "on_screen": "Now: both in one flight",
+      "narration": "But on that flight, the booster ran low on fuel and was lost in the Gulf. This time SpaceX wants both, calling it the first full recovery of an orbital rocket.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/SpaceX/status/2122814338893332591@60+14#credit=SpaceX,cx=0.5"}
+    },
+    {
+      "on_screen": "Next stop: Florida",
+      "narration": "Meanwhile, a new booster just arrived by barge at Kennedy Space Center, for Starship's first launch from Florida. Will SpaceX catch both? Tell us below.",
+      "visual": {"kind": "event", "query": "File:SpaceX Super Heavy Booster KSC Arrival (KSC-20261212-MH-RTD01-0001-SpaceX Super Heavy Booster KSC Arrival Turn Basin-M28878).webm@28+10"}
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "SpaceX, Space.com, NASA",
+  "source_url": "https://www.space.com/space-exploration/launches-spacecraft/the-view-from-the-tower-watch-starship-come-in-for-chopsticks-catch-in-epic-slo-mo-video",
+  "caption": "Sunday, SpaceX tries to catch both halves of Starship.",
+  "hashtags": ["SpaceX", "Starship", "Space", "Rocket", "Globe60sec"]
+}
