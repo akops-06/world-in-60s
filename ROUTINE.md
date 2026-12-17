@@ -17,7 +17,7 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
 5. Commit only that file with message `Queue: <title>` and push to `main`
    (`git pull --rebase origin main` first). Do nothing else in the repo.
 
-- Captions end with a quiet "AI voiceover." line after the hashtags (enough for Meta's AI-label rule, not shouted at viewers).
+- Captions disclose the AI narration with a #AIvoice hashtag at the end of the hashtags (Meta AI-disclosure rule, kept low-key; the footage itself is real).
 - Write names in plain English spelling on screen and in narration (Erdogan, not Erdoğan; Turkiye/Turkey, not Türkiye).
 
 ## Editorial rules from the owner (permanent)
