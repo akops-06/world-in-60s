@@ -142,6 +142,9 @@ def _clean_voice(path: Path) -> None:
         tmp.replace(path)
 
 
+SAY_AS = {"Türkiye": "Tur-kee-yay"}   # real spelling -> what the voice should read
+
+
 def speak(text: str, out: Path, voice: str = DEFAULT_VOICE, rate: str = "+8%") -> Speech:
     """Speak `text` into `out` (mp3) and return its duration and word timings."""
     if os.getenv("TTS_OFFLINE") == "1":  # local layout preview without network
@@ -152,7 +155,14 @@ def speak(text: str, out: Path, voice: str = DEFAULT_VOICE, rate: str = "+8%") -
 
     if os.getenv("ELEVENLABS_API_KEY"):
         try:
-            words = _elevenlabs(text, out)
+            # The voice misreads some names; it hears a phonetic spelling, the subtitles keep the real one.
+            spoken = text
+            for real, say in SAY_AS.items():
+                spoken = spoken.replace(real, say)
+            words = _elevenlabs(spoken, out)
+            for w in words:
+                for real, say in SAY_AS.items():
+                    w.text = w.text.replace(say, real)
             _clean_voice(out)
             dur = audio_duration(out)
             return Speech(out, dur, words or _estimate_words(text, dur))
