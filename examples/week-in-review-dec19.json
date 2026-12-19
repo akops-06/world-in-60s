@@ -1,0 +1,89 @@
+{
+  "format": "narrated",
+  "category": "WORLD · THIS WEEK",
+  "title": "The Week in 60 Seconds",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/EmmaRincon/status/2132655618934682061@28+4#credit=VPI TV via @EmmaRincon,cx=0.5,cy=0.45,ch=0.72"
+  },
+  "hook": "Stolen AI chips, a record fine, and families finally reunited. Here's your week.",
+  "beats": [
+    {
+      "on_screen": "$200M in stolen Nvidia chips",
+      "narration": "In California, police stopped a stolen big rig. Inside it, and a second trailer: Nvidia chips worth an estimated 200 million dollars.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://cdn.abcotvs.com/dip/images/20167050_121526-kabc-stolen-nvidia-chips-embed-img.png#credit=Fontana Police"
+      }
+    },
+    {
+      "on_screen": "Two men charged",
+      "narration": "Two men have been charged with grand theft. Both have pleaded not guilty.",
+      "visual": {
+        "kind": "thing",
+        "query": "URL:https://www.foxla.com/video/fmc-zdhaanckf400j8sy@17+6#credit=FOX 11 · file footage,cx=0.5,cy=0.4,ch=0.78"
+      }
+    },
+    {
+      "on_screen": "EU fines TikTok €1.9 billion",
+      "narration": "Europe fined TikTok a record 1.9 billion euros over addictive design. The EU's tech chief said the app works like a slot machine, even for minors.",
+      "visual": {
+        "kind": "person",
+        "query": "File:Henna Virkkunen, Executive Vice-President of the European Commission - 2026.jpg"
+      }
+    },
+    {
+      "on_screen": "Infinite scroll must change",
+      "narration": "TikTok must rethink infinite scroll and add real screen-time breaks. It says it will appeal.",
+      "visual": {
+        "kind": "person",
+        "query": "File:Participation of Henna Virkkunen, at the CISPE Summit 2026 (P-068910-00-01).jpg"
+      }
+    },
+    {
+      "on_screen": "Biggest prisoner swap of the war",
+      "narration": "Ukraine and Russia began their biggest prisoner swap of the war, with 3,404 people set to go home.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/lubinetzs/status/2132856611420983598@0+8#credit=Ombudsman of Ukraine"
+      }
+    },
+    {
+      "on_screen": "1,002 Ukrainians home in two days",
+      "narration": "In two days, 1,002 Ukrainian soldiers came home, many wrapped in their flag.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/lubinetzs/status/2132856611420983598@30+9#credit=Ombudsman of Ukraine"
+      }
+    },
+    {
+      "on_screen": "Venezuela pardons 1,000+",
+      "narration": "In Venezuela, acting president Delcy Rodriguez announced pardons for more than a thousand people.",
+      "visual": {
+        "kind": "person",
+        "query": "File:COP31 - Delcy Rodríguez 01.jpg"
+      }
+    },
+    {
+      "on_screen": "238 political prisoners freed",
+      "narration": "Rights group Foro Penal says 238 political prisoners have walked free so far. Which story hit you hardest?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/EmmaRincon/status/2132655618934682061@24+12#credit=VPI TV via @EmmaRincon,cx=0.5,cy=0.45,ch=0.72"
+      }
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, Al Jazeera, Kyiv Independent, European Commission, Foro Penal",
+  "source_url": "https://aljazeera.com/news/2026/12/17/eu-announces-record-2bn-fine-against-tiktok-for-addictive-design",
+  "caption": "The week in 60 seconds.",
+  "hashtags": [
+    "WorldNews",
+    "Nvidia",
+    "TikTok",
+    "Ukraine",
+    "Venezuela",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}

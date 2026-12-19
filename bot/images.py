@@ -185,9 +185,34 @@ def from_pexels(query: str) -> Photo | None:
     return Photo(_download(p["src"]["large2x"]), f"{p['photographer']} / Pexels")
 
 
+def from_url(spec: str) -> Photo | None:
+    """'URL:https://.../photo.jpg#credit=Fontana Police,crop=x0,y0,x1,y1': an official handout photo
+    picked by the script writer, shown with its on-screen credit."""
+    url, _, opts = spec[4:].partition("#")
+    credit, box = "", None
+    for part in re.split(r",(?=[a-z]+=)", opts):
+        k, _, v = part.partition("=")
+        if k == "credit":
+            credit = v
+        elif k == "crop":
+            box = [float(x) for x in v.split(",")[:4]]
+    img = _download(url)
+    if box:
+        w, h = img.size
+        img = img.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
+    print(f"Photo: {url}")
+    return Photo(img, f"PHOTO: {credit}" if credit else url.split("/")[2])
+
+
 def find_photo(query: str, space: bool = False, recent_days: int | None = None,
                allow_stock: bool = False, person: bool = False) -> Photo | None:
     """recent_days: only accept photos taken in the last N days (photos of the event itself)."""
+    if query.startswith("URL:"):
+        try:
+            return from_url(query)
+        except Exception as e:
+            print(f"Photo URL failed ({query!r}): {e}")
+            return None
     if recent_days is not None:
         try:
             return from_commons(query, recent_days)

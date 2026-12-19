@@ -102,6 +102,12 @@ def resolve_visual(kind: str, query: str, work: Path, space: bool, credits: list
     kind = (kind or "thing").lower()
     if not query:
         return None
+    if query.startswith("URL:") and re.search(r"\.(jpe?g|png|webp)(#|$)", query, re.I):
+        p = images.find_photo(query)
+        if p:
+            credits.append(p.credit)
+            return Shot(photo=p.image, tag=p.credit.upper())
+        return None
     if query.startswith("URL:"):
         c = footage.find_clip(query, work)
         if c:
