@@ -18,7 +18,7 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
    (`git pull --rebase origin main` first). Do nothing else in the repo.
 
 - Captions disclose the AI narration with a #AIvoice hashtag at the end of the hashtags (Meta AI-disclosure rule, kept low-key; the footage itself is real).
-- Write names in plain English spelling on screen and in narration (Erdogan, not Erdoğan; Turkiye/Turkey, not Türkiye).
+- Write names in plain English spelling on screen and in narration (Erdogan, not Erdoğan). Keep "Türkiye" as written: the TTS say-as map in `bot/tts.py` makes it sound right.
 
 ## Editorial rules from the owner (permanent)
 
@@ -41,3 +41,20 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
   Erdogan).
 - Voice: ElevenLabs Michael Dan, stability 0.65, style 0, speed 1.15.
 - End with one question to the viewer before "Follow for more."
+
+## Picking stories (lessons from the owner's reviews)
+
+- Ask: is this big, and would people around the world talk about it today?
+  Small incidents (e.g. two planes clipping tails on a taxiway, 3 minor
+  injuries) are dropped, unless they turn out to be a big story.
+- Good mix for a "week in review": one tech or crime story with a hook (a
+  $200M Nvidia chip heist), one ruling that touches everyone (EU's record
+  TikTok fine), one human story with emotional footage (POW swap, freed
+  prisoners hugging their families).
+- Only pick stories with real event footage you can actually fetch. Find it
+  yourself; never ask the owner for links. Where to look: X posts embedded in
+  news articles (WebFetch the article and list x.com/status links), the
+  official accounts of the people involved (ombudsmen, ministries, police),
+  local TV clip pages (e.g. foxla.com/video/...), and Commons for file photos.
+  Euronews mp4 links are refused from GitHub Actions; t.me links often fail.
+- Show the lineup to the owner before spending voice credits.
