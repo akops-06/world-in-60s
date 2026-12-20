@@ -1,0 +1,118 @@
+{
+  "format": "narrated",
+  "category": "TECH · AI CHIPS",
+  "title": "Nvidia's China Chip Scandal Hits Washington",
+  "title_visual": {
+    "kind": "event",
+    "query": "File:Nvidia CEO Jensen Huang's Full Opening Statement.webm@6+4#cb=0.22"
+  },
+  "hook": "Billions in Nvidia's top AI chips ended up in China. Now Washington wants to know who let it happen.",
+  "beats": [
+    {
+      "on_screen": "AI chips reached China's military",
+      "narration": "US lawmakers say billions of dollars' worth of Nvidia's most advanced AI chips were smuggled to China, including to its military, despite export rules meant to stop it.",
+      "visual": {
+        "kind": "event",
+        "query": "File:Nvidia CEO Jensen Huang's Full Opening Statement.webm@40+9#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "An affair at the centre",
+      "narration": "Nvidia boss Jensen Huang admitted an affair with a former executive of Megaspeed, a Singapore firm accused of moving the chips. US officials say she had contact with Chinese intelligence. Huang resigned in November and was back eleven days later.",
+      "visual": {
+        "kind": "event",
+        "query": "File:Nvidia CEO Jensen Huang's Full Opening Statement.webm@6+10#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "Lutnick under oath",
+      "narration": "On Thursday it was Commerce Secretary Howard Lutnick's turn, the first Trump official questioned under oath in the scandal. Senator Elizabeth Warren went straight at him.",
+      "visual": {
+        "kind": "event",
+        "query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@36+9#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "'Stop quoting fake news'",
+      "narration": "Lutnick blamed other officials and said he expects the former executive and an associate to be indicted. Asked about his family's firm, he shot back.",
+      "visual": {
+        "kind": "event",
+        "query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@378+8#cb=0.22"
+      }
+    },
+    {
+      "on_screen": "Trump backs Lutnick",
+      "narration": "The White House says Trump has complete confidence in him. Should Lutnick keep his job?",
+      "visual": {
+        "kind": "event",
+        "query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@0+6#cb=0.22"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Elizabeth Warren",
+    "after_beat": 3,
+    "context": "US SENATE, DEC 17",
+    "video_query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@74.3+9.0#cb=0.22",
+    "lines": [
+      [
+        0.0,
+        3.4,
+        "The part that is clear is that you did not"
+      ],
+      [
+        3.4,
+        6.3,
+        "slow down the flow of chips to China."
+      ],
+      [
+        6.3,
+        7.5,
+        "You did not crack down."
+      ],
+      [
+        7.5,
+        9.0,
+        "LUTNICK: That is just not true."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Howard Lutnick",
+      "after_beat": 4,
+      "context": "US SENATE, DEC 17",
+      "video_query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@397.1+8.6#cb=0.22",
+      "lines": [
+        [
+          0.0,
+          2.9,
+          "No. No. No."
+        ],
+        [
+          2.9,
+          5.9,
+          "Stop quoting fake news. No."
+        ],
+        [
+          5.9,
+          8.6,
+          "Really, each time you keep quoting fake news."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "NPR, C-SPAN",
+  "source_url": "https://www.opb.org/article/2026/12/17/5-takeaways-from-commerce-secretary-lutnicks-senate-testimony/",
+  "caption": "Nvidia's China chip scandal reaches the Commerce Secretary.",
+  "hashtags": [
+    "Nvidia",
+    "AI",
+    "China",
+    "Lutnick",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
