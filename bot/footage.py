@@ -186,12 +186,19 @@ def from_commons_file(spec: str, work: Path, secs: float = 30) -> Clip | None:
         src = derivs[0]["src"] if derivs else info["url"]
         name = re.sub(r"[^A-Za-z0-9]+", "_", p["title"])[:50]
         dest = work / f"cf_{name}_{int(start_s)}.mp4"
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA["User-Agent"],
-                            "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", src,
-                            *(["-vf", ",".join(vf)] if vf else []),
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac",
-                            "-b:a", "160k", str(dest)])
-        dur = _probe_duration(dest) if r.returncode == 0 else 0
+        dur = 0
+        for attempt in range(5):   # Commons answers 429 when one file is fetched many times at once
+            if attempt:
+                import time
+                time.sleep(10 * attempt)
+            r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-user_agent", UA["User-Agent"],
+                                "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", src,
+                                *(["-vf", ",".join(vf)] if vf else []),
+                                "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac",
+                                "-b:a", "160k", str(dest)])
+            dur = _probe_duration(dest) if r.returncode == 0 else 0
+            if dur >= 3:
+                break
         if dur < 3:
             print(f"Commons file fetch failed: {p['title']}")
             return None
