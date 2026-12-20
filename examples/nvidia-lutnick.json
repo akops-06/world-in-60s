@@ -37,7 +37,7 @@
       "narration": "Lutnick blamed other officials and said he expects the former executive and an associate to be indicted. Asked about his family's firm, he shot back.",
       "visual": {
         "kind": "event",
-        "query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@378+8#cb=0.22"
+        "query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@378+8#cb=0.22,cx=0.75,cy=0.45,z=1.3"
       }
     },
     {
@@ -53,7 +53,7 @@
     "speaker": "Elizabeth Warren",
     "after_beat": 3,
     "context": "US SENATE, DEC 17",
-    "video_query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@74.3+9.0#cb=0.22",
+    "video_query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@74.3+7.5#cb=0.22,cx=0.25,cy=0.45,z=1.3",
     "lines": [
       [
         0.0,
@@ -69,11 +69,6 @@
         6.3,
         7.5,
         "You did not crack down."
-      ],
-      [
-        7.5,
-        9.0,
-        "LUTNICK: That is just not true."
       ]
     ]
   },
@@ -82,7 +77,7 @@
       "speaker": "Howard Lutnick",
       "after_beat": 4,
       "context": "US SENATE, DEC 17",
-      "video_query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@397.1+8.6#cb=0.22",
+      "video_query": "File:Sen. Warren Grills Secretary Lutnick on Nvidia Scandal.webm@397.1+8.6#cb=0.22,cx=0.75,cy=0.45,z=1.3",
       "lines": [
         [
           0.0,
