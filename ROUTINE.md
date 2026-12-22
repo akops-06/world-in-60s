@@ -58,3 +58,44 @@ script; GitHub Actions makes the video and posts it when the file is pushed.
   local TV clip pages (e.g. foxla.com/video/...), and Commons for file photos.
   Euronews mp4 links are refused from GitHub Actions; t.me links often fail.
 - Show the lineup to the owner before spending voice credits.
+
+## Autonomous daily run (owner's standing order, Dec 22 2026)
+
+The owner said: make 2 Reels a day on good stories and post them straight to
+Instagram without asking. Each scheduled run makes ONE Reel, end to end:
+
+1. `git pull`. Read `data/history.json`, `examples/` and `captions/` (the newest
+   files show recent posts) so you never repeat a story posted in the last days.
+2. Pick the story (rules above): big, talked about today, real footage you can
+   fetch. A single big story, or 3-4 strong ones as a mixed Reel. Alternate
+   topics across the day (not two political Reels in a row; mix in tech,
+   science, sport, culture, viral moments).
+3. Find footage with the repo tools (run them with `gh api -X POST
+   repos/akops-06/world-in-60s/actions/workflows/<wf>.yml/dispatches -f ref=main ...`):
+   - `commons-list.yml` (inputs[queries], `;`-separated, `img:` for photos)
+   - `commons-frames.yml` (inputs[specs], e.g. `File:X.webm@0+120/5;URL:https://x.com/..@0+60/2`),
+     then `git clone --depth 1 -b frames` and LOOK at the contact sheets.
+   - `commons-transcribe.yml` (inputs[file], inputs[keywords]) for soundbite timing.
+   Web clips: `URL:<x.com or TV clip page>@start+len#credit=Name,cx=..,cy=..,ch=..,z=..`.
+   Web photos: `URL:<...jpg|png>#credit=Name,crop=x0,y0,x1,y1`.
+   Commons: `File:Name.webm@start+len#cb=0.22` (cb crops a TV ticker; cx/z
+   frame one person in a split screen). Old clips get "FILE FOOTAGE" automatically.
+4. Write `examples/<slug>.json` (format of the recent examples) and
+   `captions/<slug>.txt` (ends with `#Globe60sec #AIvoice`, credits the video
+   sources). Validate with `python tools/validate_script.py`.
+5. Commit, push to main, wait ~5 s, then render WITHOUT publishing:
+   dispatch `daily-reel.yml` with `inputs[publish]=false` and
+   `inputs[script]=examples/<slug>.json`.
+6. When it succeeds, clone the `previews` branch, note its commit sha and the
+   mp4 stamp, take ~20 stills with ffmpeg and LOOK at them. Check: the right
+   people/places are on screen, speakers are framed, no other outlet's logo,
+   subtitles match. If something is wrong, fix and re-render once at most
+   (each render costs ~1,200 ElevenLabs characters).
+7. Publish: dispatch `publish-preview.yml` with inputs sha, stamp,
+   `caption_file=captions/<slug>.txt`, `via_url=1`; read "Permalink" in its log.
+8. Copy the mp4 to `/mnt/project-files/reels-bot/yeni-tasarim/<slug>.mp4` if that
+   folder exists. Finish with one line: title + permalink.
+
+Never use the Anthropic API. If ElevenLabs has fewer than 2,500 characters
+left (the render log prints "ElevenLabs characters left"), do not render;
+say so instead.
