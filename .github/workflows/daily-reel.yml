@@ -51,7 +51,8 @@ jobs:
           cache: pip
 
       - name: Install system packages
-        run: for i in 1 2 3; do timeout 240 sudo apt-get update -q -o Acquire::Retries=3 && timeout 300 sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-dejavu-core fonts-inter && break; sleep 15; done
+        run: |
+          { (curl -fsSL --retry 3 https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz | tar xJ -C /tmp && sudo cp /tmp/ffmpeg-master-latest-linux64-gpl/bin/ff* /usr/local/bin/ && ffmpeg -hide_banner -version | head -1) || { timeout 240 sudo apt-get update -q && timeout 300 sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-dejavu-core fonts-inter; }; }
 
       - run: pip install -r requirements.txt
 
