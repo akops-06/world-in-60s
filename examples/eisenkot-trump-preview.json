@@ -1,0 +1,80 @@
+{
+  "format": "narrated",
+  "category": "ISRAEL · US",
+  "title": "Israel's New Leader Meets Trump",
+  "title_visual": {
+    "kind": "person",
+    "query": "File:Gadi Eisenkot official portrait 2026 (cropped).jpg"
+  },
+  "hook": "Israel's new prime minister is in Florida tonight for his first meeting with Donald Trump.",
+  "beats": [
+    {
+      "on_screen": "Eisenkot's first Trump meeting",
+      "narration": "Gadi Eisenkot, a former army chief, took power on December 10, ending Benjamin Netanyahu's long rule. Tonight he meets Trump at Mar-a-Lago, on a whirlwind trip of just a few hours.",
+      "visual": {
+        "kind": "person",
+        "query": "File:Gadi Eisenkot 2 (cropped).jpg"
+      }
+    },
+    {
+      "on_screen": "Iran, Gaza and US aid",
+      "narration": "On the table: the war with Iran, still unresolved since February, Trump's Gaza plan, and a new US military aid deal. Trump has said he wants to decide his next step on Iran after the new year.",
+      "visual": {
+        "kind": "place",
+        "query": "File:Mar-a-Lago, Palm Beach. FL, US.jpg"
+      }
+    },
+    {
+      "on_screen": "'No real bump in the road'",
+      "narration": "The US ambassador to Israel, Mike Huckabee, met Eisenkot last week.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/USAmbIsrael/status/2133576760419594451@0+6#credit=US Embassy Israel,cx=0.5,cy=0.33,ch=0.56"
+      }
+    },
+    {
+      "on_screen": "Talks behind closed doors",
+      "narration": "The meeting is closed to the press. We'll bring you what comes out of it. Can Eisenkot keep Trump on his side?",
+      "visual": {
+        "kind": "person",
+        "query": "File:Official Presidential Portrait of President Donald J. Trump (2025) (3x4).jpg"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Mike Huckabee",
+    "after_beat": 3,
+    "context": "US AMBASSADOR TO ISRAEL",
+    "video_query": "URL:https://x.com/USAmbIsrael/status/2133576760419594451@6.0+15.9#credit=US Embassy Israel,cx=0.5,cy=0.33,ch=0.56",
+    "lines": [
+      [
+        0.0,
+        5.8,
+        "It was our first official encounter, and my sense is that there's not going to be any real bump in"
+      ],
+      [
+        5.8,
+        11.8,
+        "the road between the relationship of the United States and Israel. The policies that have been"
+      ],
+      [
+        11.8,
+        15.9,
+        "very effective for both countries are likely to continue untouched."
+      ]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "Times of Israel, Al Jazeera",
+  "source_url": "https://www.timesofisrael.com/eisenkot-to-meet-trump-at-mar-a-lago-on-tuesday-in-whirlwind-visit/",
+  "caption": "Israel's new prime minister meets Trump for the first time.",
+  "hashtags": [
+    "Israel",
+    "Eisenkot",
+    "Trump",
+    "MiddleEast",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
