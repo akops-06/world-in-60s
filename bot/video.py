@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 
 import subprocess
@@ -118,7 +119,9 @@ def resolve_visual(kind: str, query: str, work: Path, space: bool, credits: list
         c = footage.find_clip(query, work, recent_days=EVENT_DAYS)
         if c:
             credits.append(c.credit)
-            return Shot(clip=c)
+            # an exact 'File:' clip chosen by the writer may be older: label it as file footage
+            old = c.date is not None and (dt.date.today() - c.date).days > EVENT_DAYS + 2
+            return Shot(clip=c, tag="FILE FOOTAGE" if old else "")
         p = images.find_photo(query, recent_days=EVENT_DAYS)
         if p:
             credits.append(p.credit)

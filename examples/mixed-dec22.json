@@ -1,0 +1,73 @@
+{
+  "format": "narrated",
+  "category": "WORLD · TODAY",
+  "title": "A First for the UN, a Warrant in Beirut",
+  "title_visual": {
+    "kind": "person",
+    "query": "File:Catherine Pollard, Arkady Rzegocki.jpg"
+  },
+  "hook": "The UN gets its first woman leader, Lebanon goes after a former president, and NASA says space is no longer peaceful.",
+  "beats": [
+    {
+      "on_screen": "First woman to lead the UN",
+      "narration": "For the first time in its 81 years, the UN is set to be led by a woman. The Security Council chose Catherine Pollard, a veteran UN official from Guyana, as caretaker chief.",
+      "visual": {
+        "kind": "person",
+        "query": "File:Catherine Pollard, Arkady Rzegocki.jpg"
+      }
+    },
+    {
+      "on_screen": "No successor for Guterres",
+      "narration": "Antonio Guterres leaves on December 31, and world powers still can't agree on who replaces him. Pollard would step in for two months while the search goes on.",
+      "visual": {
+        "kind": "event",
+        "query": "File:Press Conference by United Nations (UN) Secretary-General António Guterres in Manila, Philippines - 16 November 2026.webm@20+7"
+      }
+    },
+    {
+      "on_screen": "Warrant for an ex-president",
+      "narration": "In Lebanon, the judge investigating the 2020 Beirut port explosion issued arrest warrants for former president Michel Aoun and former prime minister Hassan Diab.",
+      "visual": {
+        "kind": "person",
+        "query": "File:Michel Aoun 8 (cropped).jpg"
+      }
+    },
+    {
+      "on_screen": "Over 200 killed in 2020",
+      "narration": "The blast killed more than 200 people. The indictment says both men knew about the explosives and did nothing. They still have immunity, and a higher court must approve the warrants.",
+      "visual": {
+        "kind": "event",
+        "query": "File:Beirut Wakes Up to Scenes of Devastation (Source) - ap footage removed.webm@40+8#cx=0.42,cy=0.45,z=1.15"
+      }
+    },
+    {
+      "on_screen": "'Not the peaceful domain'",
+      "narration": "And NASA chief Jared Isaacman warned that space is not the peaceful domain it once was. Moon missions, he says, will need Space Force protection.",
+      "visual": {
+        "kind": "person",
+        "query": "File:Jared isaacman official portrait.jpg"
+      }
+    },
+    {
+      "on_screen": "Moon missions need protection",
+      "narration": "Which of these stories surprised you most?",
+      "visual": {
+        "kind": "event",
+        "query": "File:NASA's Mission Control of the Future (MCC Of The Future YouTube).webm@56+6"
+      }
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "Al Jazeera, Reuters",
+  "source_url": "https://www.aljazeera.com/news/2026/12/22/un-security-council-recommends-catherine-pollard-as-interim-chief",
+  "caption": "A first for the UN, a warrant in Beirut, and a warning from NASA.",
+  "hashtags": [
+    "UN",
+    "Lebanon",
+    "Beirut",
+    "NASA",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
