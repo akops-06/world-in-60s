@@ -6,7 +6,7 @@
     "kind": "event",
     "query": "URL:https://x.com/SpaceX/status/2135462114399494413@1+6#credit=SpaceX,cx=0.55,cy=0.41,ch=0.82"
   },
-  "hook": "The biggest rocket ever built just flew to space, and every piece of it came back.",
+  "hook": "The biggest rocket ever built just flew to space, and both halves of it came back.",
   "beats": [
     {
       "on_screen": "Liftoff: Monday, Texas",
