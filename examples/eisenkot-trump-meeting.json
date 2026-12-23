@@ -1,0 +1,65 @@
+{
+  "format": "narrated",
+  "category": "ISRAEL · US",
+  "title": "Trump: No Immediate Plan on Iran",
+  "title_visual": {"kind": "event", "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@0+5#credit=NBC News,cx=0.5,cy=0.39,ch=0.78"},
+  "hook": "Donald Trump says there is no immediate plan to strike Iran, after his first meeting with Israel's new prime minister.",
+  "beats": [
+    {
+      "on_screen": "First Trump–Eisenkot meeting",
+      "narration": "Gadi Eisenkot, who replaced Benjamin Netanyahu this month, met Trump at Mar-a-Lago in Florida. Trump said they talked about trade, Iran, Hamas and Hezbollah.",
+      "visual": {"kind": "event", "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@5+9#credit=NBC News,cx=0.5,cy=0.39,ch=0.78"}
+    },
+    {
+      "on_screen": "Trump on Iran",
+      "narration": "On Iran, he struck a cautious tone.",
+      "visual": {"kind": "event", "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@36+4#cx=0.75,credit=NBC News,cy=0.38,ch=0.7,z=1.3"}
+    },
+    {
+      "on_screen": "'A great general'",
+      "narration": "Trump praised the former army chief as a great general, one of the best. Asked about US military aid to Israel, he said Netanyahu himself had suggested ending it.",
+      "visual": {"kind": "event", "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@84+9#cx=0.75,credit=NBC News,cy=0.38,ch=0.7,z=1.3"}
+    },
+    {
+      "on_screen": "Eisenkot thanks Trump",
+      "narration": "Eisenkot, on his first trip abroad as prime minister, thanked him.",
+      "visual": {"kind": "event", "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@120+5#cx=0.27,credit=NBC News,cy=0.38,ch=0.7,z=1.3"}
+    },
+    {
+      "on_screen": "What comes next",
+      "narration": "The current US aid deal runs until 2028. What happens next with Iran is still open.",
+      "visual": {"kind": "event", "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@176+6#credit=NBC News,cx=0.5,cy=0.39,ch=0.78"}
+    }
+  ],
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "after_beat": 2,
+    "context": "MAR-A-LAGO, DEC 22",
+    "video_query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@43.0+14.0#cx=0.75,credit=NBC News,cy=0.38,ch=0.7,z=1.3",
+    "lines": [
+      [0.0, 3.4, "There's no immediate plan. We're not looking for anything immediate."],
+      [3.7, 8.1, "Iran is doing very poorly. They have a 301 percent inflation rate."],
+      [8.1, 12.2, "They have no money. They have no oil. They have another week of oil left."],
+      [12.4, 14.0, "After that, they have no oil."]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Gadi Eisenkot",
+      "after_beat": 4,
+      "context": "ISRAELI PRIME MINISTER",
+      "video_query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@141.3+22.0#cx=0.27,credit=NBC News,cy=0.38,ch=0.7,z=1.3",
+      "lines": [
+        [0.0, 6.1, "It is a true honor to be here with President Trump."],
+        [6.7, 8.9, "He's the best friend of Israel."],
+        [9.5, 18.8, "I would like to thank you for your contribution to our national security and to our prosperity."],
+        [19.6, 21.9, "We had a very good meeting."]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "NBC News, Times of Israel",
+  "source_url": "https://www.timesofisrael.com/liveblog-december-22-2026/",
+  "caption": "Trump says no immediate plan on Iran after meeting Israel's new PM.",
+  "hashtags": ["Israel", "Eisenkot", "Trump", "Iran", "WorldNews", "Globe60sec", "AIvoice"]
+}
