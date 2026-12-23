@@ -1,0 +1,133 @@
+{
+  "format": "narrated",
+  "category": "CINEMA",
+  "title": "Clint Eastwood Dies at 96",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.foxnews.com/video/6410072080112@280+7#credit=File photo / Fox News,cx=0.57,cy=0.385,ch=0.77,z=1.69"
+  },
+  "hook": "One of Hollywood's last giants is gone. Clint Eastwood has died at 96.",
+  "beats": [
+    {
+      "on_screen": "Flowers in Hollywood",
+      "narration": "He died on Tuesday at his ranch in California, of natural causes, his family says. In Hollywood, flowers were laid at his handprints.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxla.com/video/fmc-osd3k9986l7xahex@49.2+9#credit=FOX 11 Los Angeles,cx=0.46,cy=0.44,ch=0.74,z=1.75"
+      }
+    },
+    {
+      "on_screen": "From TV cowboy to star",
+      "narration": "The TV western Rawhide made him famous. Then, in 1964, A Fistful of Dollars made him a star.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410072080112@89.3+9.9#credit=File footage / Fox News,cx=0.56,cy=0.385,ch=0.77,z=1.69"
+      }
+    },
+    {
+      "on_screen": "1971: Dirty Harry",
+      "narration": "In 1971 came Dirty Harry, the San Francisco cop with a huge revolver and very little patience.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410072080112@108.4+7.6#credit=File footage / Fox News,cx=0.36,cy=0.385,ch=0.77,z=1.69"
+      }
+    },
+    {
+      "on_screen": "Four Oscars",
+      "narration": "Behind the camera, Unforgiven and Million Dollar Baby won him four Oscars. At 74, he became the oldest best director winner ever.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410072080112@150.8+8.3#credit=File footage / Fox News,cx=0.5,cy=0.44,ch=0.66,z=1.97"
+      }
+    },
+    {
+      "on_screen": "1986: Mayor Eastwood",
+      "narration": "In 1986, he was elected mayor of Carmel, and helped overturn a ban on ice cream cones.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410072080112@121.5+6.9#credit=File footage / Fox News,cx=0.62,cy=0.385,ch=0.77,z=1.69"
+      }
+    },
+    {
+      "on_screen": "Carmel remembers 'Clint'",
+      "narration": "At the hotel he owned there, people knew him simply as Clint.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.ktvu.com/video/fmc-jaze4l9ky8onn6op@81+6#credit=KTVU FOX 2,cx=0.56,cy=0.455,ch=0.76,z=1.71"
+      }
+    },
+    {
+      "on_screen": "Freeman: 'Extraordinary legacy'",
+      "narration": "Morgan Freeman says he leaves behind an extraordinary legacy.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410072080112@200.2+4.7#credit=File photo / Fox News,cx=0.42,cy=0.385,ch=0.77,z=1.69"
+      }
+    },
+    {
+      "on_screen": "Spielberg: 'I will miss him'",
+      "narration": "Steven Spielberg says he will miss him more and more. Which Eastwood film is your favorite?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410072080112@289.8+8.8#credit=File photo / Fox News,cx=0.47,cy=0.385,ch=0.77,z=1.69"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Terri Posadas, Carmel",
+    "after_beat": 6,
+    "context": "CARMEL, DEC 22",
+    "video_query": "URL:https://www.ktvu.com/video/fmc-jaze4l9ky8onn6op@157.65+10.6#credit=KTVU FOX 2,cx=0.44,cy=0.455,ch=0.76,z=1.71",
+    "lines": [
+      [
+        0.1,
+        3.9,
+        "We have sat with Clint on the end of the bar..."
+      ],
+      [
+        4.8,
+        10.1,
+        "He was always such an integral part of this community."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Clint Eastwood",
+      "after_beat": 4,
+      "context": "OSCARS, 1995",
+      "video_query": "URL:https://www.foxnews.com/video/6410072080112@245.45+7.85#credit=File footage / Fox News,cx=0.48,cy=0.385,ch=0.77,z=1.69",
+      "lines": [
+        [
+          0.1,
+          3.2,
+          "If Dirty Harry... if I was in his sights,"
+        ],
+        [
+          3.25,
+          5.6,
+          "and he said, 'Do you feel lucky?'"
+        ],
+        [
+          5.8,
+          7.6,
+          "I'd say: you're damn right I do."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "CBS News, TIME, KSBW",
+  "source_url": "https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/",
+  "caption": "Clint Eastwood, star of Dirty Harry and director of Unforgiven, has died at 96.",
+  "hashtags": [
+    "ClintEastwood",
+    "Hollywood",
+    "Movies",
+    "Cinema",
+    "Oscars",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
