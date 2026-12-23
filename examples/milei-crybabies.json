@@ -1,0 +1,34 @@
+{
+  "format": "narrated",
+  "category": "ARGENTINA",
+  "title": "Milei Mocks Rivals as 'Crybabies'",
+  "title_visual": {"kind": "event", "query": "URL:https://x.com/Inevitablewest/status/2135524222818467871@0+3#credit=Inevitablewest on X,cx=0.55"},
+  "hook": "Argentina's president just trolled his opponents, live in Congress.",
+  "beats": [
+    {
+      "on_screen": "Surprise visit to Congress",
+      "narration": "Javier Milei turned up in Congress on Tuesday night, as lawmakers passed his 2027 budget and a plan that cuts taxes for big investors.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/EricLDaugh/status/2135535780890116130@3+9#cx=0.55,credit=Diputados TV,cy=0.38,ch=0.72,z=1.3"}
+    },
+    {
+      "on_screen": "'Crybabies!'",
+      "narration": "Opposition lawmakers booed him. Milei answered from a balcony, rubbing his eyes like a crying child and calling them crybabies.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/Inevitablewest/status/2135524222818467871@0+8#credit=Inevitablewest on X,cx=0.55"}
+    },
+    {
+      "on_screen": "His party cheers",
+      "narration": "His own party cheered and chanted. Most of the opposition walked out of the chamber.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/EricLDaugh/status/2135535780890116130@12+10#cx=0.5,credit=Diputados TV,cy=0.38,ch=0.72,z=1.3"}
+    },
+    {
+      "on_screen": "Budget passed",
+      "narration": "The budget passed 144 to 6, and the tax plan 134 to 96. Milei stayed about 13 minutes, then left.",
+      "visual": {"kind": "event", "query": "URL:https://x.com/EricLDaugh/status/2135535780890116130@24+11#cx=0.55,credit=Diputados TV,cy=0.38,ch=0.72,z=1.3"}
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "C5N, Radio Cataratas",
+  "source_url": "https://www.c5n.com/politica/camara-diputados-sesion-presupuesto-super-rigi-22-diciembre-2026",
+  "caption": "Argentina's Milei mocks opposition lawmakers as 'crybabies' in Congress.",
+  "hashtags": ["Argentina", "Milei", "Politics", "Viral", "WorldNews", "Globe60sec", "AIvoice"]
+}
