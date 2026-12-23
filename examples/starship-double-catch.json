@@ -1,0 +1,100 @@
+{
+  "format": "narrated",
+  "category": "SPACE",
+  "title": "SpaceX Catches Both Halves of Starship",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/SpaceX/status/2135462114399494413@1+6#credit=SpaceX,cx=0.55,cy=0.41,ch=0.82"
+  },
+  "hook": "The biggest rocket ever built just flew to space, and every piece of it came back.",
+  "beats": [
+    {
+      "on_screen": "Liftoff: Monday, Texas",
+      "narration": "Starship lifted off from Texas on Monday, on its sixteenth test flight.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135121847352004900@6+11#credit=SpaceX,cx=0.5,cy=0.41,ch=0.82"
+      }
+    },
+    {
+      "on_screen": "Booster caught in 6.5 minutes",
+      "narration": "Six and a half minutes later, the booster was back. One of its landing engines failed to light, but the tower's giant arms caught it anyway.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135123539711697034@12+13#credit=SpaceX,cx=0.54,cy=0.41,ch=0.82"
+      }
+    },
+    {
+      "on_screen": "24 satellites released",
+      "narration": "Meanwhile, the upper stage reached orbit and released 24 Starlink satellites.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135140756843069584@1+11#credit=SpaceX,cx=0.25,cy=0.5,ch=0.49"
+      }
+    },
+    {
+      "on_screen": "22 hours in orbit",
+      "narration": "It circled the Earth for almost a full day. Then, on Tuesday, it came home.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135140756843069584@14.8+5#credit=SpaceX,cx=0.5,cy=0.41,ch=0.82"
+      }
+    },
+    {
+      "on_screen": "Both halves, one flight",
+      "narration": "SpaceX calls it the first full recovery of an orbital rocket. Until now, a piece was always lost.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135462114399494413@15.5+14#credit=SpaceX,cx=0.54,cy=0.41,ch=0.82"
+      }
+    },
+    {
+      "on_screen": "Musk: both will fly again",
+      "narration": "Elon Musk says both halves are in good shape and will fly again. Reusing everything could make reaching space far cheaper.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135123539711697034@0+11#credit=SpaceX,cx=0.4,cy=0.41,ch=0.82"
+      }
+    },
+    {
+      "on_screen": "Next: Florida, then the Moon",
+      "narration": "Next come launches from Florida, and NASA wants Starship to land astronauts on the Moon, as soon as 2028. Would you ride one?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SpaceX/status/2135121847352004900@17+12#credit=SpaceX,cx=0.5,cy=0.41,ch=0.82"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "SpaceX live commentary",
+    "after_beat": 4,
+    "context": "TEXAS, DEC 22",
+    "video_query": "URL:https://x.com/SpaceX/status/2135462114399494413@3.0+12.6#credit=SpaceX,cx=0.55,cy=0.41,ch=0.82",
+    "lines": [
+      [
+        7.5,
+        10.1,
+        "There it is..."
+      ],
+      [
+        10.9,
+        12.2,
+        "the holy grail."
+      ]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "Spaceflight Now, SpaceX",
+  "source_url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+  "caption": "SpaceX catches both halves of Starship in one flight for the first time.",
+  "hashtags": [
+    "SpaceX",
+    "Starship",
+    "Space",
+    "NASA",
+    "Rocket",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
