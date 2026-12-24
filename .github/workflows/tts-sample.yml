@@ -4,6 +4,7 @@ on:
     inputs:
       voices: {description: "id:name,id:name (optional)", required: false, default: ""}
       models: {description: "comma separated ElevenLabs models", required: false, default: "eleven_multilingual_v2"}
+      promo: {description: "Optional: speak this promo script instead, e.g. promo/x.json", required: false, default: ""}
 permissions:
   contents: write
 jobs:
@@ -20,7 +21,9 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
           MODELS: ${{ inputs.models }}
           VOICES: ${{ inputs.voices }}
-        run: python tools/tts_sample.py /tmp/ts
+          PROMO: ${{ inputs.promo }}
+        run: |
+          if [ -n "$PROMO" ]; then python tools/tts_promo.py "$PROMO" /tmp/ts; else python tools/tts_sample.py /tmp/ts; fi
       - name: Push to the 'tts-sample' branch
         run: |
           cd /tmp/ts && git init -q -b tts-sample && git add -A

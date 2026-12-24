@@ -1,0 +1,32 @@
+{
+  "title": "Inspector hits Main Street",
+  "kicker": "GAME PROMO",
+  "tag": "PROMO · OUR OWN GAME",
+  "app_name": "MAHALLE ESNAFI",
+  "end_lines": ["FREE ON THE APP STORE", "iPhone · Ads and in-app purchases"],
+  "say_as": {"Mahalle": "Mahalleh", "Esnafı": "Esnafuh"},
+  "segments": [
+    {"text": "Breaking news: a surprise health inspection has hit Main Street, and one hot dog vendor has seconds to show a permit.",
+     "clip": "clips/01_health_inspector.mp4", "start": 0},
+    {"text": "It is all happening inside Mahalle Esnafı, our own new mobile game, out on the App Store since December 20.",
+     "clip": "clips/07_cart_to_mall.mp4", "start": 0, "label": "New game on the App Store"},
+    {"text": "You start with a single hot dog cart.",
+     "clip": "clips/02_hot_dog_cart.mp4", "start": 1, "label": "It starts with one hot dog cart"},
+    {"text": "Then come a coffee cart, a bodega, a barbershop,",
+     "clip": "clips/03_opening_shops.mp4", "start": 0.5, "label": "Ten businesses to open"},
+    {"text": "and eventually, an entire mall. That is ten businesses in all.",
+     "clip": "clips/07_cart_to_mall.mp4", "start": 4.5, "label": "Ten businesses to open"},
+    {"text": "Hire managers,",
+     "clip": "clips/04_hiring_managers.mp4", "start": 1, "label": "Managers run the shops"},
+    {"text": "and your shops keep earning while you are away.",
+     "clip": "clips/08_while_you_were_away.mp4", "start": 0, "label": "Earn while you are away"},
+    {"text": "Expect some unusual visitors, too. Whiskers the cat brings good luck.",
+     "clip": "clips/06_whiskers_the_cat.mp4", "start": 0.5, "label": "Whiskers brings luck"},
+    {"text": "And Coupon Carol? She would like to pay on Friday.",
+     "clip": "clips/05_coupon_carol.mp4", "start": 1, "label": "Carol will pay on Friday"},
+    {"text": "The game is free to download, with ads and in-app purchases, and it works offline.",
+     "image": "images/still_3_big_street.png", "label": "Free to download, plays offline"},
+    {"text": "So, would you let Carol pay on Friday? Search Mahalle Esnafı on the App Store.",
+     "end_card": "images/icon_1024.png"}
+  ]
+}
