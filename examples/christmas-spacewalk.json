@@ -1,0 +1,91 @@
+{
+  "format": "narrated",
+  "category": "SPACE",
+  "title": "The Christmas Eve Spacewalk That Got Stuck",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.foxnews.com/video/6410136151112@77.6+5.2#credit=NASA helmet cam · Dec 24 / Fox News,cx=0.55,cy=0.46,ch=0.65,z=2.0"
+  },
+  "hook": "Two astronauts spent Christmas Eve outside the space station, battling a pipe that would not let go.",
+  "beats": [
+    {
+      "on_screen": "One cooling loop left",
+      "narration": "On Monday, a pump failed on the International Space Station, leaving just one of its two cooling loops.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images-assets.nasa.gov/image/iss066e081311/iss066e081311~large.jpg#credit=NASA · file 2021,crop=0.15,0,0.88,1"
+      }
+    },
+    {
+      "on_screen": "NASA: The crew is safe",
+      "narration": "NASA says the crew is safe, but some equipment was switched off to prevent overheating.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images-assets.nasa.gov/image/iss075e0311075/iss075e0311075~large.jpg#credit=NASA · Dec 23,crop=0.24,0.1,0.95,1"
+      }
+    },
+    {
+      "on_screen": "Out of the airlock",
+      "narration": "So on Thursday, Anil Menon and Canada's Joshua Kutryk floated out to start replacing it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410136151112@0+15.8#credit=NASA helmet cam · Dec 24 / Fox News,cx=0.29,cy=0.46,ch=0.65,z=2.0"
+      }
+    },
+    {
+      "on_screen": "Wrench, then crowbar",
+      "narration": "But one ammonia line was stuck. They pulled the handle. They hit it with a wrench. They even tried a crowbar.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410136151112@66+17#credit=NASA helmet cam · Dec 24 / Fox News,cx=0.4,cy=0.46,ch=0.65,z=2.0"
+      }
+    },
+    {
+      "on_screen": "Round two on Saturday",
+      "narration": "It would not budge. So the broken pump stays until a second spacewalk on Saturday.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images-assets.nasa.gov/image/iss075e0263935/iss075e0263935~large.jpg#credit=Joshua Kutryk · NASA file,crop=0.12,0,0.85,1"
+      }
+    },
+    {
+      "on_screen": "Christmas Eve, 2013",
+      "narration": "And this has happened before. On Christmas Eve 2013, two astronauts were outside replacing the same kind of pump.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images-assets.nasa.gov/image/iss038e020281/iss038e020281~large.jpg#credit=NASA · Dec 24, 2013,crop=0.2,0,0.92,1"
+      }
+    },
+    {
+      "on_screen": "'Disrupting the holidays'",
+      "narration": "NASA chief Jared Isaacman joked that the system seems to enjoy disrupting the holidays.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images-assets.nasa.gov/image/ACD26-0007-001/ACD26-0007-001~large.jpg#credit=NASA · file Jan 2026,crop=0.5,0,0.95,0.92"
+      }
+    },
+    {
+      "on_screen": "Would you go?",
+      "narration": "Would you spend Christmas Eve out there?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images-assets.nasa.gov/image/iss075e0253155/iss075e0253155~large.jpg#credit=Anil Menon / NASA · Oct 29,crop=0.03,0,0.97,1"
+      }
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "CBS News, NASA, Spaceflight Now",
+  "source_url": "https://www.cbsnews.com/news/spacewalk-christmas-eve-space-station-repair/",
+  "caption": "Two astronauts spent Christmas Eve outside the space station, trying to replace a failed cooling pump.",
+  "hashtags": [
+    "NASA",
+    "ISS",
+    "Spacewalk",
+    "Space",
+    "Christmas",
+    "Astronaut",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
