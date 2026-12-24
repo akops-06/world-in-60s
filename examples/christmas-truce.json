@@ -1,0 +1,135 @@
+{
+  "format": "narrated",
+  "category": "UKRAINE · RUSSIA",
+  "title": "Ukraine's Christmas Truce Is Holding, For Now",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.nbcnews.com/nightly-news/video/ukraine-and-russia-begin-christmas-ceasefire-after-deadly-barrage-275814469933@11.5+6.3#credit=NBC News,cx=0.5,cy=0.41,ch=0.81,z=1.6"
+  },
+  "hook": "Ukraine and Russia have a Christmas truce. This was Kyiv, just hours before it began.",
+  "beats": [
+    {
+      "on_screen": "80+ missiles, 200+ drones",
+      "narration": "Zelenskyy says Russia fired more than 80 missiles and over 200 drones in under a day.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@69+7.8#credit=SES Ukraine / CBS News,cx=0.58,cy=0.36,ch=0.71,z=1.83"
+      }
+    },
+    {
+      "on_screen": "A mother and two daughters",
+      "narration": "In Zaporizhzhia, a mother and her daughters, 11 and 13, were killed when their apartment building was hit.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/ukraine-and-russia-begin-christmas-ceasefire-after-deadly-barrage-275814469933@28+5.9#credit=SES Ukraine / NBC News,cx=0.6,cy=0.41,ch=0.81,z=1.6"
+      }
+    },
+    {
+      "on_screen": "At least 20 killed",
+      "narration": "Ukrainian officials say at least 20 people died across the country.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@78+5.6#credit=CBS News,cx=0.5,cy=0.36,ch=0.71,z=1.83"
+      }
+    },
+    {
+      "on_screen": "48 hours of silence",
+      "narration": "Then, at eleven on Wednesday night, a 48-hour ceasefire began. By this morning, it appeared to be holding.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/ZelenskyyUa/status/2135828517015241108@132.4+9#credit=@ZelenskyyUa on X,cx=0.47,cy=0.38,ch=0.75,z=1.73"
+      }
+    },
+    {
+      "on_screen": "Both sides warn",
+      "narration": "Both armies promised to hold their fire, and both warned they would respond to any violation.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@57.3+5.6#credit=CBS News,cx=0.5,cy=0.36,ch=0.71,z=1.83"
+      }
+    },
+    {
+      "on_screen": "Trump: 'Step toward peace'",
+      "narration": "Donald Trump, who helped broker it, calls it an important step toward peace.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/now/video/eisenkot-calls-trump-the-best-friend-of-israel-at-mar-a-lago-meeting-275754565864@84+7#cx=0.75,credit=Dec 22 file / NBC News,cy=0.38,ch=0.7,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Three truces planned",
+      "narration": "Two more truces are planned, for New Year and Orthodox Christmas. Zelenskyy wants to extend them, but doubts Putin will agree.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/ZelenskyyUa/status/2135828517015241108@139.9+10.8#credit=@ZelenskyyUa on X,cx=0.47,cy=0.38,ch=0.75,z=1.73"
+      }
+    },
+    {
+      "on_screen": "Will it last?",
+      "narration": "Past holiday truces ended with both sides alleging violations. Do you think this one will last?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@51.2+5.7#credit=CBS News,cx=0.5,cy=0.36,ch=0.71,z=1.83"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Volodymyr Zelenskyy",
+    "after_beat": 3,
+    "context": "KYIV, DEC 23",
+    "video_query": "URL:https://x.com/ZelenskyyUa/status/2135828517015241108@4.5+7.3#credit=@ZelenskyyUa on X,cx=0.47,cy=0.38,ch=0.75,z=1.73",
+    "lines": [
+      [
+        0.1,
+        2.0,
+        "The Russians deliberately chose, right before Christmas"
+      ],
+      [
+        2.1,
+        5.1,
+        "and ahead of the ceasefire we had agreed on,"
+      ],
+      [
+        5.2,
+        7.2,
+        "to do this act of blatant evil."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Volodymyr Zelenskyy",
+      "after_beat": 5,
+      "context": "KYIV, DEC 23",
+      "video_query": "URL:https://x.com/ZelenskyyUa/status/2135828517015241108@150.7+11.7#credit=@ZelenskyyUa on X,cx=0.47,cy=0.38,ch=0.75,z=1.73",
+      "lines": [
+        [
+          0.1,
+          6.0,
+          "Ukraine is ready to do everything necessary for this silence."
+        ],
+        [
+          6.05,
+          11.5,
+          "We will respond in kind if there are any violations by Russia."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "BBC, Al Jazeera, Kyiv Post",
+  "source_url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes",
+  "caption": "A 48-hour Christmas truce between Russia and Ukraine appears to be holding, hours after a deadly barrage.",
+  "hashtags": [
+    "Ukraine",
+    "Russia",
+    "Ceasefire",
+    "Christmas",
+    "Kyiv",
+    "Zelenskyy",
+    "Trump",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
