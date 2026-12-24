@@ -1,7 +1,7 @@
 {
   "format": "narrated",
   "category": "UKRAINE · RUSSIA",
-  "title": "Ukraine's Christmas Truce Is Holding, For Now",
+  "title": "Ukraine's Christmas Truce Faces Its First Test",
   "title_visual": {
     "kind": "event",
     "query": "URL:https://www.nbcnews.com/nightly-news/video/ukraine-and-russia-begin-christmas-ceasefire-after-deadly-barrage-275814469933@11.5+6.3#credit=NBC News,cx=0.5,cy=0.41,ch=0.81,z=1.6"
@@ -13,7 +13,7 @@
       "narration": "Zelenskyy says Russia fired more than 80 missiles and over 200 drones in under a day.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@69+7.8#credit=SES Ukraine / CBS News,cx=0.58,cy=0.36,ch=0.71,z=1.83"
+        "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@70.2+6.6#credit=SES Ukraine / CBS News,cx=0.58,cy=0.36,ch=0.71,z=1.83"
       }
     },
     {
@@ -34,15 +34,15 @@
     },
     {
       "on_screen": "48 hours of silence",
-      "narration": "Then, at eleven on Wednesday night, a 48-hour ceasefire began. By this morning, it appeared to be holding.",
+      "narration": "Then, at eleven on Wednesday night, a 48-hour ceasefire began. The first night was reported largely quiet.",
       "visual": {
         "kind": "event",
         "query": "URL:https://x.com/ZelenskyyUa/status/2135828517015241108@132.4+9#credit=@ZelenskyyUa on X,cx=0.47,cy=0.38,ch=0.75,z=1.73"
       }
     },
     {
-      "on_screen": "Both sides warn",
-      "narration": "Both armies promised to hold their fire, and both warned they would respond to any violation.",
+      "on_screen": "Russia claims 346 violations",
+      "narration": "But today Moscow accused Ukraine of 346 violations, a claim we could not verify. Before the truce, Zelenskyy said this.",
       "visual": {
         "kind": "event",
         "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@57.3+5.6#credit=CBS News,cx=0.5,cy=0.36,ch=0.71,z=1.83"
@@ -58,7 +58,7 @@
     },
     {
       "on_screen": "Three truces planned",
-      "narration": "Two more truces are planned, for New Year and Orthodox Christmas. Zelenskyy wants to extend them, but doubts Putin will agree.",
+      "narration": "Two more truces are planned, for New Year and Orthodox Christmas. Zelenskyy wants to extend them.",
       "visual": {
         "kind": "event",
         "query": "URL:https://x.com/ZelenskyyUa/status/2135828517015241108@139.9+10.8#credit=@ZelenskyyUa on X,cx=0.47,cy=0.38,ch=0.75,z=1.73"
@@ -66,7 +66,7 @@
     },
     {
       "on_screen": "Will it last?",
-      "narration": "Past holiday truces ended with both sides alleging violations. Do you think this one will last?",
+      "narration": "Past holiday truces ended in mutual accusations. Do you think this one will last?",
       "visual": {
         "kind": "event",
         "query": "URL:https://www.cbsnews.com/video/ukraine-russia-christmas-ceasefire-takes-effect-despite-deadly-parting-shot-russia/@51.2+5.7#credit=CBS News,cx=0.5,cy=0.36,ch=0.71,z=1.83"
@@ -117,9 +117,9 @@
     }
   ],
   "outro": "Follow for more.",
-  "source_name": "BBC, Al Jazeera, Kyiv Post",
+  "source_name": "Reuters, BBC, Al Jazeera",
   "source_url": "https://www.aljazeera.com/news/2026/12/24/russia-ukraine-begin-christmas-ceasefire-after-a-day-of-deadly-strikes",
-  "caption": "A 48-hour Christmas truce between Russia and Ukraine appears to be holding, hours after a deadly barrage.",
+  "caption": "A 48-hour Christmas truce between Russia and Ukraine faces its first test, hours after a deadly barrage.",
   "hashtags": [
     "Ukraine",
     "Russia",
