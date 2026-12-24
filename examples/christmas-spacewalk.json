@@ -4,7 +4,7 @@
   "title": "The Christmas Eve Spacewalk That Got Stuck",
   "title_visual": {
     "kind": "event",
-    "query": "URL:https://www.foxnews.com/video/6410136151112@77.6+5.2#credit=NASA helmet cam · Dec 24 / Fox News,cx=0.55,cy=0.46,ch=0.65,z=2.0"
+    "query": "URL:https://images-assets.nasa.gov/image/iss075e0253663/iss075e0253663~large.jpg#credit=Joshua Kutryk · NASA file · Oct 29,crop=0.22,0.08,0.95,1"
   },
   "hook": "Two astronauts spent Christmas Eve outside the space station, battling a pipe that would not let go.",
   "beats": [
@@ -37,7 +37,7 @@
       "narration": "But one ammonia line was stuck. They pulled the handle. They hit it with a wrench. They even tried a crowbar.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://www.foxnews.com/video/6410136151112@66+17#credit=NASA helmet cam · Dec 24 / Fox News,cx=0.4,cy=0.46,ch=0.65,z=2.0"
+        "query": "URL:https://www.foxnews.com/video/6410136151112@73.8+9.2#credit=NASA helmet cam · Dec 24 / Fox News,cx=0.52,cy=0.46,ch=0.65,z=2.0"
       }
     },
     {
