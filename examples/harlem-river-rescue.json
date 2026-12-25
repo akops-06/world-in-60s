@@ -4,7 +4,7 @@
   "title": "Two Dads Jump In to Save a Girl",
   "title_visual": {
     "kind": "event",
-    "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@31.2+6.2#credit=NYPD,cx=0.42,cy=0.64,ch=0.72,z=1.8"
+    "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@25.9+5.1#credit=NYPD,cx=0.35,cy=0.5,ch=1,z=1.3"
   },
   "hook": "A six-year-old girl is struggling in New York's Harlem River. Two dads jump in after her.",
   "beats": [
@@ -13,7 +13,7 @@
       "narration": "It was late November in the Bronx, and police have now released the video. Neighbor Wilson Lopez saw her first. He says he's not a very good swimmer.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@36.9+9#credit=ABC7 New York,cx=0.58,cy=0.38,ch=0.76,z=1.71"
+        "query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@37.5+8.4#credit=ABC7 New York,cx=0.58,cy=0.38,ch=0.76,z=1.71"
       }
     },
     {
@@ -53,7 +53,7 @@
       "narration": "Would you have jumped in?",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@53.2+3#credit=NYPD,cx=0.55,cy=0.5,ch=1,z=1.3"
+        "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@55.9+2.1#credit=NYPD,cx=0.55,cy=0.5,ch=1,z=1.3"
       }
     }
   ],
