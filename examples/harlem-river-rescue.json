@@ -1,0 +1,176 @@
+{
+  "format": "narrated",
+  "category": "NEW YORK",
+  "title": "Two Dads Jump In to Save a Girl",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@31.2+6.2#credit=NYPD,cx=0.42,cy=0.64,ch=0.72,z=1.8"
+  },
+  "hook": "A six-year-old girl is struggling in New York's Harlem River. Two dads jump in after her.",
+  "beats": [
+    {
+      "on_screen": "The day after Thanksgiving",
+      "narration": "It was late November in the Bronx, and police have now released the video. Neighbor Wilson Lopez saw her first. He says he's not a very good swimmer.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@36.9+9#credit=ABC7 New York,cx=0.58,cy=0.38,ch=0.76,z=1.71"
+      }
+    },
+    {
+      "on_screen": "15 minutes in cold water",
+      "narration": "The two were in trouble for about fifteen minutes before police arrived. Park workers threw a jacket over the railing, so they could hold on.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@61.6+9.2#credit=ABC7 New York,cx=0.5,cy=0.38,ch=0.76,z=1.71"
+      }
+    },
+    {
+      "on_screen": "The detective goes in",
+      "narration": "Then Detective Victor Lizardi took off his gear, climbed the railing and jumped. His partner held out a pole.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@10.2+7.3#credit=NYPD,cx=0.58,cy=0.5,ch=1,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Everyone gets out",
+      "narration": "Lizardi locked his legs around metal beams underwater to fight the current, until firefighters pulled them out.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@44.3+7.6#credit=NYPD,cx=0.42,cy=0.5,ch=1,z=1.3"
+      }
+    },
+    {
+      "on_screen": "'Superdad'",
+      "narration": "The girl is okay. And Lizardi's own daughter has a new name for him: Superdad.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@139+5.6#credit=ABC7 New York,cx=0.64,cy=0.38,ch=0.76,z=1.71"
+      }
+    },
+    {
+      "on_screen": "Would you jump in?",
+      "narration": "Would you have jumped in?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NYPDnews/status/2134314293525156192@53.2+3#credit=NYPD,cx=0.55,cy=0.5,ch=1,z=1.3"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Wilson Lopez",
+    "after_beat": 1,
+    "context": "NEIGHBOR",
+    "video_query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@51.4+10#credit=ABC7 New York,cx=0.5,cy=0.38,ch=0.76,z=1.71",
+    "lines": [
+      [
+        0.1,
+        3.4,
+        "So when I look in the water, I see the girl, like, going down."
+      ],
+      [
+        3.9,
+        6.5,
+        "And I just took off my clothes and I jumped."
+      ],
+      [
+        7.6,
+        9.95,
+        "I'm gonna be honest with you, I didn't have a plan B."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Police bodycam",
+      "after_beat": 3,
+      "context": "NOV 27",
+      "video_query": "URL:https://x.com/NYPDnews/status/2134314293525156192@22.5+13#credit=NYPD,cx=0.35,cy=0.5,ch=1,z=1.3",
+      "lines": [
+        [
+          0.1,
+          3.1,
+          "Look at me. Look at me."
+        ],
+        [
+          3.2,
+          5.2,
+          "Hold on to that pole."
+        ],
+        [
+          6.5,
+          7.5,
+          "Hold on. Hold on."
+        ],
+        [
+          8.3,
+          9.8,
+          "You got her."
+        ],
+        [
+          9.85,
+          12.45,
+          "Hold on, right here, mommy. Right here, baby."
+        ]
+      ]
+    },
+    {
+      "speaker": "Det. Victor Lizardi",
+      "after_beat": 4,
+      "context": "NYPD",
+      "video_query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@82.8+4.6#credit=ABC7 New York,cx=0.537,cy=0.38,ch=0.76,z=1.71",
+      "lines": [
+        [
+          0.1,
+          2.2,
+          "I saw the child, and she looked very much"
+        ],
+        [
+          2.2,
+          4.2,
+          "like my daughter, my eight-year-old daughter."
+        ]
+      ]
+    },
+    {
+      "speaker": "Det. Victor Lizardi",
+      "after_beat": 4,
+      "context": "NYPD",
+      "video_query": "URL:https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/@99.3+5.2#credit=ABC7 New York,cx=0.57,cy=0.38,ch=0.76,z=1.71",
+      "lines": [
+        [
+          0.1,
+          1.3,
+          "Honestly, I went into dad mode."
+        ],
+        [
+          1.5,
+          3.35,
+          "That's what I did. I went into dad mode."
+        ],
+        [
+          3.8,
+          4.8,
+          "And I jumped in."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "ABC7 New York, Fox News",
+  "source_url": "https://abc7ny.com/post/nypd-detective-speaks-6-year-old-girls-harlem-river-rescue/20188085/",
+  "caption": "A neighbor and an NYPD detective, both dads, jump into the Harlem River to save a six-year-old girl.",
+  "hashtags": [
+    "NewYork",
+    "NYPD",
+    "Bronx",
+    "HarlemRiver",
+    "Rescue",
+    "Hero",
+    "GoodNews",
+    "Viral",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
