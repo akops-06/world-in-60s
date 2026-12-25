@@ -1,0 +1,133 @@
+{
+  "format": "narrated",
+  "category": "WORLD · CHRISTMAS",
+  "title": "Santa Calls, a Supermoon and Christmas 2026",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.cbsnews.com/video/watch-trump-talks-to-kids-about-santa-takes-questions-from-reporters-on-nvidia-ukraine-and-more/@593+10#credit=CBS News,cx=0.83,cy=0.385,ch=0.69,z=1.87"
+  },
+  "hook": "An eight-year-old has never heard of Melania Trump, and just told the president live on a Santa call.",
+  "beats": [
+    {
+      "on_screen": "The Santa hotline",
+      "narration": "Every Christmas Eve, children call NORAD to track Santa. This year, Donald and Melania Trump took some calls.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/watch-trump-talks-to-kids-about-santa-takes-questions-from-reporters-on-nvidia-ukraine-and-more/@95.5+11#credit=CBS News,cx=0.70,cy=0.385,ch=0.69,z=1.87"
+      }
+    },
+    {
+      "on_screen": "One call from California",
+      "narration": "One child from California asked for a giant dinosaur. Then the president had a question.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/watch-trump-talks-to-kids-about-santa-takes-questions-from-reporters-on-nvidia-ukraine-and-more/@574+8#credit=CBS News,cx=0.537,cy=0.385,ch=0.69,z=1.87"
+      }
+    },
+    {
+      "on_screen": "A packed St. Peter's",
+      "narration": "At the Vatican, Pope Leo led Christmas Eve Mass in a packed St. Peter's Basilica.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/video/shorts/pope-leo-leads-christmas-eve-mass-at-st-peter-s-275876421823@27.3+11.5#credit=Reuters / NBC News,cx=0.5,cy=0.487,ch=0.64,z=1"
+      }
+    },
+    {
+      "on_screen": "'We are no longer alone'",
+      "narration": "Christmas, he said, reminds us that we are no longer alone.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/video/shorts/pope-leo-leads-christmas-eve-mass-at-st-peter-s-275876421823@44.9+8#credit=Reuters / NBC News,cx=0.5,cy=0.487,ch=0.64,z=1"
+      }
+    },
+    {
+      "on_screen": "Crowds back in Bethlehem",
+      "narration": "In Bethlehem, thousands filled Manger Square. Celebrations were cancelled for the first two years of the Gaza war.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_inside-bethlehem-on-christmas-eve-with-nida-ibrahim-241226@27.4+11.4#credit=Al Jazeera,cx=0.5,cy=0.505,ch=0.54,z=1"
+      }
+    },
+    {
+      "on_screen": "140,000 visitors expected",
+      "narration": "Israel expects about 140,000 Christian tourists this month, up from 40,000 last December.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.aljazeera.com/video/newsfeed/2026/12/24/aje-onl-nf_inside-bethlehem-on-christmas-eve-with-nida-ibrahim-241226@40.2+6.2#credit=Al Jazeera,cx=0.5,cy=0.505,ch=0.54,z=1"
+      }
+    },
+    {
+      "on_screen": "Closest since 2018",
+      "narration": "And over Rio, a Christmas supermoon. The closest full moon since 2018.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://newswav.com/video/closest-supermoon-since-2018-rises-over-christ-the-redeemer-in-rio-V2612_6YQm6K@1+8.5#credit=Euronews,cx=0.48,cy=0.59,ch=0.82,z=1.583"
+      }
+    },
+    {
+      "on_screen": "Wild weather at Bondi",
+      "narration": "Wild weather hit Sydney's Bondi Beach on Christmas Day.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.abc.net.au/news/2026-12-25/wild-weather-batters-bondi-beach-on-christmas-day/107536726@10.9+2.7#credit=ABC News Australia,cx=0.5,cy=0.41,ch=0.815,z=1.59"
+      }
+    },
+    {
+      "on_screen": "How was yours?",
+      "narration": "Some people went swimming anyway. Where in the world are you spending Christmas?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.abc.net.au/news/2026-12-25/wild-weather-batters-bondi-beach-on-christmas-day/107536726@23.2+8#credit=ABC News Australia,cx=0.245,cy=0.41,ch=0.815,z=1.59"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "after_beat": 2,
+    "context": "MAR-A-LAGO, DEC 24",
+    "video_query": "URL:https://www.cbsnews.com/video/watch-trump-talks-to-kids-about-santa-takes-questions-from-reporters-on-nvidia-ukraine-and-more/@587.7+12.7#credit=CBS News,cx=0.537,cy=0.385,ch=0.69,z=1.87",
+    "lines": [
+      [
+        0.1,
+        2.3,
+        "Did you ever hear of Melania, First Lady?"
+      ],
+      [
+        4.25,
+        4.75,
+        "Child: No."
+      ],
+      [
+        4.8,
+        6.8,
+        "Oh no, that's terrible!"
+      ],
+      [
+        7.1,
+        9.2,
+        "No, that's very interesting."
+      ],
+      [
+        9.4,
+        12.6,
+        "I guess somebody could say that they're eight years old."
+      ]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "AP, Raw Story, Euronews",
+  "source_url": "https://www.rawstory.com/trump-melania-christmas/",
+  "caption": "A Santa call that stumped the president, a packed Vatican, Bethlehem's crowds and a Christmas supermoon.",
+  "hashtags": [
+    "Christmas",
+    "Trump",
+    "Melania",
+    "PopeLeo",
+    "Bethlehem",
+    "Supermoon",
+    "Bondi",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
