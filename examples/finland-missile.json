@@ -1,0 +1,116 @@
+{
+  "format": "narrated",
+  "category": "FINLAND · RUSSIA",
+  "title": "Finland Shoots Down a Suspected Russian Missile",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@25.9+8.7#credit=Finnish Air Force / NBC News,cx=0.55,cy=0.415,ch=0.83,z=1.555"
+  },
+  "hook": "A fighter jet shot this down over Finland. The president says it's highly likely a Russian cruise missile.",
+  "beats": [
+    {
+      "on_screen": "35 minutes in Finnish airspace",
+      "narration": "On Wednesday, the object crossed in from Russia. Two Finnish F-18s followed it, and about 35 minutes later, one of them shot it down.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.dvidshub.net/video/999175/493rd-fs-finnish-and-norwegian-aircraft-take-off-participation-cold-response-26@175.2+7.2#credit=File footage / DVIDS,cx=0.56,cy=0.5,ch=1,z=1.29"
+      }
+    },
+    {
+      "on_screen": "Nobody was hurt",
+      "narration": "It came down in a snowy forest in central Finland. Nobody was hurt.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@31.1+5.2#credit=Finnish Air Force / NBC News,cx=0.52,cy=0.415,ch=0.83,z=1.555"
+      }
+    },
+    {
+      "on_screen": "A first since World War II",
+      "narration": "The air force commander says it was heading toward an ammunition depot. It's believed to be the first time Finland has fired on a hostile target at home since World War Two.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.dvidshub.net/video/878111/finnish-fighter-jets-and-allied-aircraft-train-together-over-baltic-skies@73.9+10#credit=File footage / DVIDS,cx=0.48,cy=0.5,ch=1,z=1.29"
+      }
+    },
+    {
+      "on_screen": "The wreckage",
+      "narration": "Finland says it was probably a Kh-101, carrying explosives. But was it deliberate? Here's President Alexander Stubb.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://img.img-cdn.yle.fi/crop_extract,w_1200,h_675,x_0,y_142/crop_fill,w_1200,h_675/f_jpg/39-17579906b2e7d4487286/1798209257?a=.jpg#credit=Finnish Border Guard,crop=0.33,0,0.82,1"
+      }
+    },
+    {
+      "on_screen": "Another suspected violation",
+      "narration": "On Friday, the defence ministry reported another suspected violation, this time by a Russian military plane.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbc.ca/player/play/video/9.7474950@74.2+5#credit=File photo / CBC News,cx=0.66,cy=0.45,ch=0.9,z=1.435"
+      }
+    },
+    {
+      "on_screen": "The Kremlin isn't commenting",
+      "narration": "Finland summoned Russia's ambassador. The Kremlin says it won't comment until there's a proper investigation.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbc.ca/player/play/video/9.7474950@41.9+4.6#credit=Finnish Air Force / CBC News,cx=0.6,cy=0.45,ch=0.9,z=1.435"
+      }
+    },
+    {
+      "on_screen": "Kyiv: 1 killed, 13 injured",
+      "narration": "And in Kyiv, crowds had just celebrated Christmas under a truce. About an hour after it ended, Russian missiles hit the city again, killing one person and injuring 13.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@3+10.8#credit=Dec 25 / NBC News,cx=0.5,cy=0.415,ch=0.83,z=1.555"
+      }
+    },
+    {
+      "on_screen": "How should NATO respond?",
+      "narration": "Finland is a NATO member. How do you think the alliance should respond?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@26.2+4.6#credit=Finnish Air Force / NBC News,cx=0.55,cy=0.415,ch=0.83,z=1.555"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Alexander Stubb",
+    "after_beat": 4,
+    "context": "HELSINKI, DEC 25",
+    "video_query": "URL:https://www.cbc.ca/player/play/video/9.7474950@47.7+7.75#credit=CBC News,cx=0.52,cy=0.375,ch=0.75,z=1.72",
+    "lines": [
+      [
+        0.1,
+        3.5,
+        "We have no reason to believe that this was a deliberate,"
+      ],
+      [
+        3.7,
+        5.7,
+        "directed act against Finland,"
+      ],
+      [
+        5.75,
+        7.35,
+        "at least not so far."
+      ]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "AFP, Yle, Euronews",
+  "source_url": "https://yle.fi/a/74-20264001",
+  "caption": "Finland says the object its jets shot down was highly likely a Russian cruise missile carrying explosives.",
+  "hashtags": [
+    "Finland",
+    "Russia",
+    "NATO",
+    "Stubb",
+    "Ukraine",
+    "Kyiv",
+    "F18",
+    "BreakingNews",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
