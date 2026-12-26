@@ -4,7 +4,7 @@
   "title": "Finland Shoots Down a Suspected Russian Missile",
   "title_visual": {
     "kind": "event",
-    "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@25.9+8.7#credit=Finnish Air Force / NBC News,cx=0.55,cy=0.415,ch=0.83,z=1.555"
+    "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@31.1+5.3#credit=Finnish Air Force / NBC News,cx=0.52,cy=0.415,ch=0.83,z=1.555"
   },
   "hook": "A fighter jet shot this down over Finland. The president says it's highly likely a Russian cruise missile.",
   "beats": [
@@ -21,7 +21,7 @@
       "narration": "It came down in a snowy forest in central Finland. Nobody was hurt.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@31.1+5.2#credit=Finnish Air Force / NBC News,cx=0.52,cy=0.415,ch=0.83,z=1.555"
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/russia-launches-new-attack-on-ukraine-as-christmas-ceasefire-expires-275898437692@25.9+4.9#credit=Finnish Air Force / NBC News,cx=0.55,cy=0.415,ch=0.83,z=1.555"
       }
     },
     {
