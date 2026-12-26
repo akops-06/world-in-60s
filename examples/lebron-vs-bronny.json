@@ -1,0 +1,159 @@
+{
+  "format": "narrated",
+  "category": "NBA · CHRISTMAS",
+  "title": "LeBron vs Bronny: Son Stops Dad",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/NBA/status/2136627635971039519@98.7+4.9#credit=ESPN / NBA,cx=0.52,cy=0.5,ch=1,z=1.29"
+  },
+  "hook": "LeBron James, guarded by his own son. The NBA had never seen this before.",
+  "beats": [
+    {
+      "on_screen": "Before the game",
+      "narration": "This was Christmas Day in Los Angeles, before tip-off.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NBA/status/2136584549010432048@0+4#credit=NBA,cx=0.5,cy=0.46,ch=0.918"
+      }
+    },
+    {
+      "on_screen": "Dad: Philadelphia 76ers",
+      "narration": "LeBron now plays for the Philadelphia 76ers.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NBA/status/2136627635971039519@4.4+3#credit=ESPN / NBA,cx=0.245,cy=0.5,ch=1,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Son: Los Angeles Lakers",
+      "narration": "His son Bronny is still with the Lakers, LeBron's old team.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NBA/status/2136627635971039519@7.6+4#credit=ESPN / NBA,cx=0.757,cy=0.5,ch=1,z=1.3"
+      }
+    },
+    {
+      "on_screen": "One matchup left to see",
+      "narration": "Late in the game, Philadelphia was way ahead and LeBron was on the bench. But Bronny had just come on.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NBA/status/2136627635971039519@12+5.7#credit=ESPN / NBA,cx=0.245,cy=0.5,ch=1,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Father vs son",
+      "narration": "So they went one on one. LeBron backs him down, turns, shoots, and misses.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SportsCenter/status/2136622342075822537@2.5+7.4#credit=ESPN,cx=0.5,cy=0.45,ch=0.646"
+      }
+    },
+    {
+      "on_screen": "Teammates in 2024",
+      "narration": "Two years ago, they were the league's first father and son to play as teammates.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SportsCenter/status/2136622342075822537@9.9+4#credit=ESPN,cx=0.5,cy=0.52,ch=0.646"
+      }
+    },
+    {
+      "on_screen": "76ers 126, Lakers 104",
+      "narration": "Bronny finished with seven points, his best this season. Philadelphia won, 126 to 104.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/SportsCenter/status/2136622342075822537@13+5.4#credit=ESPN,cx=0.5,cy=0.55,ch=0.646"
+      }
+    },
+    {
+      "on_screen": "'1-0, Bronny'",
+      "narration": "But LeBron knew who won that one shot. One-nothing, Bronny, he said.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NBA/status/2136627960614719530@0+5#credit=NBA,cx=0.5,cy=0.4,ch=0.646"
+      }
+    },
+    {
+      "on_screen": "Would you go easy?",
+      "narration": "If you had to play against your own kid, would you go easy?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/NBA/status/2136627635971039519@0+3.6#credit=ESPN / NBA,cx=0.54,cy=0.5,ch=1,z=1.3"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Nick Nurse",
+    "after_beat": 4,
+    "context": "76ers coach",
+    "video_query": "URL:https://x.com/NBCSPhilly/status/2136640933655453719@13.4+8.4#credit=NBC Sports Philadelphia,cx=0.52,cy=0.42,ch=0.52,z=1.24",
+    "lines": [
+      [
+        0.1,
+        1.5,
+        "I said, \"You need to go back in.\""
+      ],
+      [
+        1.52,
+        2.8,
+        "He goes, \"I know I'm going back in.\""
+      ],
+      [
+        2.95,
+        6.9,
+        "And I said, \"Well, you need to go guard that guy out there.\""
+      ],
+      [
+        7.0,
+        7.95,
+        "And he said, \"Yeah.\""
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "LeBron James",
+      "after_beat": 8,
+      "context": "Dec 25",
+      "video_query": "URL:https://x.com/NBA/status/2136630327703704010@29.7+6.2#credit=ESPN / NBA,cx=0.48,cy=0.35,ch=0.7,z=1.853",
+      "lines": [
+        [
+          0.1,
+          1.25,
+          "The game is the game,"
+        ],
+        [
+          1.28,
+          4.0,
+          "but our family is more important than anything we could do out on this floor."
+        ],
+        [
+          4.08,
+          5.2,
+          "So we're ultra proud of him,"
+        ],
+        [
+          5.22,
+          5.85,
+          "and it was great."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, ESPN",
+  "source_url": "https://www.nba.com/news/lebron-bronny-father-son-history",
+  "caption": "LeBron and Bronny James became the first father and son to play against each other in an NBA game.",
+  "hashtags": [
+    "LeBron",
+    "Bronny",
+    "LeBronJames",
+    "NBA",
+    "Lakers",
+    "Sixers",
+    "Basketball",
+    "NBAChristmas",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
