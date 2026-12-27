@@ -1,0 +1,179 @@
+{
+  "format": "narrated",
+  "category": "UK · SIGNAL FOR HELP",
+  "title": "One Hand Signal Saved Her Life",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/CollinRugg/status/2136167341671293264@5.2+8#credit=Thames Valley Police,cx=0.52,cy=0.52,ch=0.765,z=1.5"
+  },
+  "hook": "This pregnant woman is silently asking for help. The man beside her hasn't noticed.",
+  "beats": [
+    {
+      "on_screen": "19 signals, one shop",
+      "narration": "It was July, in an electronics shop in Slough, England. She kept one hand behind her back, and made the same signal nineteen times.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CollinRugg/status/2136167341671293264@29.5+13#credit=Thames Valley Police,cx=0.6,cy=0.5,ch=0.883,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Someone noticed",
+      "narration": "Another shopper was standing right behind her. She had seen the bruises, and then the hand.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CollinRugg/status/2136167341671293264@15.5+9#credit=Thames Valley Police,cx=0.44,cy=0.5,ch=0.883,z=1.3"
+      }
+    },
+    {
+      "on_screen": "The Signal for Help",
+      "narration": "She looked it up online. It's called the Signal for Help.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CollinRugg/status/2136167341671293264@26+7#credit=Thames Valley Police,cx=0.42,cy=0.5,ch=0.883,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Palm out, thumb in, fingers down",
+      "narration": "Palm out, tuck in your thumb, then fold your fingers over it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@392.85+4.5#credit=Thames Valley Police,cx=0.555,cy=0.77,ch=0.42,z=3.08"
+      }
+    },
+    {
+      "on_screen": "Reported the next morning",
+      "narration": "The shopper told staff, and the next morning she reported it to police.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CollinRugg/status/2136167341671293264@21+6#credit=Thames Valley Police,cx=0.42,cy=0.5,ch=0.883,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Arrested six days later",
+      "narration": "Six days later, officers found the woman with even worse injuries, and arrested her partner.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@269.1+6.6#credit=Thames Valley Police,cx=0.17,cy=0.43,ch=0.8,z=1.62"
+      }
+    },
+    {
+      "on_screen": "What the court heard",
+      "narration": "A court heard he beat her, burned her legs, and controlled what she ate.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@57.3+8#credit=Thames Valley Police,cx=0.39,cy=0.43,ch=0.8,z=1.62"
+      }
+    },
+    {
+      "on_screen": "Jailed for 11 years",
+      "narration": "On Wednesday, Kristiyan Georgiev, who's twenty-one, was jailed for eleven years.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@273.6+6.8#credit=Thames Valley Police,cx=0.15,cy=0.4,ch=0.62,z=2.09"
+      }
+    },
+    {
+      "on_screen": "Would you have noticed?",
+      "narration": "Would you have noticed the signal?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CollinRugg/status/2136167341671293264@36+7#credit=Thames Valley Police,cx=0.6,cy=0.5,ch=0.883,z=1.3"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "The victim",
+    "after_beat": 1,
+    "context": "Identity protected",
+    "video_query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@84.8+4.25#credit=Thames Valley Police,cx=0.39,cy=0.43,ch=0.8,z=1.62",
+    "lines": [
+      [
+        0.05,
+        2.0,
+        "The only way that I thought I could get out"
+      ],
+      [
+        2.0,
+        4.2,
+        "is just by trying to get people's attention."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "The shopper",
+      "after_beat": 2,
+      "context": "Identity protected",
+      "video_query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@128.7+9.2#credit=Thames Valley Police,cx=0.41,cy=0.43,ch=0.8,z=1.62",
+      "lines": [
+        [
+          0.1,
+          1.65,
+          "She kept looking back at me,"
+        ],
+        [
+          1.7,
+          5.2,
+          "so I kind of mouthed, 'Are you okay?' to her."
+        ],
+        [
+          5.4,
+          9.1,
+          "And she kind of shook her head."
+        ]
+      ]
+    },
+    {
+      "speaker": "The victim",
+      "after_beat": 8,
+      "context": "Identity protected",
+      "video_query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@365.0+4.0#credit=Thames Valley Police,cx=0.39,cy=0.43,ch=0.8,z=1.62",
+      "lines": [
+        [
+          0.0,
+          2.55,
+          "I'm just happy now, because after all this"
+        ],
+        [
+          2.6,
+          3.95,
+          "I'm back with my family."
+        ]
+      ]
+    },
+    {
+      "speaker": "Her message",
+      "after_beat": 8,
+      "context": "Identity protected",
+      "video_query": "URL:https://x.com/I_amMukhtar/status/2135826226690548160@385.8+4.35#credit=Thames Valley Police,cx=0.39,cy=0.43,ch=0.8,z=1.62",
+      "lines": [
+        [
+          0.1,
+          3.2,
+          "Even if you're wrong, at least you're being careful,"
+        ],
+        [
+          3.25,
+          4.3,
+          "and you could save someone's life."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "CPS, Thames Valley Police",
+  "source_url": "https://www.cps.gov.uk/thames-and-chiltern/news/man-jailed-after-hand-signal-domestic-abuse-victim-leads-his-arrest",
+  "caption": "A pregnant woman made the Signal for Help 19 times in a shop. One stranger noticed.",
+  "hashtags": [
+    "SignalForHelp",
+    "DomesticAbuseAwareness",
+    "Slough",
+    "UK",
+    "ThamesValleyPolice",
+    "Awareness",
+    "Viral",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
