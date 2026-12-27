@@ -1,0 +1,167 @@
+{
+  "format": "narrated",
+  "category": "FRANCE · AVALANCHE",
+  "title": "Judo Star Digs Out a Buried Skier",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@8+5.7#credit=Shain Boulemtafes / France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+  },
+  "hook": "There's a man buried under this snow, and a judo star is digging him out.",
+  "beats": [
+    {
+      "on_screen": "Christmas Eve, French Alps",
+      "narration": "It's Christmas Eve, high in the French Alps. Dayyan Boulemtafes and his brother Shain are skiing off-piste.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@25.1+5.7#credit=France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "Swept away",
+      "narration": "Suddenly, an avalanche sweeps two other skiers down this slope.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@32.1+4.2#credit=France TV,cx=0.478,cy=0.492,ch=0.44,z=2.9"
+      }
+    },
+    {
+      "on_screen": "One hurt, one buried",
+      "narration": "One has a broken leg. The other is buried, somewhere under the snow.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@20.1+4.3#credit=Shain Boulemtafes / France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "Shovels and a beacon",
+      "narration": "But the brothers have shovels, and an avalanche beacon. It picks up signals from under the snow.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@37+6.8#credit=France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "Two metres down",
+      "narration": "The beacon reads two metres, right beneath their feet.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@0.1+3.7#credit=Shain Boulemtafes / France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "Ski instructors join in",
+      "narration": "Within minutes, ski instructors arrive and help them dig.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@70.1+3.7#credit=Shain Boulemtafes / France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "The helicopter arrives",
+      "narration": "By the time the rescue helicopter comes in, the man's face is already clear, and he's breathing.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@14.1+5.6#credit=Shain Boulemtafes / France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "World bronze medalist",
+      "narration": "Both brothers are judo champions. This year, Dayyan won bronze at the World Championships.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@86.1+3.7#credit=France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "Another pair of brothers",
+      "narration": "And the two men they saved? They're brothers too.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@90.1+2.7#credit=France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    },
+    {
+      "on_screen": "Both out of danger",
+      "narration": "Both of them are out of danger.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@107.1+2.7#credit=France TV,cx=0.55,cy=0.38,ch=0.76,z=1.69"
+      }
+    },
+    {
+      "on_screen": "Would you know what to do?",
+      "narration": "Would you have known what to do?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@6.1+2.6#credit=Shain Boulemtafes / France TV,cx=0.5,cy=0.42,ch=0.84,z=1.53"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Shain Boulemtafes",
+    "after_beat": 4,
+    "context": "Age 17",
+    "video_query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@43.95+4.05#credit=France TV,cx=0.745,cy=0.475,ch=0.66,z=1.955",
+    "lines": [
+      [
+        0,
+        4.0,
+        "We decided to look first for the one who was buried."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Dayyan Boulemtafes",
+      "after_beat": 5,
+      "context": "Age 21",
+      "video_query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@57.6+6.7#credit=France TV,cx=0.31,cy=0.42,ch=0.84,z=1.53",
+      "lines": [
+        [
+          0,
+          2.1,
+          "And we found his head straight away."
+        ],
+        [
+          2.2,
+          6.5,
+          "When we dug, we were able to clear his airways."
+        ]
+      ]
+    },
+    {
+      "speaker": "Capt. Jean-Vianney du Parc",
+      "after_beat": 8,
+      "context": "Mountain rescue",
+      "video_query": "URL:https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/avalanches/en-savoie-un-incroyable-sauvetage-par-deux-jeunes-skieurs-apres-une-avalanche_8344628.html@97.25+4.45#credit=France TV,cx=0.1605,cy=0.4,ch=0.4,z=3.2",
+      "lines": [
+        [
+          0,
+          2.45,
+          "To get someone out alive from under two metres of snow..."
+        ],
+        [
+          2.5,
+          4.3,
+          "that's really very good work."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "IJF, France TV, Euronews",
+  "source_url": "https://ijf.org/news/dayyan-and-shain-boulemtafes-heroes-on-and-off-the-tatami",
+  "caption": "A French judo star and his 17-year-old brother dug a skier out from under two metres of snow.",
+  "hashtags": [
+    "Avalanche",
+    "FrenchAlps",
+    "Judo",
+    "Rescue",
+    "Skiing",
+    "DayyanBoulemtafes",
+    "France",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
