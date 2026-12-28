@@ -18,6 +18,13 @@ for n, spec in enumerate(sys.argv[2:]):
     title, _, rng = spec.rpartition("@") if spec.startswith("URL:") else spec.partition("@")
     m = re.match(r"([\d.]+)\+([\d.]+)/([\d.]+)", rng or "0+300/5")
     start, length, step = map(float, m.groups())
+    if re.search(r"\.(jpe?g|png|webp)$", title, re.I) and title.startswith("URL:"):   # a web photo, saved as is
+        import requests
+        r = requests.get(title[4:], headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+        print("photo", n, r.status_code, title)
+        if r.ok:
+            (out / f"{n}-photo{Path(title).suffix}").write_bytes(r.content)
+        continue
     if title.startswith("URL:"):
         raw = out / f"_web{n}.mp4"
         subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
