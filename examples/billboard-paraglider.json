@@ -1,0 +1,125 @@
+{
+  "format": "narrated",
+  "category": "INDONESIA · VIRAL",
+  "title": "The Paraglider Who Wasn't There",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/geulisne/status/2136482676987355553@6.6+5.4#credit=@geulisne on X,cx=0.5,cy=0.42,ch=0.646,z=1"
+  },
+  "hook": "This looks like a paraglider, stuck on a billboard. But look closer.",
+  "beats": [
+    {
+      "on_screen": "Christmas Day, Indonesia",
+      "narration": "It's Christmas Day in Bogor, south of Jakarta.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/geulisne/status/2136482676987355553@0+5.6#credit=@geulisne on X,cx=0.5,cy=0.677,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Tangled in the ropes",
+      "narration": "High above a busy road, someone in a helmet and harness is hanging from a tangled parachute.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://bogor.harianexpress.com/wp-content/uploads/2026/12/boneka-mirip-pilot-paralayang-nyangkut-di-billboard-di-bogor-diturunkan-dok-istimewa-1798196514253_43-w1200-q82.webp#credit=via detikcom,crop=0,0,0.66,1"
+      }
+    },
+    {
+      "on_screen": "An emergency call",
+      "narration": "A resident calls the fire service, and even sends a live location. Crews arrive in about ten minutes.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.instagram.com/reel/DhaGek5jRtx/@6+4.6#credit=ilmanmeilani_ on Instagram,cx=0.5,cy=0.51,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Traffic grinds to a halt",
+      "narration": "Down below, drivers stop to stare, and the road jams up.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.instagram.com/reel/DhaGek5jRtx/@17.2+3.3#credit=aheksa on Threads,cx=0.5,cy=0.51,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Up the ladder",
+      "narration": "So a firefighter climbs up to reach the stranded pilot.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:low,w_640/v1634025439/01map3sv16bnd0z4pxkq23zvz5.jpg#credit=Bogor City Fire Service,crop=0.18,0,0.8,1"
+      }
+    },
+    {
+      "on_screen": "There was no pilot",
+      "narration": "Except, there is no pilot. It's a life-size doll.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://20.detik.com/embed/261225031@27.1+3.2#credit=detikcom,cx=0.62,cy=0.4,ch=0.44,z=1.48"
+      }
+    },
+    {
+      "on_screen": "It was an advert",
+      "narration": "It was part of a cigarette advert, put up the night before.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/geulisne/status/2136482676987355553@7+5#credit=@geulisne on X,cx=0.6,cy=0.55,ch=0.36,z=1.8"
+      }
+    },
+    {
+      "on_screen": "\"Creative, but alarming\"",
+      "narration": "The local fire chief called it creative, but alarming.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://20.detik.com/embed/261225031@16+4#credit=detikcom,cx=0.45,cy=0.405,ch=0.435,z=1.5"
+      }
+    },
+    {
+      "on_screen": "Taken down",
+      "narration": "So it came down, and about an hour later, traffic was moving again.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.instagram.com/reel/DhaGek5jRtx/@11.5+3.6#credit=aheksa on Threads,cx=0.5,cy=0.51,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Off to the police station",
+      "narration": "Next stop, the police station.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://20.detik.com/embed/261225031@29+2.4#credit=detikcom,cx=0.5,cy=0.4,ch=0.44,z=1.48"
+      }
+    },
+    {
+      "on_screen": "And the caller?",
+      "narration": "And whoever raised the alarm? When firefighters called back, the phone was off.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/geulisne/status/2136482676987355553@2+4.2#credit=@geulisne on X,cx=0.5,cy=0.677,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Would you have fallen for it?",
+      "narration": "Would you have fallen for it?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/geulisne/status/2136482676987355553@8.6+3.5#credit=@geulisne on X,cx=0.5,cy=0.42,ch=0.646,z=1"
+      }
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "detikcom, Kumparan",
+  "source_url": "https://news.detik.com/berita/d-8813768/boneka-mirip-orang-nyangkut-di-billboard-bogor-diturunkan-polisi-meresahkan",
+  "caption": "Firefighters in Indonesia rushed to rescue a paraglider stuck on a billboard. It was a doll.",
+  "hashtags": [
+    "Indonesia",
+    "Bogor",
+    "Paraglider",
+    "Billboard",
+    "Firefighters",
+    "Viral",
+    "Advertising",
+    "WTF",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
