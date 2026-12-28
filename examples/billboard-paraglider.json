@@ -4,7 +4,7 @@
   "title": "The Paraglider Who Wasn't There",
   "title_visual": {
     "kind": "event",
-    "query": "URL:https://x.com/geulisne/status/2136482676987355553@6.6+5.4#credit=@geulisne on X,cx=0.5,cy=0.42,ch=0.646,z=1"
+    "query": "URL:https://x.com/geulisne/status/2136482676987355553@6.6+5.4#credit=@geulisne on X,cx=0.5,cy=0.56,ch=0.646,z=1"
   },
   "hook": "This looks like a paraglider, stuck on a billboard. But look closer.",
   "beats": [
@@ -53,7 +53,7 @@
       "narration": "Except, there is no pilot. It's a life-size doll.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://20.detik.com/embed/261225031@27.1+3.2#credit=detikcom,cx=0.62,cy=0.4,ch=0.44,z=1.48"
+        "query": "URL:https://20.detik.com/embed/261225031@27.1+2.2#credit=detikcom,cx=0.7,cy=0.4,ch=0.44,z=1.48"
       }
     },
     {
@@ -85,7 +85,7 @@
       "narration": "Next stop, the police station.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://20.detik.com/embed/261225031@29+2.4#credit=detikcom,cx=0.5,cy=0.4,ch=0.44,z=1.48"
+        "query": "URL:https://20.detik.com/embed/261225031@28+2.2#credit=detikcom,cx=0.7,cy=0.4,ch=0.44,z=1.48"
       }
     },
     {
@@ -101,7 +101,7 @@
       "narration": "Would you have fallen for it?",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/geulisne/status/2136482676987355553@8.6+3.5#credit=@geulisne on X,cx=0.5,cy=0.42,ch=0.646,z=1"
+        "query": "URL:https://x.com/geulisne/status/2136482676987355553@8.6+3.5#credit=@geulisne on X,cx=0.5,cy=0.5,ch=0.646,z=1"
       }
     }
   ],
