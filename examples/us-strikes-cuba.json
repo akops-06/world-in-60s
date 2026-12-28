@@ -1,0 +1,139 @@
+{
+  "format": "narrated",
+  "category": "CUBA · UNITED STATES",
+  "title": "The US Has Bombed Cuba",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/AustralRadar/status/2137451315231965461@9+4.5#credit=Yosmany Mayeta Labrada,cx=0.5,cy=0.52,ch=0.639,z=1"
+  },
+  "hook": "This is Havana, the night the United States bombed Cuba.",
+  "beats": [
+    {
+      "on_screen": "Explosions before dawn",
+      "narration": "In the early hours of Monday, explosions rang out across the city. An AFP reporter counted six.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/JayTC53/status/2137451574465302728@0+5.8#credit=@JayTC53 on X,cx=0.5,cy=0.5,ch=0.895,z=1"
+      }
+    },
+    {
+      "on_screen": "F-35s hit Havana's port",
+      "narration": "President Trump says American forces destroyed a military facility and a naval shipyard in Havana's port. The Pentagon says F-35 jets carried out the strike.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.dvidshub.net/video/1006234/f-35-b-lightning-ii-take-off-puerto-rico@5.6+6.3#credit=File footage / DVIDS,cx=0.48,cy=0.5,ch=0.642,z=2"
+      }
+    },
+    {
+      "on_screen": "The alleged target: drones",
+      "narration": "Washington says the target was an attack drone program. Trump shared these photos as evidence, but they haven't been independently verified.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://defence-blog.com/wp-content/uploads/2026/12/DB_image_030-1.jpg#credit=Shared by President Trump,crop=0,0,0.468,1"
+      }
+    },
+    {
+      "on_screen": "Four warehouses hit",
+      "narration": "US officials told CBS News that four warehouses were hit, and no more strikes are planned.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://defence-blog.com/wp-content/uploads/2026/12/DB_image_032-1.jpg#credit=US government,crop=0.26,0.055,0.86,0.96"
+      }
+    },
+    {
+      "on_screen": "Tension had been building",
+      "narration": "On Christmas Eve, a US warship was filmed off Cuba's coast. And that same day, Trump said this.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://globalnews.ca/video/12207955/is-the-trump-administration-preparing-for-military-action-in-cuba/@16.2+3.6#credit=Scott Sanfilippo / Global News,cx=0.5,cy=0.45,ch=0.63,z=2.03"
+      }
+    },
+    {
+      "on_screen": "\"We do not want war\"",
+      "narration": "On Sunday, Cuba's president, Miguel Diaz-Canel, wrote: we do not want war, but we do not fear it. Hours later, the bombs fell.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://globalnews.ca/video/12207955/is-the-trump-administration-preparing-for-military-action-in-cuba/@89.2+6.6#credit=File footage Dec 19 / Global News,cx=0.42,cy=0.38,ch=0.76,z=1.69"
+      }
+    },
+    {
+      "on_screen": "\"Homeland or death\"",
+      "narration": "After the strike, a Cuban deputy foreign minister posted an old revolutionary slogan: homeland or death, we will win.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/sentdefender/status/2137459170492506595@5+7#credit=@sentdefender on X,cx=0.385,cy=0.74,ch=0.49,z=1.3"
+      }
+    },
+    {
+      "on_screen": "Casualties: not known yet",
+      "narration": "It's not known yet if anyone was hurt. Trump says Havana wants to talk, and he isn't looking to strike again. But if Cuba hits back, he warns of a far more powerful attack.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Osinttechnical/status/2137456178875736382@0+6#credit=@Osinttechnical on X,cx=0.42,cy=0.5,ch=0.768,z=1.6"
+      }
+    },
+    {
+      "on_screen": "What happens next?",
+      "narration": "What do you think happens next?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/AustralRadar/status/2137451315231965461@0+4.5#credit=Yosmany Mayeta Labrada,cx=0.5,cy=0.52,ch=0.639,z=1"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Havana resident",
+    "after_beat": 1,
+    "context": "",
+    "video_query": "URL:https://x.com/JayTC53/status/2137451574465302728@14.2+5.2#credit=@JayTC53 on X,cx=0.5,cy=0.5,ch=0.895,z=1",
+    "lines": [
+      [
+        0.1,
+        1.9,
+        "Those aren't just loud noises."
+      ],
+      [
+        1.95,
+        3.3,
+        "Those are bombs, right?"
+      ],
+      [
+        4.3,
+        5.15,
+        "Bombing, right?"
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Donald Trump",
+      "after_beat": 5,
+      "context": "Dec 24",
+      "video_query": "URL:https://www.nbcnews.com/nightly-news/video/lawmakers-warn-trump-against-military-action-in-cuba-as-u-s-flexes-muscle-275929157711@25.95+3.3#credit=NBC News,cx=0.55,cy=0.415,ch=0.83,z=1.547",
+      "lines": [
+        [
+          0.1,
+          3.2,
+          "We'll be seeing what happens with Cuba over the next period of time."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, AFP, CBS News",
+  "source_url": "https://www.cbsnews.com/news/cuba-us-military-strikes/",
+  "caption": "The United States has bombed targets in Havana's port.",
+  "hashtags": [
+    "Cuba",
+    "Havana",
+    "Trump",
+    "USA",
+    "F35",
+    "DiazCanel",
+    "Rubio",
+    "BreakingNews",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
