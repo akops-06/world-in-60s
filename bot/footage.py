@@ -219,7 +219,16 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
     start_s = float(start) if start else 0.0
     if length:
         secs = float(length)
-    raw = work / f"web_{abs(hash(url)) % 10**8}.mp4"
+    raw = work / f"web_{abs(hash(url + o.get('still', ''))) % 10**8}.mp4"
+    if o.get("still"):   # '#still=https://..jpg': an audio recording (e.g. a 911 call) over a photo of the story
+        snd, img = raw.with_suffix(".audio"), raw.with_suffix(".still")
+        if not (_download(url, snd) and _download(o["still"], img)):
+            return None
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", str(img),
+                        "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", str(snd), "-map", "0:v", "-map", "1:a",
+                        "-vf", "scale=1920:-2:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset",
+                        "veryfast", "-crf", "17", "-c:a", "aac", "-shortest", str(raw)])
+        start_s = 0.0
     for attempt in range(4):
         if raw.exists():
             break

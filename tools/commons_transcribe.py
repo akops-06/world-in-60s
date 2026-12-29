@@ -12,7 +12,10 @@ from bot.images import UA, commons_search  # noqa: E402
 title, keys = sys.argv[1], [k.lower() for k in sys.argv[2:]]
 lang = next((k[5:] for k in keys if k.startswith("lang=")), None)   # e.g. 'lang=tr'
 keys = [k for k in keys if not k.startswith("lang=")]
-if title.startswith("URL:"):   # a public post (yt-dlp); transcribed in its own language
+if title.startswith("URL:") and title.endswith((".mp3", ".m4a")):   # an audio file, e.g. a released 911 call
+    subprocess.run(["curl", "-fsSL", "-A", UA["User-Agent"], "-o", "/tmp/web.audio", title[4:]], check=True)
+    ua, src = [], "/tmp/web.audio"
+elif title.startswith("URL:"):   # a public post (yt-dlp); transcribed in its own language
     subprocess.run(["yt-dlp", "-q", "-f", "b/bv*+ba", "--merge-output-format", "mp4", "-o", "/tmp/web.mp4",
                     title[4:]], check=True)
     ua, src = [], "/tmp/web.mp4"

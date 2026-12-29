@@ -19,6 +19,17 @@ for n, spec in enumerate(sys.argv[2:]):
     m = re.match(r"([\d.]+)\+([\d.]+)/([\d.]+)", rng or "0+300/5")
     start, length, step = map(float, m.groups())
     if title.startswith("URL:"):
+        if re.search(r"\.(jpe?g|png|webp)$", title, re.I):   # a photo: save a small copy to look at
+            import io
+            import requests
+            r = requests.get(title[4:], headers=UA, timeout=60)
+            if not r.ok:
+                print("photo failed", r.status_code, title); continue
+            im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            size = im.size
+            im.thumbnail((1000, 1000))
+            im.save(out / f"{n}-photo-{size[0]}x{size[1]}.jpg", quality=80)
+            print("photo", n, title, size); continue
         raw = out / f"_web{n}.mp4"
         subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
                         "--merge-output-format", "mp4", "-o", str(raw), title[4:]])
