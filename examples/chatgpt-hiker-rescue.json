@@ -1,0 +1,175 @@
+{
+  "format": "narrated",
+  "category": "AI · CALIFORNIA",
+  "title": "He Asked ChatGPT for a Shortcut",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.foxnews.com/video/6410254059112@9.4+5#credit=Mono County Sheriff Search and Rescue,cx=0.5,cy=0.68,ch=0.617,z=2.1"
+  },
+  "hook": "He asked ChatGPT for a hiking shortcut. He ended up hanging from a helicopter.",
+  "beats": [
+    {
+      "on_screen": "A route 'locals' use",
+      "narration": "In July, Scott DeCordova climbed Carson Peak in California. He says ChatGPT suggested the shortcut, calling it a local route.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/5a667f90aeb62571ea271d9e/806f9336-80be-4dad-b334-56b3aae8a42a/Scott-on-Carson-Peak.jpg#credit=Scott DeCordova via Mono County SAR,crop=0,0.33,1,1"
+      }
+    },
+    {
+      "on_screen": "It ended at a cliff",
+      "narration": "It ended at a cliff. He tried to climb down, lost his grip, and fell about nine meters.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/3e4bd4a5-bcaa-437b-ae05-8bdc25056e28/02-location-in-cliffs.jpg#credit=Mono County Sheriff Search and Rescue,crop=0.2,0.05,1,0.74"
+      }
+    },
+    {
+      "on_screen": "Reached within three hours",
+      "narration": "Rescuers reached him within three hours. But the helicopter couldn't hold steady at his ledge.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/5a667f90aeb62571ea271d9e/221cc7a0-24e5-45a4-99a4-ae2f94779798/carson-helicopter-hover.jpg#credit=Mono County Sheriff Search and Rescue,crop=0,0.1,1,0.96"
+      }
+    },
+    {
+      "on_screen": "Strapped into a stretcher",
+      "narration": "So in the dark, volunteers strapped him to a stretcher,",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/13716060-f63f-4b58-8f5d-bc0faab6b94c/05-packaging-scott.jpg#credit=Mono County Sheriff Search and Rescue"
+      }
+    },
+    {
+      "on_screen": "Lowered on ropes",
+      "narration": "and lowered him on ropes.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/19c9b33f-8da5-496f-b0c7-2ba3d4c7513c/07-twin-rope-rigging.jpg#credit=Mono County Sheriff Search and Rescue,crop=0,0.2,1,1"
+      }
+    },
+    {
+      "on_screen": "12 hours after his call",
+      "narration": "About twelve hours after his call, a Black Hawk finally lifted him out.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410254059112@2.2+7#credit=Mono County Sheriff Search and Rescue,cx=0.5,cy=0.55,ch=0.617,z=2.1"
+      }
+    },
+    {
+      "on_screen": "Every rib on one side broken",
+      "narration": "He'd broken every rib on his right side, a shoulder blade and an ankle.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410254059112@15.8+6#credit=Mono County Sheriff Search and Rescue,cx=0.5,cy=0.4,ch=0.617,z=2.1"
+      }
+    },
+    {
+      "on_screen": "'I trusted it'",
+      "narration": "He told the San Francisco Chronicle it was his own fault. \"I trusted it,\" he said.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/5a667f90aeb62571ea271d9e/806f9336-80be-4dad-b334-56b3aae8a42a/Scott-on-Carson-Peak.jpg#credit=Scott DeCordova via Mono County SAR,crop=0.1,0.36,1,0.9"
+      }
+    },
+    {
+      "on_screen": "Saved by volunteers",
+      "narration": "And he says he owes the volunteers his life.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/dd52a00c-ee81-4379-bbe1-18da3f769bb2/10-team-after-rescue.jpg#credit=Mono County Sheriff Search and Rescue,crop=0,0,0.66,1"
+      }
+    },
+    {
+      "on_screen": "Would you trust AI out here?",
+      "narration": "Would you trust AI to pick your route?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/7a223176-8003-4bd3-bbdd-006eb5e544c3/09-sunrise-descent.jpg#credit=Mono County Sheriff Search and Rescue"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "911 call",
+    "after_beat": 2,
+    "context": "JULY 11, 2026 (EDITED)",
+    "video_query": "URL:https://audio.squarespace-cdn.com/content/v2/namespaces/website/libraries/5a667f90aeb62571ea271d9e/assets/6a6fa48a-36c7-48cb-87f0-bb289a3425bd/10-scott-911-edited.mp3@8.4+4.7#still=https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/3e4bd4a5-bcaa-437b-ae05-8bdc25056e28/02-location-in-cliffs.jpg,credit=Mono County Sheriff Search and Rescue,cx=0.5,cy=0.44,ch=0.863,z=1",
+    "lines": [
+      [
+        0.1,
+        2.5,
+        "I came hiking and I fell down a cliff."
+      ],
+      [
+        2.95,
+        3.95,
+        "You fell down a cliff?"
+      ],
+      [
+        4.0,
+        4.6,
+        "Where are you?"
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "911 call",
+      "after_beat": 2,
+      "context": "JULY 11, 2026 (EDITED)",
+      "video_query": "URL:https://audio.squarespace-cdn.com/content/v2/namespaces/website/libraries/5a667f90aeb62571ea271d9e/assets/6a6fa48a-36c7-48cb-87f0-bb289a3425bd/10-scott-911-edited.mp3@35.2+6.8#still=https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/86bde668-de74-4d3c-99be-ca4ac97de0c9/01-fern-lake-approach.jpg,credit=Mono County Sheriff Search and Rescue,cx=0.67,cy=0.5,ch=1,z=1.3",
+      "lines": [
+        [
+          0.1,
+          3.65,
+          "Yes, I need a helicopter or else I'm going to die up here."
+        ],
+        [
+          3.7,
+          6.6,
+          "Okay Scott, we've got our team heading out there, okay?"
+        ]
+      ]
+    },
+    {
+      "speaker": "911 call",
+      "after_beat": 2,
+      "context": "JULY 11, 2026 (EDITED)",
+      "video_query": "URL:https://audio.squarespace-cdn.com/content/v2/namespaces/website/libraries/5a667f90aeb62571ea271d9e/assets/6a6fa48a-36c7-48cb-87f0-bb289a3425bd/10-scott-911-edited.mp3@42.3+7.4#still=https://images.squarespace-cdn.com/content/v1/5a667f90aeb62571ea271d9e/c2cadc66-28f5-4ecd-aaf8-345ec1708f16/03-rescuer-among-cliffs.jpg,credit=Mono County Sheriff Search and Rescue,cx=0.36,cy=0.5,ch=1,z=1.3",
+      "lines": [
+        [
+          0.05,
+          2.05,
+          "It is straight up the cliff."
+        ],
+        [
+          2.2,
+          3.8,
+          "You are not going to get to me."
+        ],
+        [
+          4.5,
+          7.1,
+          "This is what they do. This is what they train for."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "Mono County SAR, SF Chronicle",
+  "source_url": "https://www.monosar.org/carson-peak-rescue",
+  "caption": "A hiker followed a ChatGPT shortcut to a cliff edge, and survived the fall.",
+  "hashtags": [
+    "ChatGPT",
+    "AI",
+    "Hiking",
+    "California",
+    "Rescue",
+    "911Call",
+    "SearchAndRescue",
+    "Tech",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}

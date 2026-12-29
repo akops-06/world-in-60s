@@ -260,7 +260,7 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
         return None
     credit = o.get("credit", url)
     print(f"Web video {url} @ {start_s:.0f}s: {dur:.1f}s ({credit})")
-    return Clip(dest, dur, f"Video: {credit}", f"web:{credit}")
+    return Clip(dest, dur, f"{'Audio, photo' if o.get('still') else 'Video'}: {credit}", f"web:{credit}")
 
 
 def find_clip(query: str, work: Path, space: bool = False, min_secs: float = 4,
