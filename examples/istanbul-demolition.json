@@ -1,0 +1,130 @@
+{
+  "format": "narrated",
+  "category": "ISTANBUL · TÜRKIYE",
+  "title": "The Demolition That Went the Wrong Way",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/turkiyetodaycom/status/2137530643701809614@3.5+6#credit=via Türkiye Today,cx=0.5,cy=0.56,ch=0.646,z=1"
+  },
+  "hook": "This building in Istanbul was meant to come down safely. Watch where it goes.",
+  "beats": [
+    {
+      "on_screen": "Beside a busy highway",
+      "narration": "It topples towards the E-5, one of the city's busiest highways, with cars still driving past.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/turkiyetodaycom/status/2137530643701809614@26.5+7.5#credit=via Türkiye Today,cx=0.5,cy=0.5,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Drivers vanish in the dust",
+      "narration": "Within seconds, a wall of dust swallows the road, and drivers disappear inside it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/turkiyetodaycom/status/2137530643701809614@12+7#credit=via Türkiye Today,cx=0.5,cy=0.6,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "The last block standing",
+      "narration": "It happened on Monday, in the Esenyurt district. A private company was tearing down the last block of a housing complex.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/onedio/status/2137549147796328750@14.5+8.5#credit=via Onedio,cx=0.5,cy=0.75,ch=0.5,z=1.84"
+      }
+    },
+    {
+      "on_screen": "Debris reached the road",
+      "narration": "Debris damaged vehicles and spilled onto the side road. But the governor's office says nobody was killed or injured.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/onedio/status/2137549147796328750@39+8.5#credit=via Onedio,cx=0.5,cy=0.75,ch=0.5,z=1.84"
+      }
+    },
+    {
+      "on_screen": "The crew's explanation",
+      "narration": "The demolition crew says it took precautions. So what went wrong? This is how one of them explained it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.sabah.com.tr/video/yasam/esenyurtta-bina-yola-cokmustu-o-anlari-anlattilar@36.6+6.5#credit=DHA / Sabah,cx=0.45,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Prosecutors step in",
+      "narration": "Prosecutors are now investigating whether public safety was put at risk through negligence.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.sabah.com.tr/video/yasam/esenyurtta-bina-yola-cokmustu-o-anlari-anlattilar@19.3+4.5#credit=DHA / Sabah,cx=0.5,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Piece by piece, engineers say",
+      "narration": "And the head of Istanbul's civil engineers' chamber says buildings should be taken down piece by piece, with proper checks first.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.sabah.com.tr/video/yasam/esenyurtta-bina-yola-cokmustu-o-anlari-anlattilar@130.5+4.8#credit=DHA / Sabah,cx=0.5,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Who should answer for this?",
+      "narration": "So, who should answer for this?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/turkiyetodaycom/status/2137530643701809614@4.5+4.5#credit=via Türkiye Today,cx=0.5,cy=0.56,ch=0.646,z=1"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Demolition crew member",
+    "after_beat": 5,
+    "context": "",
+    "video_query": "URL:https://x.com/onedio/status/2137549147796328750@11.2+5.1#credit=IHA,cx=0.518,cy=0.25,ch=0.5,z=1.84",
+    "lines": [
+      [
+        0.1,
+        1.7,
+        "We guessed it would fall this way,"
+      ],
+      [
+        1.75,
+        5.0,
+        "but we couldn't get right how far it would fall."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Demolition crew member",
+      "after_beat": 5,
+      "context": "",
+      "video_query": "URL:https://x.com/onedio/status/2137549147796328750@46.5+5.5#credit=IHA,cx=0.518,cy=0.25,ch=0.5,z=1.84",
+      "lines": [
+        [
+          0.1,
+          1.95,
+          "To us, there's nothing to exaggerate."
+        ],
+        [
+          2.0,
+          5.4,
+          "But people haven't seen this, they don't know."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "Euronews, Türkiye Today",
+  "source_url": "https://www.euronews.com/video/2026/12/28/11-storey-building-collapses-onto-busy-istanbul-highway",
+  "caption": "A building demolition in Istanbul went the wrong way.",
+  "hashtags": [
+    "Istanbul",
+    "Turkiye",
+    "Esenyurt",
+    "Demolition",
+    "BuildingCollapse",
+    "Viral",
+    "CaughtOnCamera",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
