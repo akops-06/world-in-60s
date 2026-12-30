@@ -1,10 +1,10 @@
 {
   "format": "narrated",
   "category": "AVIATION · ARIZONA",
-  "title": "Two Fighter Jets on Fire at an Airport",
+  "title": "Fighter Jets on Fire",
   "title_visual": {
     "kind": "event",
-    "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@14+5#credit=@KlaxonWire on X,cx=0.55,cy=0.5,ch=1,z=1.29"
+    "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@0+7#credit=@KlaxonWire on X,cx=0.617,cy=0.5,ch=1,z=1.29"
   },
   "hook": "Two F-16 fighter jets in flames, and a passenger plane rolling right past them.",
   "beats": [
@@ -13,7 +13,7 @@
       "narration": "This was Tucson International Airport in Arizona, on Tuesday afternoon.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@1+7#credit=@KlaxonWire on X,cx=0.617,cy=0.5,ch=1,z=1.29"
+        "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@14+6#credit=@KlaxonWire on X,cx=0.5,cy=0.5,ch=1,z=1.29"
       }
     },
     {
@@ -37,7 +37,7 @@
       "narration": "Firefighters covered them in foam.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://www.nbcnews.com/nightly-news/video/two-f-16-fighter-jets-collide-at-tucson-airport-276060229793@32.2+3.5#credit=KPNX / NBC News,cx=0.54,cy=0.465,ch=0.70,z=1.843"
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/two-f-16-fighter-jets-collide-at-tucson-airport-276060229793@32.2+3.5#credit=KPNX / NBC News,cx=0.58,cy=0.465,ch=0.70,z=1.843"
       }
     },
     {
