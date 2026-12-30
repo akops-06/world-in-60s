@@ -219,7 +219,7 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
     start_s = float(start) if start else 0.0
     if length:
         secs = float(length)
-    raw = work / f"web_{abs(hash(url + o.get('still', ''))) % 10**8}.mp4"
+    raw = work / f"web_{abs(hash(url + o.get('still', '') + o.get('audio', ''))) % 10**8}.mp4"
     if o.get("still"):   # '#still=https://..jpg': an audio recording (e.g. a 911 call) over a photo of the story
         snd, img = raw.with_suffix(".audio"), raw.with_suffix(".still")
         if not (_download(url, snd) and _download(o["still"], img)):
@@ -241,6 +241,21 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
         if not raw.exists():
             print(f"Web video download failed: {url}")
             return None
+    if o.get("audio"):   # '#audio=https://..,as=36.7': sound of the same event (e.g. fire-crew radio) from another clip
+        snd = work / f"snd_{abs(hash(o['audio'])) % 10**8}.mp4"
+        if not snd.exists():
+            subprocess.run(["yt-dlp", "-q", "--no-playlist", "--retries", "5", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
+                            "--merge-output-format", "mp4", "-o", str(snd), o["audio"]])
+        if not snd.exists():
+            print(f"Audio download failed: {o['audio']}")
+            return None
+        mix = raw.with_name(f"{raw.stem}_{int(float(o.get('as', 0)) * 10)}.mp4")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start_s:.2f}", "-t", f"{secs:.2f}", "-i", str(raw),
+                            "-ss", o.get("as", "0"), "-t", f"{secs:.2f}", "-i", str(snd), "-map", "0:v:0", "-map", "1:a:0",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-c:a", "aac", "-b:a", "160k", str(mix)])
+        if r.returncode:
+            return None
+        raw, start_s = mix, 0.0
     # "_crop": the script writer chose the window, so the renderer shows it as is (no vertical-strip cut)
     dest = work / f"{raw.stem}_{int(start_s)}{'_crop' if 'cx' in o else ''}.mp4"
     vf = []

@@ -1,0 +1,152 @@
+{
+  "format": "narrated",
+  "category": "AVIATION · ARIZONA",
+  "title": "Two Fighter Jets on Fire at an Airport",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@14+5#credit=@KlaxonWire on X,cx=0.55,cy=0.5,ch=1,z=1.29"
+  },
+  "hook": "Two F-16 fighter jets in flames, and a passenger plane rolling right past them.",
+  "beats": [
+    {
+      "on_screen": "Tucson, Arizona",
+      "narration": "This was Tucson International Airport in Arizona, on Tuesday afternoon.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@1+7#credit=@KlaxonWire on X,cx=0.617,cy=0.5,ch=1,z=1.29"
+      }
+    },
+    {
+      "on_screen": "Told to stop",
+      "narration": "The jets were taxiing, one behind the other, when a controller told the first to stop for another aircraft.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://bloximages.newyork1.vip.townnews.com/kvoa.com/content/tncms/assets/v3/editorial/0/b9/0b9c3fc0-019a-4eae-a504-acbbf3e92307/6b3420fa52b5b.image.jpg#credit=via KVOA,crop=0.18,0.2,0.9,0.8"
+      }
+    },
+    {
+      "on_screen": "Hit from behind",
+      "narration": "The second jet ran into its tail, and both caught fire.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@17.5+6#credit=@KlaxonWire on X,cx=0.6,cy=0.5,ch=1,z=1.29"
+      }
+    },
+    {
+      "on_screen": "Covered in foam",
+      "narration": "Firefighters covered them in foam.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.nbcnews.com/nightly-news/video/two-f-16-fighter-jets-collide-at-tucson-airport-276060229793@32.2+3.5#credit=KPNX / NBC News,cx=0.54,cy=0.465,ch=0.70,z=1.843"
+      }
+    },
+    {
+      "on_screen": "The jets belong to Taiwan",
+      "narration": "The jets were based with the Arizona Air National Guard. But they belong to Taiwan.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://defence-blog.com/wp-content/uploads/2026/12/DB_image_052.jpg#credit=via Defence Blog,crop=0.5,0.15,0.97,0.95"
+      }
+    },
+    {
+      "on_screen": "Training here since the 1990s",
+      "narration": "Taiwanese pilots have trained in Arizona since the nineties.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Lizardbeth24/status/2138011728764104870@0+6.8#credit=@Lizardbeth24 on X,cx=0.5,cy=0.55,ch=0.643,z=1"
+      }
+    },
+    {
+      "on_screen": "66 new jets on order",
+      "narration": "These are older F-16s. Taiwan has ordered sixty-six new ones, and most still haven't arrived.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://defence-blog.com/wp-content/uploads/2026/12/DB_image_052.jpg#credit=via Defence Blog,crop=0.08,0.2,0.5,0.95"
+      }
+    },
+    {
+      "on_screen": "Everyone is safe",
+      "narration": "Taiwan's air force says everyone is safe. American investigators are now looking into the cause.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.azfamily.com/video/2026/12/29/f-16-fighter-jets-collide-ground-catch-fire-tucson-airport/@12+8#credit=Arizona's Family,cx=0.36,cy=0.42,ch=0.7,z=1.843"
+      }
+    },
+    {
+      "on_screen": "Flights delayed",
+      "narration": "The airport stayed open, but flights were delayed.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Lizardbeth24/status/2138011728764104870@9.6+4#credit=@Lizardbeth24 on X,cx=0.5,cy=0.55,ch=0.643,z=1"
+      }
+    },
+    {
+      "on_screen": "Should they share runways?",
+      "narration": "Should fighter jets share an airport with passenger planes?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@14+5#credit=@KlaxonWire on X,cx=0.5,cy=0.5,ch=1,z=1.29"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Tucson fire crew radio",
+    "after_beat": 1,
+    "context": "TUCSON, DEC 29",
+    "video_query": "URL:https://x.com/KlaxonWire/status/2138017124690104441@5.5+3.2#credit=@KlaxonWire on X. Radio: Broadcastify via NBC News,cx=0.617,cy=0.5,ch=1,z=1.29,audio=https://www.nbcnews.com/nightly-news/video/two-f-16-fighter-jets-collide-at-tucson-airport-276060229793,as=17.6",
+    "lines": [
+      [
+        0.05,
+        1.5,
+        "Two F-16s are on fire."
+      ],
+      [
+        2.0,
+        3.1,
+        "We have fire en route now."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Tucson fire crew radio",
+      "after_beat": 4,
+      "context": "TUCSON, DEC 29",
+      "video_query": "URL:https://www.azfamily.com/video/2026/12/29/f-16-fighter-jets-collide-ground-catch-fire-tucson-airport/@4+7.2#credit=Arizona's Family. Radio: Broadcastify via NBC News,cx=0.33,cy=0.45,ch=0.62,z=2.08,audio=https://www.nbcnews.com/nightly-news/video/two-f-16-fighter-jets-collide-at-tucson-airport-276060229793,as=36.7",
+      "lines": [
+        [
+          0.05,
+          1.8,
+          "We're extinguishing the fire."
+        ],
+        [
+          2.1,
+          5.6,
+          "I've got two pilots that are safe and with me."
+        ],
+        [
+          5.65,
+          7.15,
+          "Will advise with more information."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, FAA, Taiwan Air Force, NBC News",
+  "source_url": "https://www.ksat.com/news/national/2026/12/29/two-military-jets-catch-fire-after-colliding-on-the-ground-at-tucson-international-airport/",
+  "caption": "Two Taiwanese F-16s collided and burned on a taxiway at Tucson airport. Everyone got out.",
+  "hashtags": [
+    "F16",
+    "Tucson",
+    "Arizona",
+    "Taiwan",
+    "Aviation",
+    "FighterJet",
+    "AirForce",
+    "CaughtOnCamera",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
