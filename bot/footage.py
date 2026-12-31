@@ -234,7 +234,7 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
             break
         if attempt:
             time.sleep(10 * attempt)
-        subprocess.run(["yt-dlp", "-q", "--no-playlist", "--retries", "5", "-f",
+        subprocess.run(["yt-dlp", "-q", "--extractor-args", "twitter:api=syndication", "--no-playlist", "--retries", "5", "-f",
                         "bv*[height<=1080]+ba/b[height<=1080]/b", "--merge-output-format", "mp4",
                         "-o", str(raw), url])
     if True:
@@ -244,7 +244,7 @@ def from_web(spec: str, work: Path, secs: float = 30) -> Clip | None:
     if o.get("audio"):   # '#audio=https://..,as=36.7': sound of the same event (e.g. fire-crew radio) from another clip
         snd = work / f"snd_{abs(hash(o['audio'])) % 10**8}.mp4"
         if not snd.exists():
-            subprocess.run(["yt-dlp", "-q", "--no-playlist", "--retries", "5", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
+            subprocess.run(["yt-dlp", "-q", "--extractor-args", "twitter:api=syndication", "--no-playlist", "--retries", "5", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
                             "--merge-output-format", "mp4", "-o", str(snd), o["audio"]])
         if not snd.exists():
             print(f"Audio download failed: {o['audio']}")
