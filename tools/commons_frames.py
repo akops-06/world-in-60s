@@ -31,7 +31,7 @@ for n, spec in enumerate(sys.argv[2:]):
             im.save(out / f"{n}-photo-{size[0]}x{size[1]}.jpg", quality=80)
             print("photo", n, title, size); continue
         raw = out / f"_web{n}.mp4"
-        subprocess.run(["yt-dlp", "-q", "--extractor-args", "twitter:api=syndication", "--no-playlist", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
+        subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "b[height<=720]/bv*[height<=720]+ba/b",
                         "--merge-output-format", "mp4", "-o", str(raw), title[4:]])
         if not raw.exists():
             print("download failed", title); continue

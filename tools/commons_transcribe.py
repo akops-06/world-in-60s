@@ -16,7 +16,7 @@ if title.startswith("URL:") and title.endswith((".mp3", ".m4a")):   # an audio f
     subprocess.run(["curl", "-fsSL", "-A", UA["User-Agent"], "-o", "/tmp/web.audio", title[4:]], check=True)
     ua, src = [], "/tmp/web.audio"
 elif title.startswith("URL:"):   # a public post (yt-dlp); transcribed in its own language
-    subprocess.run(["yt-dlp", "-q", "--extractor-args", "twitter:api=syndication", "-f", "b/bv*+ba", "--merge-output-format", "mp4", "-o", "/tmp/web.mp4",
+    subprocess.run(["yt-dlp", "-q", "-f", "b/bv*+ba", "--merge-output-format", "mp4", "-o", "/tmp/web.mp4",
                     title[4:]], check=True)
     ua, src = [], "/tmp/web.mp4"
 else:
