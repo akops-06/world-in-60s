@@ -1,0 +1,162 @@
+{
+  "format": "narrated",
+  "category": "UKRAINE · RUSSIA",
+  "title": "He Filmed the Occupation. Now He's Free.",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.facebook.com/reel/4618669338372124/@117+8.8#credit=Natalia Starepravo / Espreso TV,cx=0.48,cy=0.6,ch=0.8,z=1.621"
+  },
+  "hook": "He secretly filmed Russia's occupation of his city. After 33 months in captivity, he's calling home.",
+  "beats": [
+    {
+      "on_screen": "Free after 33 months",
+      "narration": "This is Dmytro Bahnenko, a Ukrainian journalist, stepping off a bus to freedom on Wednesday.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/4618669338372124/@0+5.9#credit=Natalia Starepravo / Espreso TV,cx=0.45,cy=0.6,ch=0.8,z=1.621"
+      }
+    },
+    {
+      "on_screen": "Kherson, 2022",
+      "narration": "In 2022, when Russia seized his home city of Kherson, he picked up a camera.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://blueberrycreatives.co.uk/project/occupied/@69.4+6.8#credit=File 2022 / Dmytro Bahnenko · BBC Eye,cx=0.55,cy=0.55,ch=0.85,z=1.526"
+      }
+    },
+    {
+      "on_screen": "Filmed in secret",
+      "narration": "For three months, he secretly recorded his family's life under occupation, for the BBC.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://blueberrycreatives.co.uk/project/occupied/@40.9+7#credit=File 2022 / Dmytro Bahnenko · BBC Eye,cx=0.26,cy=0.48,ch=0.72,z=1.8"
+      }
+    },
+    {
+      "on_screen": "His daughter, Ksusha",
+      "narration": "This is him, cooking with his little girl, Ksusha.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://blueberrycreatives.co.uk/project/occupied/@30+5.8#credit=File 2022 / Dmytro Bahnenko · BBC Eye,cx=0.57,cy=0.555,ch=0.89,z=1.457"
+      }
+    },
+    {
+      "on_screen": "Captured in March 2024",
+      "narration": "The family escaped. He joined the army, and in March 2024, Russian forces captured him.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/4618669338372124/@22.6+7#credit=Natalia Starepravo / Espreso TV,cx=0.53,cy=0.6,ch=0.8,z=1.621"
+      }
+    },
+    {
+      "on_screen": "Ksusha is nine now",
+      "narration": "Ksusha is nine now. And this is him, on the phone to her.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/4618669338372124/@104.2+6.8#credit=Natalia Starepravo / Espreso TV,cx=0.47,cy=0.6,ch=0.8,z=1.621"
+      }
+    },
+    {
+      "on_screen": "350 freed on each side",
+      "narration": "He was one of 350 Ukrainians freed that day. Russia got 350 of its soldiers back too.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/1877139250152573/@11.1+7.5#credit=Ombudsman of Ukraine,cx=0.5,cy=0.375,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "More due home today",
+      "narration": "Another 350 from each side are due home today.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/1877139250152573/@23+6.5#credit=Ombudsman of Ukraine,cx=0.5,cy=0.375,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "A 48-hour truce",
+      "narration": "And hours after strikes hit both countries, a 48-hour New Year truce has begun.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/3144803452556283/@103.6+8.5#credit=Coordination HQ for POWs Ukraine,cx=0.5,cy=0.5,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Will 2027 bring peace?",
+      "narration": "Could 2027 be the year this war finally ends?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.facebook.com/reel/4618669338372124/@130+6#credit=Natalia Starepravo / Espreso TV,cx=0.5,cy=0.6,ch=0.8,z=1.621"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Dmytro Bahnenko",
+    "after_beat": 1,
+    "context": "Dec 30",
+    "video_query": "URL:https://www.facebook.com/reel/4618669338372124/@50.7+10.8#credit=Natalia Starepravo / Espreso TV,cx=0.55,cy=0.6,ch=0.8,z=1.621",
+    "lines": [
+      [
+        0.05,
+        3.1,
+        "But this had happened before."
+      ],
+      [
+        3.15,
+        5.1,
+        "We'd be on the move, then they'd leave us behind."
+      ],
+      [
+        5.2,
+        8.3,
+        "So until I saw all this, the Ukrainian flags,"
+      ],
+      [
+        8.8,
+        10.5,
+        "I still didn't believe it."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Dmytro Bahnenko",
+      "after_beat": 6,
+      "context": "Dec 30",
+      "video_query": "URL:https://www.facebook.com/reel/4618669338372124/@127.6+11.2#credit=Natalia Starepravo / Espreso TV,cx=0.51,cy=0.6,ch=0.8,z=1.621",
+      "lines": [
+        [
+          0.1,
+          2.7,
+          "Ksiu, I saw what you wrote to me."
+        ],
+        [
+          2.8,
+          4.4,
+          "You know how to write!"
+        ],
+        [
+          7.8,
+          11.0,
+          "I'll be even better when I see you."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, Hromadske, Espreso",
+  "source_url": "https://hromadske.ua/en/war/276782-ukrainian-journalist-who-secretly-filmed-russian-occupation-for-bbc-documentary-freed-from-captivity",
+  "caption": "The journalist who secretly filmed occupied Kherson is free after 33 months in Russian captivity.",
+  "hashtags": [
+    "Ukraine",
+    "Russia",
+    "Kherson",
+    "PrisonerSwap",
+    "Ceasefire",
+    "Journalism",
+    "NewYear",
+    "BBC",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
