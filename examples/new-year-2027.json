@@ -1,0 +1,126 @@
+{
+  "format": "narrated",
+  "category": "NEW YEAR · 2027",
+  "title": "2027 Is Sweeping Around the World",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://www.livenowfox.com/video/fmc-wfgje579on11f8v3@3.3+4.8#credit=City of Sydney / LiveNOW from FOX,cx=0.53,cy=0.4,ch=0.8,z=1.622"
+  },
+  "hook": "It takes twenty-six hours for a new year to circle the Earth. Here is 2027 arriving, city by city.",
+  "beats": [
+    {
+      "on_screen": "Auckland, New Zealand",
+      "narration": "Auckland was the first major city to get there.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-opfdhltbu00gn149@16.6+5#credit=LiveNOW from FOX,cx=0.5,cy=0.4,ch=0.8,z=1.622"
+      }
+    },
+    {
+      "on_screen": "From the Sky Tower",
+      "narration": "Fireworks burst from its Sky Tower, over a sea of phones.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-opfdhltbu00gn149@22.6+4.8#credit=LiveNOW from FOX,cx=0.5,cy=0.4,ch=0.8,z=1.622"
+      }
+    },
+    {
+      "on_screen": "Sydney, Australia",
+      "narration": "In Sydney, some had camped out overnight.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.euronews.com/video/2026/12/31/sydney-harbour-draws-huge-crowds-for-2026-new-years-eve-fireworks@37.2+3.3#credit=Euronews,cx=0.45,cy=0.58,ch=0.84,z=1.545"
+      }
+    },
+    {
+      "on_screen": "Hours in the rain",
+      "narration": "Others sat for hours in the rain.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.euronews.com/video/2026/12/31/sydney-harbour-draws-huge-crowds-for-2026-new-years-eve-fireworks@47.1+2.6#credit=Euronews,cx=0.6,cy=0.58,ch=0.84,z=1.545"
+      }
+    },
+    {
+      "on_screen": "Sydney's biggest ever",
+      "narration": "Then came nine tonnes of fireworks, the city's biggest show ever.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-wfgje579on11f8v3@62.4+7#credit=City of Sydney / LiveNOW from FOX,cx=0.7,cy=0.455,ch=0.69,z=1.88"
+      }
+    },
+    {
+      "on_screen": "One year after Bondi",
+      "narration": "Armed police stood guard, a year after the Bondi Beach attack killed fifteen people.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-wfgje579on11f8v3@633+7#credit=City of Sydney / LiveNOW from FOX,cx=0.55,cy=0.455,ch=0.69,z=1.88"
+      }
+    },
+    {
+      "on_screen": "Seoul, South Korea",
+      "narration": "Two hours later, they lit up a skyscraper in Seoul.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-8a38q9jala3hwwur@178.4+7.8#credit=LiveNOW from FOX,cx=0.57,cy=0.4,ch=0.8,z=1.622"
+      }
+    },
+    {
+      "on_screen": "Hong Kong",
+      "narration": "And then Hong Kong, with the biggest New Year fireworks in its history.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://news.tvb.com/tc/1214819@4.2+4.8#credit=TVB News Hong Kong,cx=0.5,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "50,000 fireworks",
+      "narration": "More than fifty thousand of them, in fifteen minutes.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://news.tvb.com/tc/1214819@17+7#credit=TVB News Hong Kong,cx=0.5,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Still to come",
+      "narration": "Europe, Africa and the Americas are next.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://news.tvb.com/tc/1214819@40.2+5#credit=TVB News Hong Kong,cx=0.5,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Last: two empty islands",
+      "narration": "And last of all, two uninhabited American islands in the Pacific.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-opfdhltbu00gn149@52.6+4#credit=LiveNOW from FOX,cx=0.5,cy=0.4,ch=0.8,z=1.622"
+      }
+    },
+    {
+      "on_screen": "Your wish for 2027?",
+      "narration": "What is your one wish for 2027?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.livenowfox.com/video/fmc-opfdhltbu00gn149@279.6+6#credit=LiveNOW from FOX,cx=0.5,cy=0.4,ch=0.8,z=1.622"
+      }
+    }
+  ],
+  "outro": "Happy New Year. Follow for more.",
+  "source_name": "AP, DPA, ABC News Australia, TVB News",
+  "source_url": "https://www.pbs.org/newshour/world/photos-world-greets-2027-with-spectacular-fireworks-and-celebrations",
+  "caption": "2027 is sweeping around the world: Auckland, Sydney, Seoul and Hong Kong have already rung it in.",
+  "hashtags": [
+    "NewYear",
+    "HappyNewYear",
+    "2027",
+    "NYE",
+    "Fireworks",
+    "Sydney",
+    "HongKong",
+    "Seoul",
+    "Auckland",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
