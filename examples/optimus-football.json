@@ -1,0 +1,127 @@
+{
+  "format": "narrated",
+  "category": "TECH · ROBOTS",
+  "title": "Robots, or People in Suits?",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/Tesla/status/2138675713834365309@7.7+6#credit=Tesla,cx=0.47,cy=0.57,ch=0.86,z=1.163"
+  },
+  "hook": "Are these robots, or two people in suits? That's what the internet is arguing about.",
+  "beats": [
+    {
+      "on_screen": "Tesla's new Optimus",
+      "narration": "This is Tesla's new Optimus, unveiled on New Year's Eve. Two of them, playing football one on one.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@25.2+6#credit=Tesla,cx=0.62,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "No falls in this match",
+      "narration": "They dribble, they shove, and they stay on their feet.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@32.1+6#credit=Tesla,cx=0.5,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "Final score: 4-1",
+      "narration": "Robot A beat Robot B, four goals to one.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138683271575994818@172.6+5#credit=Tesla,cx=0.5,cy=0.57,ch=0.86,z=1.163"
+      }
+    },
+    {
+      "on_screen": "2 million+ views",
+      "narration": "Many viewers didn't buy it. One post joked: definitely not two dudes in Optimus suits. Over two million people saw it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138683271575994818@103.6+8#credit=Tesla,cx=0.682,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "Not verified",
+      "narration": "Nobody outside Tesla has confirmed that.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@140.6+2.5#credit=Tesla,cx=0.5,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "2024: humans helped",
+      "narration": "And in 2024, its party robots had human help.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@143.1+3.4#credit=Tesla,cx=0.5,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "Lifting a sofa",
+      "narration": "The new ones also carry a sofa together.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@67+4.5#credit=Tesla,cx=0.53,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "Miss. Try again.",
+      "narration": "This one reaches for the floor and misses. Then it shifts its feet, and gets it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@88.1+6#credit=Tesla,cx=0.45,cy=0.55,ch=0.86,z=1.163"
+      }
+    },
+    {
+      "on_screen": "Musk: elite in a year?",
+      "narration": "Elon Musk says they could probably play at elite level within a year or so. For now, you can't buy one.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138675713834365309@130.1+7#credit=Tesla,cx=0.55,cy=0.5,ch=1,z=1"
+      }
+    },
+    {
+      "on_screen": "Robot or human?",
+      "narration": "So, what do you see: robots, or people?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Tesla/status/2138683271575994818@20.1+4#credit=Tesla,cx=0.55,cy=0.57,ch=0.86,z=1.163"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Philip, Tesla engineer",
+    "after_beat": 4,
+    "context": "Tesla video",
+    "video_query": "URL:https://x.com/Tesla/status/2138675713834365309@48.1+8.5#credit=Tesla,cx=0.66,cy=0.5,ch=1,z=1",
+    "lines": [
+      [
+        0.05,
+        2.8,
+        "Everything you see here is fully autonomous, with no tele-op."
+      ],
+      [
+        2.85,
+        5.2,
+        "These bots are only using sensors on board."
+      ]
+    ]
+  },
+  "outro": "Follow for more.",
+  "source_name": "Tesla, Humanoids Daily, Forbes, Trending Topics",
+  "source_url": "https://www.humanoidsdaily.com/news/tesla-optimus-gen-3-humans-in-suits-reactions",
+  "caption": "Tesla's new robots play football so well that people think they're humans in suits.",
+  "hashtags": [
+    "Tesla",
+    "Optimus",
+    "Robots",
+    "AI",
+    "ElonMusk",
+    "Football",
+    "Soccer",
+    "Tech",
+    "Viral",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
