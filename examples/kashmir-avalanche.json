@@ -4,7 +4,7 @@
   "title": "They Begged for Help. Then the Snow Came.",
   "title_visual": {
     "kind": "event",
-    "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@43+8#credit=Villagers' video, Nov 26 / KNS Kashmir,cx=0.49,cy=0.5,ch=1,z=1.297"
+    "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@43+8#credit=Villagers via KNS Kashmir,cx=0.49,cy=0.48,ch=0.96,z=1.351"
   },
   "hook": "These villagers begged for protection from avalanches. One month later, their village was buried.",
   "beats": [
@@ -13,7 +13,7 @@
       "narration": "This is Gund Gul Sheikh, high in Kashmir's Gurez Valley.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@28.5+8#credit=Villagers' video, Nov 26 / KNS Kashmir,cx=0.49,cy=0.5,ch=1,z=1.297"
+        "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@28.5+8#credit=Villagers via KNS Kashmir,cx=0.49,cy=0.48,ch=0.96,z=1.351"
       }
     },
     {
@@ -21,7 +21,7 @@
       "narration": "Avalanches had killed people here before. So they asked for barriers on the slope above their homes.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@60+9#credit=Villagers' video, Nov 26 / KNS Kashmir,cx=0.49,cy=0.5,ch=1,z=1.297"
+        "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@60+9#credit=Villagers via KNS Kashmir,cx=0.49,cy=0.48,ch=0.96,z=1.351"
       }
     },
     {
@@ -53,7 +53,7 @@
       "narration": "One boy, Suhail, was pulled out alive, after days under the snow.",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/PTI_News/status/2138904437586563294@0+4#credit=GG Sheikh helipad / PTI,cx=0.55,cy=0.5,ch=1,z=1.297"
+        "query": "URL:https://thekashmirimages.com/wp-content/uploads/2027/01/gurez_avalanche.webp#credit=Army aerial survey of Gurez via Kashmir Images,crop=0.4,0.22,0.98,0.8"
       }
     },
     {
@@ -85,53 +85,33 @@
       "narration": "Could this have been prevented?",
       "visual": {
         "kind": "event",
-        "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@88+6#credit=Villagers' video, Nov 26 / KNS Kashmir,cx=0.49,cy=0.5,ch=1,z=1.297"
+        "query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@88+6#credit=Villagers via KNS Kashmir,cx=0.49,cy=0.48,ch=0.96,z=1.351"
       }
     }
   ],
   "soundbite": {
     "speaker": "Villagers' video appeal",
-    "after_beat": 1,
+    "after_beat": 2,
     "context": "Nov 26",
-    "video_query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@15.7+8#credit=Villagers' video, Nov 26 / KNS Kashmir,cx=0.49,cy=0.5,ch=1,z=1.297",
+    "video_query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@112.5+9.4#credit=Villagers via KNS Kashmir,cx=0.49,cy=0.48,ch=0.96,z=1.351",
     "lines": [
       [
         0.1,
-        2.9,
-        "Because this village is in danger."
+        2.4,
+        "Spend this money here, build the barriers,"
       ],
       [
-        2.95,
-        7.9,
-        "Some 15 or 20 years ago, many lives were lost here."
+        2.45,
+        6.0,
+        "so the avalanche danger this coming winter"
+      ],
+      [
+        6.05,
+        9.3,
+        "is averted, and the people here are saved."
       ]
     ]
   },
-  "extra_soundbites": [
-    {
-      "speaker": "Villagers' video appeal",
-      "after_beat": 2,
-      "context": "Nov 26",
-      "video_query": "URL:https://x.com/KNSKashmir/status/2138610053334851820@112.5+9.4#credit=Villagers' video, Nov 26 / KNS Kashmir,cx=0.49,cy=0.5,ch=1,z=1.297",
-      "lines": [
-        [
-          0.1,
-          2.4,
-          "Spend this money here, build the barriers,"
-        ],
-        [
-          2.45,
-          6.0,
-          "so the avalanche danger this coming winter"
-        ],
-        [
-          6.05,
-          9.3,
-          "is averted, and the people here are saved."
-        ]
-      ]
-    }
-  ],
   "outro": "Follow for more.",
   "source_name": "AP, PTI, AFP, Indian Express, India Today",
   "source_url": "https://www.news4jax.com/news/world/2027/01/01/rescuers-search-for-survivors-after-avalanche-buries-village-in-kashmir-killing-at-least-65/",
