@@ -1,0 +1,163 @@
+{
+  "format": "narrated",
+  "category": "IRAN · BREAKING",
+  "title": "Was Iran's Supreme Leader Killed?",
+  "title_visual": {
+    "kind": "event",
+    "query": "URL:https://x.com/Faytuks/status/2139126461953155315@1.1+2.7#credit=Resident video via Faytuks News,cx=0.5,cy=0.42,ch=0.629,z=1"
+  },
+  "hook": "Did this strike kill Iran's supreme leader?",
+  "beats": [
+    {
+      "on_screen": "Mashhad, Iran",
+      "narration": "This is Mashhad. Israel confirms it targeted Mojtaba Khamenei here overnight.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Faytuks/status/2139126461953155315@11.5+6#credit=Resident video via Faytuks News,cx=0.5,cy=0.34,ch=0.629,z=1"
+      }
+    },
+    {
+      "on_screen": "One day earlier",
+      "narration": "Just a day earlier, reporters had asked Donald Trump about Iran.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.cbsnews.com/video/us-and-israel-launch-new-strikes-on-iran-as-explosions-heard-across-country/@58.4+4.8#credit=Dec 31 / CBS News,cx=0.47,cy=0.35,ch=0.70,z=1.853"
+      }
+    },
+    {
+      "on_screen": "The war is back on",
+      "narration": "Then American warships launched Tomahawk missiles, and Israel sent more than two hundred aircraft. Israel's prime minister, Gadi Eisenkot, says talks had failed.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CENTCOM/status/2139185991051067856@8.9+6.7#credit=US Central Command,cx=0.42,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "\"Mother of All Bombs\"",
+      "narration": "The US also dropped its ten-ton Mother of All Bombs on an Iranian island.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CENTCOM/status/2139186972681785378@5.3+5#credit=US Central Command,cx=0.5,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Seen on thermal camera",
+      "narration": "This is the blast.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CENTCOM/status/2139186972681785378@16.6+2.6#credit=US Central Command,cx=0.45,cy=0.5,ch=1,z=1.297"
+      }
+    },
+    {
+      "on_screen": "Tehran",
+      "narration": "In Tehran, smoke poured out of this tower.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://mezha.fsn1.your-objectstorage.com/ua/uploads/2027/01/02/udari-ssha-ta-izrayilyu-5eb786363851.webp#credit=Tehran / Anadolu,crop=0,0.2,1,0.85"
+      }
+    },
+    {
+      "on_screen": "Saeed Jalili reported killed",
+      "narration": "Iranian state TV says Saeed Jalili, a senior Khamenei adviser, was killed with his wife and son.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://mezha.fsn1.your-objectstorage.com/ua/uploads/2027/01/02/udari-ssha-ta-izrayilyu-ad17d1caf5f5.webp#credit=Tehran / Anadolu"
+      }
+    },
+    {
+      "on_screen": "28 of 31 provinces hit",
+      "narration": "The Red Crescent says twenty-eight of Iran's thirty-one provinces were hit. In Fars province alone, officials report thirteen dead.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://mezha.fsn1.your-objectstorage.com/ua/uploads/2027/01/02/udari-ssha-ta-izrayilyu-d9b941d18012.webp#credit=East Azerbaijan / Iranian Red Crescent,crop=0.3,0,0.79,1"
+      }
+    },
+    {
+      "on_screen": "Iran fires back",
+      "narration": "Iran answered with missiles at Israel and the Gulf states. This is Tel Aviv.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://www.foxnews.com/video/6410391267112@15.5+4.8#credit=Fox News,cx=0.38,cy=0.505,ch=0.395,z=1.633"
+      }
+    },
+    {
+      "on_screen": "US embassies targeted",
+      "narration": "Drones also targeted the US embassies in Riyadh and Baghdad. This is Baghdad.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/K24English/status/2139266629104238809@0+9#credit=Kurdistan 24,cx=0.5,cy=0.53,ch=0.646,z=1"
+      }
+    },
+    {
+      "on_screen": "Khamenei's fate: unconfirmed",
+      "narration": "So, is Khamenei dead? Trump puts the odds at fifty-fifty, maybe seventy-thirty. Nobody has confirmed it.",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/Faytuks/status/2139126461953155315@18+8#credit=Resident video via Faytuks News,cx=0.5,cy=0.34,ch=0.629,z=1"
+      }
+    },
+    {
+      "on_screen": "What happens next?",
+      "narration": "Where do you think this war goes next?",
+      "visual": {
+        "kind": "event",
+        "query": "URL:https://x.com/CENTCOM/status/2139218137598095801@0+5.2#credit=US Central Command,cx=0.47,cy=0.5,ch=1,z=1.297"
+      }
+    }
+  ],
+  "soundbite": {
+    "speaker": "Donald Trump",
+    "after_beat": 2,
+    "context": "Dec 31",
+    "video_query": "URL:https://www.cbsnews.com/video/us-and-israel-launch-new-strikes-on-iran-as-explosions-heard-across-country/@63.6+3#credit=CBS News,cx=0.33,cy=0.33,ch=0.66,z=1.965",
+    "lines": [
+      [
+        0.1,
+        2.9,
+        "Nothing imminent, but Iran is misbehaving."
+      ]
+    ]
+  },
+  "extra_soundbites": [
+    {
+      "speaker": "Gadi Eisenkot",
+      "after_beat": 3,
+      "context": "",
+      "video_query": "URL:https://x.com/visegrad24/status/2139160711163195882@33.1+8.6#credit=Israel PM's Office,cx=0.505,cy=0.295,ch=0.59,z=2.198",
+      "lines": [
+        [
+          0.1,
+          2.9,
+          "Our American partners understood"
+        ],
+        [
+          2.95,
+          6.15,
+          "that diplomacy with the Iranian regime"
+        ],
+        [
+          6.2,
+          8.5,
+          "has, at this stage, been exhausted."
+        ]
+      ]
+    }
+  ],
+  "outro": "Follow for more.",
+  "source_name": "AP, AFP, Axios, CBS News, Al Jazeera",
+  "source_url": "https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/",
+  "caption": "The US and Israel have attacked Iran again, and targeted its supreme leader. His fate is unconfirmed.",
+  "hashtags": [
+    "Iran",
+    "Israel",
+    "USA",
+    "Khamenei",
+    "Trump",
+    "Tehran",
+    "MiddleEast",
+    "BreakingNews",
+    "WorldNews",
+    "Globe60sec",
+    "AIvoice"
+  ]
+}
